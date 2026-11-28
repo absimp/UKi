@@ -1,6 +1,6 @@
 # Changelog
 
-## Next release (after 0.1.0 beta 1)
+## 0.1.0 beta 2 (2026-11-28): readable names and speed
 
 ### Breaking
 - **Readable names.** Tabs, sliders, settings and accessory families now have readable English names in every

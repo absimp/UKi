@@ -124,6 +124,6 @@ print("MallDay-Twine")
 # ---- zips for sharing: release/zips/<package>.zip ----
 ZIPS = os.path.join(OUT, "zips")
 os.makedirs(ZIPS, exist_ok=True)
-for name in ["MallDay-RenPy", "MallDay-Twine", "UKi-PackMaker", "uki-0.1.0-beta1"]:
+for name in ["MallDay-RenPy", "MallDay-Twine", "UKi-PackMaker", "uki-0.1.0-beta2"]:
     z = shutil.make_archive(os.path.join(ZIPS, name), "zip", OUT, name)
     print("%s (%.0f MB)" % (os.path.relpath(z, ROOT), os.path.getsize(z) / 1e6))

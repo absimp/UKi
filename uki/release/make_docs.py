@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 REL = os.path.join(ROOT, "release")
 pack = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REL, "kkl.ukpack")
-lib = os.path.join(REL, "uki-0.1.0-beta1")
+lib = os.path.join(REL, "uki-0.1.0-beta2")
 dll = sys.argv[2] if len(sys.argv) > 2 else os.path.join(lib, "python", "uki.dll")
 OUT = os.path.join(REL, "UKi-Docs")
 if os.path.isdir(OUT):

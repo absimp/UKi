@@ -1,4 +1,4 @@
-# UKi (Universal Kisekae) 0.1.0 beta 1
+# UKi (Universal Kisekae) 0.1.0 beta 2
 
 UKi draws Kisekae-style characters inside your own game. You describe a character (which hair, clothes, colours,
 pose...) as plain data, ask UKi for a picture, and show that picture however your engine shows images. UKi draws
@@ -233,6 +233,20 @@ them back; the engine is safe to call from several threads at once.
 - Large breasts show a faint extra outline; headphones sit on the head where Kisekae puts them on the neck.
 - The `HeadRotation` slider does not tilt the head.
 - Some colours do not reach every part of an item (a T-shirt colour paints the sleeves but not the body).
+
+## Credits
+
+UKi stands on other people's work:
+
+- **Kisekae** (Kisekae Set System 2), by its original author, and **Kisekae Local**, the community version
+  maintained by the SPNATI team and contributors. All character art is theirs: UKi converts it on your machine and
+  never ships it. Many of UKi's rules are ported closely from Kisekae Local's own code, which is why the pictures
+  match.
+- **KisekaeImporter** (SPNATI): the readable names for tabs, sliders and settings, and the layout of Kisekae codes.
+- **Mall Day backgrounds:** CC0 photos, credited in the demos' `shared/bg/CREDITS.md`.
+
+UKi's code was written with heavy use of AI assistance (Anthropic's Claude), directed and checked by its author.
+No AI-generated art, audio or other assets are used anywhere in UKi or its demos.
 
 ## Licence and art
 

@@ -15,7 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 UKI = os.path.dirname(HERE)
 ROOT = os.path.dirname(UKI)
-VERSION = "0.1.0-beta1"
+VERSION = "0.1.0-beta2"
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "release", "uki-" + VERSION)
 DATA = os.path.join(ROOT, "_work", "kklrec_v8")
 REL = os.path.join(UKI, "target", "release")

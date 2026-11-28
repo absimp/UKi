@@ -96,6 +96,20 @@ They come in the Pack Maker download: put its `data/parts` folder in `data/`, th
 Bug reports are welcome, especially a screenshot next to KKL's picture plus the character JSON.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Credits
+
+UKi stands on other people's work:
+
+- **Kisekae** (Kisekae Set System 2), by its original author, and **Kisekae Local**, the community version
+  maintained by the SPNATI team and contributors. All character art is theirs: UKi converts it on your machine and
+  never ships it. Many of UKi's rules are ported closely from Kisekae Local's own code, which is why the pictures
+  match.
+- **KisekaeImporter** (SPNATI): the readable names for tabs, sliders and settings, and the layout of Kisekae codes.
+- **Mall Day backgrounds:** CC0 photos, credited in `uki/examples/shared/bg/CREDITS.md`.
+
+UKi's code was written with heavy use of AI assistance (Anthropic's Claude), directed and checked by its author.
+No AI-generated art, audio or other assets are used anywhere in UKi or its demos.
+
 ## Licence
 
 The code is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. The Mall Day
