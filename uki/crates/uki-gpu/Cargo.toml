@@ -1,0 +1,14 @@
+[package]
+name = "uki-gpu"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Draws UKi characters on the graphics card (wgpu)"
+
+[dependencies]
+wgpu = "24"
+pollster = "0.4"
+bytemuck = { version = "1", features = ["derive"] }
+lyon_tessellation = "1"
+uki-format = { path = "../uki-format" }
+uki-engine = { path = "../uki-engine" }

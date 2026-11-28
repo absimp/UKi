@@ -1,0 +1,162 @@
+[
+ {
+  "path": "chara/head/Horn/Horn0",
+  "field": "frame",
+  "stage": "meter",
+  "setting": "slider:HornY",
+  "replaces": true,
+  "expr": "floor(1 + 19 * (slider(HornY) / 100))"
+ },
+ {
+  "path": "chara/head/Horn/Horn1",
+  "field": "frame",
+  "stage": "meter",
+  "setting": "slider:HornY",
+  "replaces": true,
+  "expr": "floor(1 + 19 * (slider(HornY) / 100))"
+ },
+ {
+  "path": "chara/HairBack/hairBack/hairBack",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:HairBack_Height",
+  "replaces": true,
+  "expr": "0.6 + 1 * (slider(HairBack_Height) / 1000)"
+ },
+ {
+  "path": "chara/HairBack/hairBack/hairBack",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:HairBack_Width",
+  "replaces": true,
+  "expr": "0.6 + 1 * (slider(HairBack_Width) / 1000)"
+ },
+ {
+  "path": "chara/HairBack/hairBack/hairBack",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:HairBack_Y",
+  "replaces": true,
+  "expr": "50 + -200 * (slider(HairBack_Y) / 1000)"
+ },
+ {
+  "path": "chara/head/Megane/megane0",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:MeganeY",
+  "replaces": true,
+  "expr": "40 + -80 * (slider(MeganeY) / 100)"
+ },
+ {
+  "path": "chara/head/Megane/megane1",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:MeganeY",
+  "replaces": true,
+  "expr": "40 + -80 * (slider(MeganeY) / 100)"
+ },
+ {
+  "path": "chara/head/Megane/maskMc",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:MeganeY",
+  "replaces": true,
+  "expr": "40 + -80 * (slider(MeganeY) / 100)"
+ },
+ {
+  "path": "chara/head/Horn/Horn0/Horn/Horn",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:HornScale",
+  "replaces": true,
+  "expr": "0.6 + 0.8 * (slider(HornScale) / 100)"
+ },
+ {
+  "path": "chara/head/Horn/Horn0/Horn/Horn",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:HornScale",
+  "replaces": true,
+  "expr": "0.6 + 0.8 * (slider(HornScale) / 100)"
+ },
+ {
+  "path": "chara/hane/hane0",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:HaneScale",
+  "replaces": true,
+  "expr": "0.5 + 1 * (slider(HaneScale) / 100)"
+ },
+ {
+  "path": "chara/hane/hane0",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:HaneScale",
+  "replaces": true,
+  "expr": "0.5 + 1 * (slider(HaneScale) / 100)"
+ },
+ {
+  "path": "chara/hane/hane0",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:HaneY",
+  "replaces": true,
+  "expr": "100 + -420 * (slider(HaneY) / 100)"
+ },
+ {
+  "path": "chara/head/Horn/Horn1/Horn/Horn",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:HornScale",
+  "replaces": true,
+  "expr": "0.6 + 0.8 * (slider(HornScale) / 100)"
+ },
+ {
+  "path": "chara/head/Horn/Horn1/Horn/Horn",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:HornScale",
+  "replaces": true,
+  "expr": "0.6 + 0.8 * (slider(HornScale) / 100)"
+ },
+ {
+  "path": "chara/hane/hane1",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:HaneScale",
+  "replaces": true,
+  "expr": "0.5 + 1 * (slider(HaneScale) / 100)"
+ },
+ {
+  "path": "chara/hane/hane1",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:HaneScale",
+  "replaces": true,
+  "expr": "0.5 + 1 * (slider(HaneScale) / 100)"
+ },
+ {
+  "path": "chara/hane/hane1",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:HaneY",
+  "replaces": true,
+  "expr": "100 + -420 * (slider(HaneY) / 100)"
+ },
+ {
+  "path": "chara/Tail/tail",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:TailScale",
+  "replaces": true,
+  "expr": "0.7 + 0.8 * (slider(TailScale) / 100)"
+ },
+ {
+  "path": "chara/Tail/tail",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:TailScale",
+  "replaces": true,
+  "expr": "0.7 + 0.8 * (slider(TailScale) / 100)"
+ }
+]

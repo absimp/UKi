@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- UKi in a browser: a Web Worker renders, the page shows. Serve this folder over HTTP (e.g. `python -m http.server`
+     in the js folder) with kkl.ukpack.gz next to uki.wasm, then open http://localhost:8000/examples/example.html -->
+<html>
+<head><meta charset="utf-8"><title>UKi example</title></head>
+<body style="background:#222;color:#eee;font-family:sans-serif">
+<p id="status">loading...</p>
+<img id="girl" style="height:80vh">
+<p><button id="wave">Wave</button> <button id="hair">Random hair</button></p>
+<script>
+(async () => {
+  // the worker = uki.js + worker.js
+  const src = (await (await fetch("../uki.js")).text()) + "\n" + (await (await fetch("worker.js")).text());
+  const worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+  const wasm = await (await fetch("../uki.wasm")).arrayBuffer();
+  const pack = await (await fetch("../kkl.ukpack.gz")).arrayBuffer();
+  let next = 1; const waiting = new Map();
+  const ready = new Promise((ok) => worker.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === "ready") return ok(m.info);
+    waiting.get(m.id)(URL.createObjectURL(new Blob([m.png], { type: "image/png" }))); waiting.delete(m.id);
+  });
+  worker.postMessage({ type: "init", wasm, pack });
+  const render = (character, options) => new Promise((ok) => { const id = next++; waiting.set(id, ok); worker.postMessage({ type: "render", id, character, options }); });
+  const info = await ready;
+  document.getElementById("status").textContent = info.tabs.length + " tabs, " + info.sliders.length + " sliders";
+  const canvas = { width: 520, height: 720, x: 260, y: 712 };
+  const girl = { options: {}, sliders: {} };
+  const show = async () => document.getElementById("girl").src = await render(girl, { scale: 1.45, canvas });
+  show();
+  document.getElementById("hair").onclick = () => { girl.options.Hair = Math.floor(Math.random() * 57); show(); };
+  document.getElementById("wave").onclick = async () => {
+    // animation = the game asking for frames: render ahead, then play
+    const frames = [];
+    for (let i = 0; i < 24; i++) frames.push(await render({ ...girl, sliders: { RightArm: 60, RightArm2: 40 + 55 * Math.sin(i / 24 * Math.PI) } }, { scale: 1.45, canvas }));
+    let i = 0; const t = setInterval(() => { document.getElementById("girl").src = frames[i++ % 24]; if (i > 72) { clearInterval(t); show(); } }, 1000 / 24);
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+; Mall Day: the UKi showcase in Godot 4 (.NET). Run uki/examples/setup_examples.py first (copies uki.dll, the pack
+; and the shared scenario in here).
+config_version=5
+
+[application]
+config/name="Mall Day"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.7", "C#")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[dotnet]
+project/assembly_name="MallDay"

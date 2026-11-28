@@ -1,0 +1,25 @@
+uki/target/
+__pycache__/
+*.ukpack
+uki_pack.js
+uki_data.js
+bin/
+obj/
+.vs/
+.godot/
+# runtime copies made by uki/examples/setup_examples.py
+uki/bindings/python/uki.dll
+uki/examples/mall-godot/uki.dll
+uki/examples/mall-godot/uki/
+uki/examples/mall-renpy/game/uki/
+uki/examples/mall-renpy/game/python-packages/
+uki/examples/mall-renpy/game/cache/
+uki/examples/mall-renpy/game/saves/
+uki/examples/mall-renpy/game/*.rpyc
+uki/examples/mall-renpy/log.txt
+uki/examples/mall-renpy/errors.txt
+uki/examples/mall-twine/mall.html
+uki/examples/mall-twine/uki.js
+uki/examples/mall-twine/shared/
+uki/examples/mall-godot/shared/
+uki/examples/mall-renpy/game/shared/

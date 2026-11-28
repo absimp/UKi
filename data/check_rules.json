@@ -1,0 +1,751 @@
+[
+ {
+  "path": "chara/Emotion",
+  "field": "flip_x",
+  "expr": "1",
+  "when": [
+   {
+    "tab": "EmotionOption",
+    "field": "reversal",
+    "eq": 1
+   }
+  ],
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase",
+  "field": "var:c0",
+  "expr": "frames('chara/Emotion/ase')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase",
+  "field": "var:c0",
+  "expr": "min(2 + max(0, slider(EmotionOption0Frame)), frames('chara/Emotion/ase'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase",
+  "field": "jump",
+  "expr": "c0",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ikari",
+  "field": "var:c1",
+  "expr": "frames('chara/Emotion/ikari')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ikari",
+  "field": "var:c1",
+  "expr": "min(2 + max(0, slider(EmotionOption1Frame)), frames('chara/Emotion/ikari'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ikari",
+  "field": "jump",
+  "expr": "c1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ikari",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/bikkuri",
+  "field": "var:c2",
+  "expr": "frames('chara/Emotion/bikkuri')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/bikkuri",
+  "field": "var:c2",
+  "expr": "min(2 + max(0, slider(EmotionOption2Frame)), frames('chara/Emotion/bikkuri'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/bikkuri",
+  "field": "jump",
+  "expr": "c2",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/bikkuri",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/kizuku",
+  "field": "var:c3",
+  "expr": "frames('chara/Emotion/kizuku')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/kizuku",
+  "field": "var:c3",
+  "expr": "min(2 + max(0, slider(EmotionOption3Frame)), frames('chara/Emotion/kizuku'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/kizuku",
+  "field": "jump",
+  "expr": "c3",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/kizuku",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/warai",
+  "field": "var:c4",
+  "expr": "frames('chara/Emotion/warai')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/warai",
+  "field": "var:c4",
+  "expr": "min(2 + max(0, slider(EmotionOption4Frame)), frames('chara/Emotion/warai'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/warai",
+  "field": "jump",
+  "expr": "c4",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/warai",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase2",
+  "field": "var:c5",
+  "expr": "frames('chara/Emotion/ase2')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase2",
+  "field": "var:c5",
+  "expr": "min(2 + max(0, slider(EmotionOption5Frame)), frames('chara/Emotion/ase2'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase2",
+  "field": "jump",
+  "expr": "c5",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase2",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/shock",
+  "field": "var:c6",
+  "expr": "frames('chara/Emotion/shock')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 64) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/shock",
+  "field": "var:c6",
+  "expr": "min(2 + max(0, slider(EmotionOption6Frame)), frames('chara/Emotion/shock'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 64) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/shock",
+  "field": "jump",
+  "expr": "c6",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 64) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/shock",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 64) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase3",
+  "field": "var:c7",
+  "expr": "frames('chara/Emotion/ase3')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 128) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase3",
+  "field": "var:c7",
+  "expr": "min(2 + max(0, slider(EmotionOption7Frame)), frames('chara/Emotion/ase3'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 128) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase3",
+  "field": "jump",
+  "expr": "c7",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 128) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/ase3",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 128) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/kirari",
+  "field": "var:c8",
+  "expr": "frames('chara/Emotion/kirari')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 256) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/kirari",
+  "field": "var:c8",
+  "expr": "min(2 + max(0, slider(EmotionOption8Frame)), frames('chara/Emotion/kirari'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 256) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/kirari",
+  "field": "jump",
+  "expr": "c8",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 256) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/kirari",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 256) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/howa",
+  "field": "var:c9",
+  "expr": "frames('chara/Emotion/howa')",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 512) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/howa",
+  "field": "var:c9",
+  "expr": "min(2 + max(0, slider(EmotionOption9Frame)), frames('chara/Emotion/howa'))",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 512) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/howa",
+  "field": "jump",
+  "expr": "c9",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 512) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/howa",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EmotionOption) / 512) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/eyeLight",
+  "field": "var:c10",
+  "expr": "frames('chara/head/eye0/eyeball/eyeLight')",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/eyeLight",
+  "field": "var:c10",
+  "expr": "min(2 + max(0, slider(EyeOption0Frame)), frames('chara/head/eye0/eyeball/eyeLight'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/eyeLight",
+  "field": "jump",
+  "expr": "c10",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/eyeLight",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/eyeLight",
+  "field": "var:c11",
+  "expr": "frames('chara/head/eye1/eyeball/eyeLight')",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/eyeLight",
+  "field": "var:c11",
+  "expr": "min(2 + max(0, slider(EyeOption0Frame)), frames('chara/head/eye1/eyeball/eyeLight'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/eyeLight",
+  "field": "jump",
+  "expr": "c11",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/eyeLight",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/namida",
+  "field": "var:c12",
+  "expr": "frames('chara/head/eye0/namida')",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/namida",
+  "field": "var:c12",
+  "expr": "min(2 + max(0, slider(EyeOption1Frame)), frames('chara/head/eye0/namida'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/namida",
+  "field": "jump",
+  "expr": "c12",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/namida",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/namida",
+  "field": "var:c13",
+  "expr": "frames('chara/head/eye1/namida')",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/namida",
+  "field": "var:c13",
+  "expr": "min(2 + max(0, slider(EyeOption1Frame)), frames('chara/head/eye1/namida'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/namida",
+  "field": "jump",
+  "expr": "c13",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/namida",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/sennou0",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/eye0/eyeball/sennou0'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/sennou0",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/sennou0",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/eye1/eyeball/sennou0'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/sennou0",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/sennou1",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/eye0/eyeball/sennou1'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/sennou1",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/sennou1",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/eye1/eyeball/sennou1'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/sennou1",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/iki",
+  "field": "var:c14",
+  "expr": "frames('chara/Emotion/iki')",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/iki",
+  "field": "var:c14",
+  "expr": "min(2 + max(0, slider(EyeOption4Frame)), frames('chara/Emotion/iki'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/iki",
+  "field": "jump",
+  "expr": "c14",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/Emotion/iki",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/kira",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/eye0/eyeball/kira'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye0/eyeball/kira",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/kira",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/eye1/eyeball/kira'))",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/eye1/eyeball/kira",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(EyeOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro0",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/hokuro0'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro0",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 1) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro1",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/hokuro1'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro1",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 2) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro2",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/hokuro2'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro2",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 4) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro3",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/hokuro3'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro3",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 8) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro4",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/hokuro4'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/hokuro4",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 16) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/sobakasu0",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/sobakasu0'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/sobakasu0",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 32) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/sobakasu1",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/sobakasu1'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 64) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/sobakasu1",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 64) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/Hige",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/Hige'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 128) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/Hige",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 128) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/faceKage0",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/faceKage0'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 256) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/faceKage0",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 256) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/faceKage1",
+  "field": "jump",
+  "expr": "min(2, frames('chara/head/faceKage1'))",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 512) % 2 == 1",
+  "stage": "checks"
+ },
+ {
+  "path": "chara/head/faceKage1",
+  "field": "show",
+  "expr": "1",
+  "when": [],
+  "when_expr": "int(opt(FaceOption) / 512) % 2 == 1",
+  "stage": "checks"
+ }
+]

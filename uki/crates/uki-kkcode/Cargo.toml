@@ -1,0 +1,11 @@
+[package]
+name = "uki-kkcode"
+description = "Kisekae character codes: import into, and export from, a Kisekae tab state"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json = "1.0.151"
+uki-engine = { path = "../uki-engine" }
+uki-format = { path = "../uki-format" }

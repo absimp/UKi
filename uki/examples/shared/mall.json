@@ -1,0 +1,1311 @@
+{
+ "title": "Mall Day",
+ "about": "A UKi showcase: one scenario, three engines (Ren'Py, Twine/SugarCube, Godot). Every shop edits the same UKi character; catalogue photos are live UKi renders, some only of a part of her (focus windows).",
+ "player": "Aoi",
+ "views": {
+  "portrait": {
+   "node": "chara/head",
+   "size": 200,
+   "dy": -25
+  },
+  "face": {
+   "node": "chara/head",
+   "size": 95,
+   "dy": -5
+  },
+  "top": {
+   "node": "chara/mune",
+   "size": 200
+  },
+  "bottom": {
+   "node": "chara/dou",
+   "size": 220,
+   "dy": -10
+  },
+  "legs": {
+   "node": "chara/ashi0",
+   "size": 280,
+   "dx": 25
+  },
+  "feet": {
+   "node": "chara/ashi0/foot",
+   "size": 150,
+   "dx": 25,
+   "dy": -25
+  },
+  "full": {
+   "node": "chara",
+   "size": 500
+  },
+  "body": {
+   "node": "chara/dou",
+   "size": 340,
+   "dy": -70
+  },
+  "torso": {
+   "node": "chara/dou",
+   "size": 230,
+   "dy": -55
+  }
+ },
+ "palettes": {
+  "clothes": [
+   "1E1E28",
+   "F2F2F2",
+   "D23C3C",
+   "3C6ED2",
+   "46A05A",
+   "F0C83C",
+   "E678B4",
+   "8C5AC8"
+  ],
+  "hair": [
+   "2B1D14",
+   "6B4226",
+   "D8B25A",
+   "F2E6B8",
+   "B5452A",
+   "E04080",
+   "4A7BD0",
+   "C8C8D0",
+   "7A4AA0"
+  ],
+  "skin": [
+   "FFE9DC",
+   "F6D2B8",
+   "E8B48E",
+   "D49A6C",
+   "B87A4B",
+   "8E5532",
+   "6A3E24",
+   "45281A"
+  ],
+  "eyes": [
+   "5A3A22",
+   "3C6ED2",
+   "46A05A",
+   "8C5AC8",
+   "D23C3C",
+   "C8C8D0",
+   "F0C83C"
+  ],
+  "metal": [
+   "E8C060",
+   "D8D8E0",
+   "C08070",
+   "1E1E28",
+   "E678B4",
+   "3CB8C8"
+  ],
+  "tan": [
+   "D9A070",
+   "B87A4B",
+   "8E5532",
+   "6A3E24"
+  ]
+ },
+ "start": "home",
+ "places": [
+  {
+   "id": "home",
+   "bg": "home",
+   "hub": false,
+   "say": [
+    [
+     "",
+     "Saturday morning. Same old school uniform in the wardrobe, same ponytail since spring."
+    ],
+    [
+     "Aoi",
+     "That's it. I'm going to the mall, and I'm coming back a different girl."
+    ]
+   ],
+   "next": "mall"
+  },
+  {
+   "id": "mall",
+   "bg": "mall",
+   "hub": true,
+   "say": [
+    [
+     "",
+     "The mall hums with music and the smell of pretzels. Where to?"
+    ]
+   ],
+   "leave": "Go home"
+  },
+  {
+   "id": "salon",
+   "name": "Snip hair salon",
+   "bg": "salon",
+   "clerk": "Rei",
+   "say": [
+    [
+     "Rei",
+     "Sit, sit! Pick a cut from the book, I'll make it happen. Dyes are on the shelf."
+    ]
+   ],
+   "bye": [
+    [
+     "Rei",
+     "Gorgeous. Come back when it grows out!"
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Fringe",
+     "tabs": [
+      "Bangs"
+     ],
+     "view": "portrait",
+     "fixed": true,
+     "keep_nodes": [
+      "chara/head/Bangs",
+      "chara/head/Bangs_swap"
+     ]
+    },
+    {
+     "name": "Back",
+     "tabs": [
+      "BackHair"
+     ],
+     "view": "portrait",
+     "keep_nodes": [
+      "chara/HairBack",
+      "chara/HairUshiro"
+     ]
+    },
+    {
+     "name": "Sidelocks",
+     "tabs": [
+      "RightSidelock",
+      "LeftSidelock"
+     ],
+     "view": "portrait",
+     "keep_nodes": [
+      "chara/head/SideBurnLeft",
+      "chara/head/SideBurnRight",
+      "chara/head/SideBurnLeft_swap",
+      "chara/head/SideBurnRight_swap",
+      "chara/SideBurnMiddle"
+     ]
+    },
+    {
+     "name": "Ponytails & buns",
+     "family": "Hairpiece",
+     "view": "portrait"
+    },
+    {
+     "name": "Base",
+     "tabs": [
+      "Hair"
+     ],
+     "view": "portrait",
+     "fixed": true,
+     "keep_nodes": [
+      "chara/head/hair",
+      "chara/head/hairUnder",
+      "chara/head/HairBaseSen"
+     ]
+    },
+    {
+     "name": "Dye",
+     "dye": true,
+     "tabs": [
+      "Hair",
+      "Bangs",
+      "BackHair",
+      "RightSidelock",
+      "LeftSidelock"
+     ],
+     "families": [
+      "Hairpiece"
+     ],
+     "palette": "hair",
+     "slots": [
+      0,
+      1
+     ],
+     "tab_slots": {
+      "Bangs": [
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "boutique",
+   "name": "Stitch & Thread boutique",
+   "bg": "boutique",
+   "clerk": "Nora",
+   "say": [
+    [
+     "Nora",
+     "Welcome in! Everything on the mannequins comes in every colour. Try anything on."
+    ]
+   ],
+   "bye": [
+    [
+     "Nora",
+     "Suits you. Have a lovely day!"
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Blazer",
+     "tabs": [
+      "Jacket"
+     ],
+     "view": "top",
+     "palette": "clothes"
+    },
+    {
+     "name": "Blazer sleeves",
+     "tabs": [
+      "JacketRightSleeve",
+      "JacketLeftSleeve"
+     ],
+     "view": "body",
+     "palette": "clothes",
+     "with": [
+      "Jacket"
+     ]
+    },
+    {
+     "name": "Vest",
+     "tabs": [
+      "Sweater"
+     ],
+     "view": "top",
+     "palette": "clothes"
+    },
+    {
+     "name": "Vest length",
+     "tabs": [
+      "SweaterChest"
+     ],
+     "view": "top",
+     "with": [
+      "Sweater"
+     ]
+    },
+    {
+     "name": "Shirt",
+     "tabs": [
+      "Shirt"
+     ],
+     "view": "top",
+     "palette": "clothes"
+    },
+    {
+     "name": "Shirt sleeves",
+     "tabs": [
+      "ShirtRightSleeve",
+      "ShirtLeftSleeve"
+     ],
+     "view": "body",
+     "palette": "clothes",
+     "with": [
+      "Shirt"
+     ]
+    },
+    {
+     "name": "Shirt length",
+     "tabs": [
+      "ShirtChest"
+     ],
+     "view": "body",
+     "with": [
+      "Shirt"
+     ]
+    },
+    {
+     "name": "Shirt dress",
+     "tabs": [
+      "ShirtLength"
+     ],
+     "view": "body",
+     "palette": "clothes",
+     "with": [
+      "Shirt"
+     ]
+    },
+    {
+     "name": "T-shirt",
+     "tabs": [
+      "Undershirt"
+     ],
+     "view": "top",
+     "palette": "clothes"
+    },
+    {
+     "name": "T-shirt sleeves",
+     "tabs": [
+      "UndershirtRightSleeve",
+      "UndershirtLeftSleeve"
+     ],
+     "view": "body",
+     "palette": "clothes",
+     "with": [
+      "Undershirt"
+     ]
+    },
+    {
+     "name": "T-shirt length",
+     "tabs": [
+      "UndershirtChest"
+     ],
+     "view": "body",
+     "with": [
+      "Undershirt"
+     ]
+    },
+    {
+     "name": "T-shirt dress",
+     "tabs": [
+      "UndershirtLength"
+     ],
+     "view": "body",
+     "palette": "clothes",
+     "with": [
+      "Undershirt"
+     ]
+    },
+    {
+     "name": "Tie",
+     "tabs": [
+      "Tie"
+     ],
+     "view": "top",
+     "palette": "clothes"
+    },
+    {
+     "name": "Skirt",
+     "tabs": [
+      "Skirt"
+     ],
+     "view": "bottom",
+     "palette": "clothes"
+    },
+    {
+     "name": "Pants",
+     "tabs": [
+      "Pants"
+     ],
+     "view": "bottom",
+     "palette": "clothes"
+    },
+    {
+     "name": "Pant legs",
+     "tabs": [
+      "PantsRightLeg",
+      "PantsLeftLeg"
+     ],
+     "view": "legs",
+     "palette": "clothes",
+     "with": [
+      "Pants"
+     ]
+    },
+    {
+     "name": "Belt",
+     "family": "Belt",
+     "view": "bottom",
+     "palette": "clothes"
+    },
+    {
+     "name": "Gloves",
+     "tabs": [
+      "RightGlove",
+      "LeftGlove"
+     ],
+     "view": "body",
+     "palette": "clothes"
+    },
+    {
+     "name": "Glove length",
+     "tabs": [
+      "RightGloveLength",
+      "LeftGloveLength"
+     ],
+     "view": "body",
+     "with": [
+      "RightGlove",
+      "LeftGlove"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shoes",
+   "name": "Step Up shoes & socks",
+   "bg": "shoes",
+   "clerk": "Dan",
+   "say": [
+    [
+     "Dan",
+     "Shoes, boots, socks, tights. Have a seat, I'll bring your size."
+    ]
+   ],
+   "bye": [
+    [
+     "Dan",
+     "Walk in them a bit before you decide. Kidding, they're yours!"
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Shoes",
+     "tabs": [
+      "RightShoe",
+      "LeftShoe"
+     ],
+     "view": "feet",
+     "palette": "clothes"
+    },
+    {
+     "name": "Boot height",
+     "tabs": [
+      "RightShoeTop",
+      "LeftShoeTop"
+     ],
+     "view": "legs",
+     "with": [
+      "RightShoe",
+      "LeftShoe"
+     ],
+     "set": {
+      "RightShoe": 0,
+      "LeftShoe": 0
+     }
+    },
+    {
+     "name": "Socks",
+     "tabs": [
+      "RightSock",
+      "LeftSock"
+     ],
+     "view": "legs",
+     "palette": "clothes"
+    },
+    {
+     "name": "Tights",
+     "tabs": [
+      "Pantyhose"
+     ],
+     "view": "legs",
+     "palette": "clothes"
+    },
+    {
+     "name": "Leg bands",
+     "tabs": [
+      "RightAnklet",
+      "LeftAnklet"
+     ],
+     "view": "legs",
+     "palette": "clothes"
+    }
+   ]
+  },
+  {
+   "id": "undies",
+   "name": "Lace & Co. underwear",
+   "bg": "undies",
+   "clerk": "Mimi",
+   "say": [
+    [
+     "Mimi",
+     "The fitting rooms are free. Pull the curtain if you want to see the set on its own."
+    ]
+   ],
+   "bye": [
+    [
+     "Mimi",
+     "Thanks for stopping by!"
+    ]
+   ],
+   "undress": {
+    "on": "Step into the fitting room",
+    "off": "Step out",
+    "tabs": [
+     "Jacket",
+     "Sweater",
+     "Shirt",
+     "Undershirt",
+     "Tie",
+     "Skirt",
+     "Pants",
+     "Pantyhose"
+    ]
+   },
+   "racks": [
+    {
+     "name": "Bra",
+     "tabs": [
+      "Bra"
+     ],
+     "view": "top",
+     "palette": "clothes",
+     "undressed": true
+    },
+    {
+     "name": "Panties",
+     "tabs": [
+      "Panties"
+     ],
+     "view": "bottom",
+     "palette": "clothes",
+     "undressed": true
+    }
+   ]
+  },
+  {
+   "id": "accessories",
+   "name": "Glimmer accessories",
+   "bg": "accessories",
+   "clerk": "Jun",
+   "say": [
+    [
+     "Jun",
+     "Hats, ribbons, earrings, bracelets... the little things make the outfit."
+    ]
+   ],
+   "bye": [
+    [
+     "Jun",
+     "Sparkle on!"
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Hat",
+     "tabs": [
+      "Hat"
+     ],
+     "view": "portrait",
+     "palette": "clothes"
+    },
+    {
+     "name": "Headband",
+     "tabs": [
+      "Headband"
+     ],
+     "view": "portrait",
+     "palette": "clothes"
+    },
+    {
+     "name": "Ribbon",
+     "family": "Ribbon",
+     "view": "portrait",
+     "palette": "clothes"
+    },
+    {
+     "name": "Earrings",
+     "tabs": [
+      "RightEarring",
+      "LeftEarring"
+     ],
+     "view": "portrait",
+     "palette": "metal"
+    },
+    {
+     "name": "Choker",
+     "tabs": [
+      "Choker"
+     ],
+     "view": "portrait",
+     "palette": "metal"
+    },
+    {
+     "name": "Necklace",
+     "tabs": [
+      "Necklace"
+     ],
+     "view": "top",
+     "palette": "metal"
+    },
+    {
+     "name": "Headphones",
+     "tabs": [
+      "Headphones"
+     ],
+     "view": "portrait",
+     "palette": "clothes"
+    },
+    {
+     "name": "Wristbands",
+     "tabs": [
+      "RightBracelet",
+      "LeftBracelet"
+     ],
+     "view": "body",
+     "palette": "clothes"
+    },
+    {
+     "name": "Bracelets",
+     "tabs": [
+      "RightArmband",
+      "LeftArmband"
+     ],
+     "view": "body",
+     "palette": "metal"
+    }
+   ]
+  },
+  {
+   "id": "optician",
+   "name": "Clear View optician",
+   "bg": "optician",
+   "clerk": "Dr. Hale",
+   "say": [
+    [
+     "Dr. Hale",
+     "Your eyes are fine, but who says glasses are only for seeing? Try a few frames."
+    ]
+   ],
+   "bye": [
+    [
+     "Dr. Hale",
+     "Very distinguished."
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Glasses",
+     "tabs": [
+      "Glasses"
+     ],
+     "view": "face",
+     "palette": "metal"
+    }
+   ]
+  },
+  {
+   "id": "makeup",
+   "name": "Blush Bar makeup",
+   "bg": "makeup",
+   "clerk": "Sasha",
+   "say": [
+    [
+     "Sasha",
+     "Sit under the ring light, darling. Lashes, liner, lenses, blush. Let's play."
+    ]
+   ],
+   "bye": [
+    [
+     "Sasha",
+     "Flawless. Don't touch your face!"
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Eye shape",
+     "tabs": [
+      "Eyes"
+     ],
+     "view": "face"
+    },
+    {
+     "name": "Eyelids",
+     "tabs": [
+      "Eyelids"
+     ],
+     "view": "face"
+    },
+    {
+     "name": "Lashes",
+     "tabs": [
+      "Eyelashes"
+     ],
+     "view": "face"
+    },
+    {
+     "name": "Lower lashes",
+     "tabs": [
+      "LowerLashes"
+     ],
+     "view": "face"
+    },
+    {
+     "name": "Brows",
+     "tabs": [
+      "Eyebrows"
+     ],
+     "view": "face"
+    },
+    {
+     "name": "Lenses",
+     "tabs": [
+      "RightIris",
+      "LeftIris"
+     ],
+     "view": "face",
+     "palette": "eyes"
+    },
+    {
+     "name": "Sparkle",
+     "tabs": [
+      "EyeHighlight"
+     ],
+     "view": "face"
+    },
+    {
+     "name": "Blush",
+     "tabs": [
+      "Cheeks"
+     ],
+     "view": "face"
+    }
+   ],
+   "photos": "girl"
+  },
+  {
+   "id": "tanning",
+   "name": "Sun Deck tanning",
+   "bg": "tanning",
+   "clerk": "Kai",
+   "say": [
+    [
+     "Kai",
+     "Goggles on. Change your base tone, add a tan on top, and pick your tan lines."
+    ]
+   ],
+   "bye": [
+    [
+     "Kai",
+     "Glowing! Drink some water."
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Skin tone",
+     "dye": true,
+     "tabs": [
+      "Skin"
+     ],
+     "palette": "skin"
+    },
+    {
+     "name": "Tan",
+     "dye": true,
+     "tabs": [
+      "Tan"
+     ],
+     "palette": "tan",
+     "wear_option": 14
+    },
+    {
+     "name": "Tan lines",
+     "tabs": [
+      "Tan"
+     ],
+     "view": "torso",
+     "mannequin_colors": {
+      "Skin": [
+       "F6F2EC"
+      ],
+      "Tan": [
+       "C8A27A"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "costume",
+   "name": "Make Believe costumes",
+   "bg": "costume",
+   "clerk": "Pip",
+   "say": [
+    [
+     "Pip",
+     "Cat ears? Dragon horns? Angel wings? It's never too early for cosplay."
+    ]
+   ],
+   "bye": [
+    [
+     "Pip",
+     "Stay magical!"
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Ears",
+     "tabs": [
+      "AnimalEars"
+     ],
+     "view": "portrait",
+     "palette": "hair"
+    },
+    {
+     "name": "Horns",
+     "tabs": [
+      "Horns"
+     ],
+     "view": "portrait",
+     "palette": "clothes"
+    },
+    {
+     "name": "Wings",
+     "tabs": [
+      "Wings"
+     ],
+     "view": "full",
+     "palette": "clothes"
+    },
+    {
+     "name": "Tail",
+     "tabs": [
+      "Tail"
+     ],
+     "view": "full",
+     "palette": "hair"
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "name": "Corner pharmacy",
+   "bg": "pharmacy",
+   "clerk": "Mr. Okafor",
+   "say": [
+    [
+     "Mr. Okafor",
+     "Ah, the experimental shelf. Free samples. Results are... immediate. Side effects are the effects."
+    ]
+   ],
+   "bye": [
+    [
+     "Mr. Okafor",
+     "Remember: one at a time."
+    ]
+   ],
+   "pills": [
+    {
+     "name": "Grow pill",
+     "slider": "Height",
+     "step": 70
+    },
+    {
+     "name": "Shrink pill",
+     "slider": "Height",
+     "step": -70
+    },
+    {
+     "name": "Long-leg pill",
+     "slider": "LegLength",
+     "step": 70
+    },
+    {
+     "name": "Short-leg pill",
+     "slider": "LegLength",
+     "step": -70
+    },
+    {
+     "name": "Big-head pill",
+     "slider": "HeadScale",
+     "step": 70
+    },
+    {
+     "name": "Small-head pill",
+     "slider": "HeadScale",
+     "step": -70
+    },
+    {
+     "name": "Curvy pill",
+     "slider": "TorsoWidth",
+     "step": 80
+    },
+    {
+     "name": "Slim pill",
+     "slider": "TorsoWidth",
+     "step": -80
+    },
+    {
+     "name": "Bust-up pill",
+     "tab": "Breasts",
+     "step": 1
+    },
+    {
+     "name": "Bust-down pill",
+     "tab": "Breasts",
+     "step": -1
+    }
+   ]
+  },
+  {
+   "id": "photobooth",
+   "name": "Snap! photo booth",
+   "bg": "photobooth",
+   "clerk": "Booth",
+   "say": [
+    [
+     "Booth",
+     "SMILE! Strike a pose, or try a move. Three, two, one..."
+    ]
+   ],
+   "bye": [
+    [
+     "Booth",
+     "*whirr* Your photos are ready!"
+    ]
+   ],
+   "racks": [
+    {
+     "name": "Arms",
+     "view": "full",
+     "presets": [
+      {
+       "name": "Relaxed",
+       "sliders": {
+        "RightShoulder": 7,
+        "LeftShoulder": 7,
+        "RightElbow": 0,
+        "LeftElbow": 0
+       }
+      },
+      {
+       "name": "Wave",
+       "sliders": {
+        "RightShoulder": 7,
+        "RightElbow": 0,
+        "LeftShoulder": 60,
+        "LeftElbow": 60
+       }
+      },
+      {
+       "name": "Arms out",
+       "sliders": {
+        "RightShoulder": 60,
+        "LeftShoulder": 60,
+        "RightElbow": 0,
+        "LeftElbow": 0
+       }
+      },
+      {
+       "name": "Hands up",
+       "sliders": {
+        "RightShoulder": 95,
+        "LeftShoulder": 95,
+        "RightElbow": 0,
+        "LeftElbow": 0
+       }
+      },
+      {
+       "name": "Hands on hips",
+       "sliders": {
+        "RightShoulder": 30,
+        "LeftShoulder": 30,
+        "RightElbow": 240,
+        "LeftElbow": 240
+       }
+      },
+      {
+       "name": "Hand on head",
+       "sliders": {
+        "RightShoulder": 7,
+        "RightElbow": 0,
+        "LeftShoulder": 90,
+        "LeftElbow": 60
+       }
+      },
+      {
+       "name": "Thinking",
+       "sliders": {
+        "RightShoulder": 7,
+        "RightElbow": 0,
+        "LeftShoulder": 30,
+        "LeftElbow": 120
+       }
+      },
+      {
+       "name": "Shrug",
+       "sliders": {
+        "RightShoulder": 30,
+        "LeftShoulder": 30,
+        "RightElbow": 60,
+        "LeftElbow": 60
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hands",
+     "tabs": [
+      "RightHandShape",
+      "LeftHandShape"
+     ],
+     "view": "full"
+    },
+    {
+     "name": "Smile",
+     "tabs": [
+      "Mouth"
+     ],
+     "view": "face"
+    },
+    {
+     "name": "Brows",
+     "tabs": [
+      "RightBrowExpression",
+      "LeftBrowExpression"
+     ],
+     "view": "face"
+    },
+    {
+     "name": "Stance",
+     "tabs": [
+      "RightLegPose",
+      "LeftLegPose"
+     ],
+     "view": "full"
+    },
+    {
+     "name": "Prop",
+     "tabs": [
+      "RightProp"
+     ],
+     "view": "full"
+    }
+   ],
+   "photos": "girl",
+   "animations": {
+    "fps": [
+     8,
+     12,
+     24,
+     48,
+     60
+    ],
+    "blink": {
+     "slider": [
+      "RightEyeOpen",
+      "LeftEyeOpen"
+     ],
+     "open": 89,
+     "closed": 40,
+     "every": 3.0,
+     "length": 0.15
+    },
+    "moves": [
+     {
+      "name": "Wave",
+      "length": 1.0,
+      "keys": [
+       [
+        0,
+        {
+         "LeftShoulder": 60,
+         "LeftElbow": 40
+        }
+       ],
+       [
+        0.5,
+        {
+         "LeftShoulder": 60,
+         "LeftElbow": 95
+        }
+       ],
+       [
+        1.0,
+        {
+         "LeftShoulder": 60,
+         "LeftElbow": 40
+        }
+       ]
+      ]
+     },
+     {
+      "name": "Cheer",
+      "length": 0.8,
+      "keys": [
+       [
+        0,
+        {
+         "RightShoulder": 70,
+         "LeftShoulder": 70,
+         "RightElbow": 0,
+         "LeftElbow": 0
+        }
+       ],
+       [
+        0.4,
+        {
+         "RightShoulder": 98,
+         "LeftShoulder": 98,
+         "RightElbow": 0,
+         "LeftElbow": 0
+        }
+       ],
+       [
+        0.8,
+        {
+         "RightShoulder": 70,
+         "LeftShoulder": 70,
+         "RightElbow": 0,
+         "LeftElbow": 0
+        }
+       ]
+      ]
+     },
+     {
+      "name": "Glance",
+      "length": 2.0,
+      "keys": [
+       [
+        0,
+        {
+         "RightLookX": 500,
+         "LeftLookX": 500
+        }
+       ],
+       [
+        0.4,
+        {
+         "RightLookX": 200,
+         "LeftLookX": 200
+        }
+       ],
+       [
+        0.8,
+        {
+         "RightLookX": 200,
+         "LeftLookX": 200
+        }
+       ],
+       [
+        1.2,
+        {
+         "RightLookX": 800,
+         "LeftLookX": 800
+        }
+       ],
+       [
+        1.6,
+        {
+         "RightLookX": 800,
+         "LeftLookX": 800
+        }
+       ],
+       [
+        2.0,
+        {
+         "RightLookX": 500,
+         "LeftLookX": 500
+        }
+       ]
+      ]
+     },
+     {
+      "name": "Shy",
+      "length": 1.6,
+      "keys": [
+       [
+        0,
+        {
+         "RightShoulder": 7,
+         "LeftShoulder": 7,
+         "RightElbow": 0,
+         "LeftElbow": 0
+        }
+       ],
+       [
+        0.5,
+        {
+         "RightShoulder": 30,
+         "LeftShoulder": 30,
+         "RightElbow": 120,
+         "LeftElbow": 120
+        }
+       ],
+       [
+        1.1,
+        {
+         "RightShoulder": 30,
+         "LeftShoulder": 30,
+         "RightElbow": 120,
+         "LeftElbow": 120
+        }
+       ],
+       [
+        1.6,
+        {
+         "RightShoulder": 7,
+         "LeftShoulder": 7,
+         "RightElbow": 0,
+         "LeftElbow": 0
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "ending": [
+  [
+   "",
+   "Back home, Aoi drops her bags and catches herself in the hall mirror."
+  ],
+  [
+   "Aoi",
+   "...Okay. Same time next Saturday."
+  ]
+ ],
+ "mannequin": {
+  "about": "catalogue photos: a faceless wooden figure (skin colour = wood) wearing only the item",
+  "options": {
+   "Breasts": 1
+  },
+  "wear": [],
+  "colors": {
+   "Skin": [
+    "C8A27A"
+   ]
+  },
+  "hide_nodes": [
+   "chara/head/eye0",
+   "chara/head/eye1",
+   "chara/head/eyebrow0",
+   "chara/head/eyebrow1",
+   "chara/head/mouth",
+   "chara/head/nose",
+   "chara/head/noseShadow",
+   "chara/head/hoho",
+   "chara/head/defoEye",
+   "chara/head/eye_swap0",
+   "chara/head/eye_swap1",
+   "chara/head/eyebrow0_swap",
+   "chara/head/eyebrow1_swap",
+   "chara/head/faceKage0",
+   "chara/head/faceKage1",
+   "chara/Emotion",
+   "chara/mune/mune0/mune/Nipple",
+   "chara/mune/mune1/mune/Nipple"
+  ],
+  "hair_nodes": [
+   "chara/head/hair",
+   "chara/head/hairUnder",
+   "chara/head/HairBaseSen",
+   "chara/head/Bangs",
+   "chara/head/Bangs_swap",
+   "chara/head/SideBurnLeft",
+   "chara/head/SideBurnRight",
+   "chara/head/SideBurnLeft_swap",
+   "chara/head/SideBurnRight_swap",
+   "chara/SideBurnMiddle",
+   "chara/HairBack",
+   "chara/HairUshiro"
+  ]
+ },
+ "sprite": {
+  "scale": 1.45,
+  "canvas": {
+   "width": 520,
+   "height": 720,
+   "x": 260,
+   "y": 712
+  }
+ }
+}

@@ -1,0 +1,58 @@
+/* plain SugarCube; only the sidebar picture and the shop panel are styled */
+#ui-bar { width: 22em; }
+#story { margin-left: 24em; }
+#ui-bar.stowed ~ #story { margin-left: 4.5em; }
+#girl-side { position: relative; margin: -1em -1em 1em; height: 36em; background: #111 center / cover no-repeat;
+  border-bottom: 1px solid #444; overflow: hidden; }
+#girl-img { position: absolute; left: 50%; bottom: 0; height: 100%; transform: translateX(-50%); }
+.shop { margin: 1em 0; display: flex; flex-direction: column; gap: 0.5em; }
+.shop .racks, .shop .moves, .shop .swatches, .pills { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.shop button.on { background-color: #a0306c; border-color: #e070b0; }
+.shop .photos { display: flex; align-items: center; gap: 0.35em; }
+.shop .grid { display: grid; grid-template-columns: repeat(4, 120px); gap: 0.35em; }
+.shop .photo { width: 120px; height: 120px; padding: 3px; background: #222; }
+.shop .photo img { width: 112px; height: 112px; display: block; }
+.shop .arrow { font-size: 1.6em; height: 100px; }
+.shop .swatch { width: 32px; height: 32px; padding: 0; border: 1px solid #888; }
+.shop .swatches.small .swatch { width: 22px; height: 22px; }
+.pills { margin: 1em 0; }
+.shop button.pick { margin-left: 0.4em; border: 3px solid #ddd; }
+.shop .picker { display: flex; gap: 0.8em; align-items: center; margin: 0.3em 0 0.6em; }
+.shop .picker .preview { width: 56px; height: 56px; border: 2px solid #ddd; border-radius: 4px; }
+.shop .picker .bars label { display: flex; align-items: center; gap: 0.5em; margin: 0.15em 0; }
+.shop .picker .bars span { width: 6.5em; font-size: 0.85em; }
+.shop .picker input[type=range] { -webkit-appearance: none; appearance: none; width: 16em; height: 16px; border: 1px solid #888; border-radius: 3px; padding: 0; }
+.shop .picker input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 8px; height: 22px; background: #fff; border: 1px solid #000; border-radius: 2px; }
+.shop .picker input[type=range]::-moz-range-thumb { width: 8px; height: 22px; background: #fff; border: 1px solid #000; border-radius: 2px; }
+.shop label.alpha { margin-left: 0.6em; align-self: center; font-size: 0.85em; }
+.shop input.alpha { width: 9em; }
+
+/* the art pack picker (shown over the loading screen when no pack is found) */
+#pack-pick { position: fixed; inset: 0; z-index: 2147483647; background: #111; color: #eee; padding: 2em 1.5em;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1em; }
+#pack-pick p { max-width: 34em; line-height: 1.5; }
+#pack-pick .problem { color: #ff9090; }
+#pack-pick button { font-size: 1.2em; padding: 0.6em 1.4em; }
+
+/* phones and narrow windows: the girl in a strip pinned to the top, the story and shops scrolling under her */
+@media (max-width: 800px) {
+  #ui-bar { position: sticky; top: 0; z-index: 10; width: auto; height: 40vh; min-height: 0; float: none;
+    border-right: none; border-bottom: 1px solid #444; overflow: hidden; }
+  #ui-bar.stowed { left: 0; width: auto; transform: none; }
+  #ui-bar.stowed #ui-bar-body, #ui-bar #ui-bar-body { visibility: visible; opacity: 1; }
+  #ui-bar-tray { display: none; }
+  #ui-bar-body { height: 40vh; margin: 0; padding: 0; overflow: hidden; visibility: visible; }
+  #ui-bar-body > :not(#girl-side) { display: none; }
+  #girl-side { height: 40vh; margin: 0; border-bottom: none; }
+  #story, #ui-bar.stowed ~ #story { margin: 0; padding: 1em 0.8em 3em; }
+  #passages { max-width: none; }
+  .shop .photos { gap: 0.2em; }
+  .shop .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1; }
+  .shop .photo { width: auto; height: auto; aspect-ratio: 1; }
+  .shop .photo img { width: 100%; height: 100%; }
+  .shop .arrow { height: 4em; padding: 0 0.3em; }
+  .shop .picker { flex-wrap: wrap; }
+  .shop .picker .bars { flex: 1; min-width: 14em; }
+  .shop .picker input[type=range] { width: 100%; }
+  .shop input.alpha { flex: 1; min-width: 6em; }
+}

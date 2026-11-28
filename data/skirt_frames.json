@@ -1,0 +1,1382 @@
+[
+ {
+  "path": "chara",
+  "field": "num:sk_d0",
+  "expr": "table[opt(Ashi)]",
+  "when": [],
+  "stage": "skirts",
+  "table": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_d1",
+  "expr": "table[opt(Ashi2)]",
+  "when": [],
+  "stage": "skirts",
+  "table": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_vib",
+  "expr": "worn(Vibrator) && (sk_d0 >= 1 || sk_d1 >= 1)",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_s",
+  "expr": "0.51 * max(0.05, 0.6 * meter(BodyHeight) + 7.5 * meter(BodySize) + (0.1 + 0.1 * meter(BodyHeight)) * meter(Ymove))",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_g",
+  "expr": "floor(450.7 + 0.51 * (-76.5 + 150 * meter(Ymove) + 6000 * meter(BodyYMove) - 930 * meter(Jump)) - 0.9) + 1",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "-1000000",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "max(sk_bot, hitbox('chara/ashi0/foot/actual/foot', hitTest, 3))",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "sk_d0 < 1"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "max(sk_bot, hitbox('chara/ashi1/foot/actual/foot', hitTest, 3))",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "sk_d1 < 1"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "max(sk_bot, hitbox('chara/ashi0/thigh/actual/thigh', hitTest2, 3))",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "sk_d0 >= 1"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "max(sk_bot, hitbox('chara/ashi1/thigh/actual/thigh', hitTest2, 3))",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "sk_d1 >= 1"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "max(sk_bot, hitbox('chara/ashi0/thigh/actual/thigh', hitTest, 3))",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "max(sk_bot, hitbox('chara/ashi1/thigh/actual/thigh', hitTest, 3))",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "max(sk_bot, hitbox('chara/head', hitTest, 3))",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_bot",
+  "expr": "max(sk_bot, bounds('chara/dou/dou_shita', 3))",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_k",
+  "expr": "floor((sk_g - 1 - sk_s * sk_bot + 0.84) / 0.25) + 1",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_n",
+  "expr": "ceil(((sk_k - 0.5) * 0.25 - 440.0) / 0.51)",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_ty",
+  "expr": "round((440.0 + 0.51 * sk_n) / 0.25) * 0.25",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara",
+  "field": "num:sk_all",
+  "expr": "sk_vib || (sk_d0 >= 1) == (sk_d1 >= 1)",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt",
+  "field": "num:Skirt_on",
+  "expr": "shown('chara/dou/dou_Skirt/Skirt') && opt(Skirt) < 42",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt",
+  "field": "num:Skirt_lv",
+  "expr": "table[opt(Skirt)]",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on",
+  "table": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/hit0",
+  "field": "num:Skirt_h0",
+  "expr": "touch('chara/dou/dou_Skirt/Skirt/hit0', hitTest0_, 'chara/ashi0/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && Skirt_lv == 1"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/hit1",
+  "field": "num:Skirt_h1",
+  "expr": "touch('chara/dou/dou_Skirt/Skirt/hit1', hitTest0_, 'chara/ashi1/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && Skirt_lv == 1 && opt(Ashi) != opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/hit1",
+  "field": "num:Skirt_h1",
+  "expr": "Skirt_h0",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && opt(Ashi) == opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0",
+  "field": "num:Skirt_f0",
+  "expr": "sk_vib ? (Skirt_lv == 0 ? 4 : 22) : (sk_d0 >= 1) && (sk_d1 >= 1) ? (Skirt_lv == 0 ? 3 : 21) : sk_d0 >= 1 ? (Skirt_lv == 0 ? 0 : Skirt_h0 + 11) : sk_d1 >= 1 ? (Skirt_lv == 0 ? 2 : Skirt_h0 + 11) : (Skirt_lv == 0 ? 1 : Skirt_h0 + 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0",
+  "field": "jump",
+  "expr": "Skirt_f0",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0",
+  "field": "paint",
+  "expr": "3",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && Skirt_f0 >= 1",
+  "tab": "Skirt",
+  "names": [
+   "chara/dou/dou_Skirt/Skirt/skirt0",
+   "chara/dou/dou_Skirt/Skirt/skirt1"
+  ]
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0",
+  "field": "hide",
+  "expr": "(sk_d0 >= 1) && !(sk_d1 >= 1) && !sk_vib",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0",
+  "field": "show",
+  "expr": "!((sk_d0 >= 1) && !(sk_d1 >= 1) && !sk_vib)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0/right0_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0/right1_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0/right2_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0/right0_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && !sk_all && !(sk_d0 >= 1)"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt0/left1_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && !sk_all && !(sk_d0 >= 1)"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1",
+  "field": "num:Skirt_f1",
+  "expr": "sk_vib ? (Skirt_lv == 0 ? 4 : 22) : (sk_d0 >= 1) && (sk_d1 >= 1) ? (Skirt_lv == 0 ? 3 : 21) : sk_d1 >= 1 ? (Skirt_lv == 0 ? 0 : Skirt_h1 + 11) : sk_d0 >= 1 ? (Skirt_lv == 0 ? 2 : Skirt_h1 + 11) : (Skirt_lv == 0 ? 1 : Skirt_h1 + 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1",
+  "field": "jump",
+  "expr": "Skirt_f1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1",
+  "field": "paint",
+  "expr": "3",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && Skirt_f1 >= 1",
+  "tab": "Skirt",
+  "names": [
+   "chara/dou/dou_Skirt/Skirt/skirt0",
+   "chara/dou/dou_Skirt/Skirt/skirt1"
+  ]
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1",
+  "field": "hide",
+  "expr": "(sk_d1 >= 1) && !(sk_d0 >= 1) && !sk_vib",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1",
+  "field": "show",
+  "expr": "!((sk_d1 >= 1) && !(sk_d0 >= 1) && !sk_vib)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1/left0_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1/left1_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1/left2_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1/right1_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && !sk_all && sk_d0 >= 1"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Skirt/skirt1/left0_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "Skirt_on && !sk_all && sk_d0 >= 1"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt",
+  "field": "num:TsyatuSkirt_on",
+  "expr": "shown('chara/dou/TsyatuOnePiece/Skirt') && opt(TsyatuSkirt) < 38",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt",
+  "field": "num:TsyatuSkirt_lv",
+  "expr": "table[opt(TsyatuSkirt)]",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on",
+  "table": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/hit0",
+  "field": "num:TsyatuSkirt_h0",
+  "expr": "touch('chara/dou/TsyatuOnePiece/Skirt/hit0', hitTest0_, 'chara/ashi0/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && TsyatuSkirt_lv == 1"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/hit1",
+  "field": "num:TsyatuSkirt_h1",
+  "expr": "touch('chara/dou/TsyatuOnePiece/Skirt/hit1', hitTest0_, 'chara/ashi1/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && TsyatuSkirt_lv == 1 && opt(Ashi) != opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/hit0",
+  "field": "num:TsyatuSkirt_h0",
+  "expr": "touch('chara/dou/TsyatuOnePiece/Skirt/hit0', hitTest1_, 'chara/ashi0/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && TsyatuSkirt_lv == 2"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/hit1",
+  "field": "num:TsyatuSkirt_h1",
+  "expr": "touch('chara/dou/TsyatuOnePiece/Skirt/hit1', hitTest1_, 'chara/ashi1/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && TsyatuSkirt_lv == 2 && opt(Ashi) != opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/hit1",
+  "field": "num:TsyatuSkirt_h1",
+  "expr": "TsyatuSkirt_h0",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && opt(Ashi) == opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0",
+  "field": "num:TsyatuSkirt_f0",
+  "expr": "sk_vib ? (TsyatuSkirt_lv == 0 ? 4 : 22) : (sk_d0 >= 1) && (sk_d1 >= 1) ? (TsyatuSkirt_lv == 0 ? 3 : 21) : sk_d0 >= 1 ? (TsyatuSkirt_lv == 0 ? 0 : TsyatuSkirt_h0 + 11) : sk_d1 >= 1 ? (TsyatuSkirt_lv == 0 ? 2 : TsyatuSkirt_h0 + 11) : (TsyatuSkirt_lv == 0 ? 1 : TsyatuSkirt_h0 + 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0",
+  "field": "jump",
+  "expr": "TsyatuSkirt_f0",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0",
+  "field": "paint",
+  "expr": "3",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && TsyatuSkirt_f0 >= 1",
+  "tab": "TsyatuSkirt",
+  "names": [
+   "chara/dou/TsyatuOnePiece/Skirt/skirt0",
+   "chara/dou/TsyatuOnePiece/Skirt/skirt1"
+  ]
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0",
+  "field": "hide",
+  "expr": "(sk_d0 >= 1) && !(sk_d1 >= 1) && !sk_vib",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0",
+  "field": "show",
+  "expr": "!((sk_d0 >= 1) && !(sk_d1 >= 1) && !sk_vib)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0/right0_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0/right1_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0/right2_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0/right0_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && !sk_all && !(sk_d0 >= 1)"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt0/left1_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && !sk_all && !(sk_d0 >= 1)"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1",
+  "field": "num:TsyatuSkirt_f1",
+  "expr": "sk_vib ? (TsyatuSkirt_lv == 0 ? 4 : 22) : (sk_d0 >= 1) && (sk_d1 >= 1) ? (TsyatuSkirt_lv == 0 ? 3 : 21) : sk_d1 >= 1 ? (TsyatuSkirt_lv == 0 ? 0 : TsyatuSkirt_h1 + 11) : sk_d0 >= 1 ? (TsyatuSkirt_lv == 0 ? 2 : TsyatuSkirt_h1 + 11) : (TsyatuSkirt_lv == 0 ? 1 : TsyatuSkirt_h1 + 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1",
+  "field": "jump",
+  "expr": "TsyatuSkirt_f1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1",
+  "field": "paint",
+  "expr": "3",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && TsyatuSkirt_f1 >= 1",
+  "tab": "TsyatuSkirt",
+  "names": [
+   "chara/dou/TsyatuOnePiece/Skirt/skirt0",
+   "chara/dou/TsyatuOnePiece/Skirt/skirt1"
+  ]
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1",
+  "field": "hide",
+  "expr": "(sk_d1 >= 1) && !(sk_d0 >= 1) && !sk_vib",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1",
+  "field": "show",
+  "expr": "!((sk_d1 >= 1) && !(sk_d0 >= 1) && !sk_vib)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1/left0_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1/left1_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1/left2_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1/right1_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && !sk_all && sk_d0 >= 1"
+ },
+ {
+  "path": "chara/dou/TsyatuOnePiece/Skirt/skirt1/left0_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "TsyatuSkirt_on && !sk_all && sk_d0 >= 1"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt",
+  "field": "num:YsyatuSkirt_on",
+  "expr": "shown('chara/dou/YsyatuOnePiece/Skirt') && opt(YsyatuSkirt) < 38",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt",
+  "field": "num:YsyatuSkirt_lv",
+  "expr": "table[opt(YsyatuSkirt)]",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on",
+  "table": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/hit0",
+  "field": "num:YsyatuSkirt_h0",
+  "expr": "touch('chara/dou/YsyatuOnePiece/Skirt/hit0', hitTest0_, 'chara/ashi0/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && YsyatuSkirt_lv == 1"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/hit1",
+  "field": "num:YsyatuSkirt_h1",
+  "expr": "touch('chara/dou/YsyatuOnePiece/Skirt/hit1', hitTest0_, 'chara/ashi1/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && YsyatuSkirt_lv == 1 && opt(Ashi) != opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/hit0",
+  "field": "num:YsyatuSkirt_h0",
+  "expr": "touch('chara/dou/YsyatuOnePiece/Skirt/hit0', hitTest1_, 'chara/ashi0/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && YsyatuSkirt_lv == 2"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/hit1",
+  "field": "num:YsyatuSkirt_h1",
+  "expr": "touch('chara/dou/YsyatuOnePiece/Skirt/hit1', hitTest1_, 'chara/ashi1/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && YsyatuSkirt_lv == 2 && opt(Ashi) != opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/hit1",
+  "field": "num:YsyatuSkirt_h1",
+  "expr": "YsyatuSkirt_h0",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && opt(Ashi) == opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0",
+  "field": "num:YsyatuSkirt_f0",
+  "expr": "sk_vib ? (YsyatuSkirt_lv == 0 ? 4 : 22) : (sk_d0 >= 1) && (sk_d1 >= 1) ? (YsyatuSkirt_lv == 0 ? 3 : 21) : sk_d0 >= 1 ? (YsyatuSkirt_lv == 0 ? 0 : YsyatuSkirt_h0 + 11) : sk_d1 >= 1 ? (YsyatuSkirt_lv == 0 ? 2 : YsyatuSkirt_h0 + 11) : (YsyatuSkirt_lv == 0 ? 1 : YsyatuSkirt_h0 + 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0",
+  "field": "jump",
+  "expr": "YsyatuSkirt_f0",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0",
+  "field": "paint",
+  "expr": "3",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && YsyatuSkirt_f0 >= 1",
+  "tab": "YsyatuSkirt",
+  "names": [
+   "chara/dou/YsyatuOnePiece/Skirt/skirt0",
+   "chara/dou/YsyatuOnePiece/Skirt/skirt1"
+  ]
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0",
+  "field": "hide",
+  "expr": "(sk_d0 >= 1) && !(sk_d1 >= 1) && !sk_vib",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0",
+  "field": "show",
+  "expr": "!((sk_d0 >= 1) && !(sk_d1 >= 1) && !sk_vib)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0/right0_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0/right1_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0/right2_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0/right0_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && !sk_all && !(sk_d0 >= 1)"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt0/left1_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && !sk_all && !(sk_d0 >= 1)"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1",
+  "field": "num:YsyatuSkirt_f1",
+  "expr": "sk_vib ? (YsyatuSkirt_lv == 0 ? 4 : 22) : (sk_d0 >= 1) && (sk_d1 >= 1) ? (YsyatuSkirt_lv == 0 ? 3 : 21) : sk_d1 >= 1 ? (YsyatuSkirt_lv == 0 ? 0 : YsyatuSkirt_h1 + 11) : sk_d0 >= 1 ? (YsyatuSkirt_lv == 0 ? 2 : YsyatuSkirt_h1 + 11) : (YsyatuSkirt_lv == 0 ? 1 : YsyatuSkirt_h1 + 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1",
+  "field": "jump",
+  "expr": "YsyatuSkirt_f1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1",
+  "field": "paint",
+  "expr": "3",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && YsyatuSkirt_f1 >= 1",
+  "tab": "YsyatuSkirt",
+  "names": [
+   "chara/dou/YsyatuOnePiece/Skirt/skirt0",
+   "chara/dou/YsyatuOnePiece/Skirt/skirt1"
+  ]
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1",
+  "field": "hide",
+  "expr": "(sk_d1 >= 1) && !(sk_d0 >= 1) && !sk_vib",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1",
+  "field": "show",
+  "expr": "!((sk_d1 >= 1) && !(sk_d0 >= 1) && !sk_vib)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1/left0_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1/left1_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1/left2_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1/right1_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && !sk_all && sk_d0 >= 1"
+ },
+ {
+  "path": "chara/dou/YsyatuOnePiece/Skirt/skirt1/left0_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "YsyatuSkirt_on && !sk_all && sk_d0 >= 1"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt",
+  "field": "num:VestSkirt_on",
+  "expr": "shown('chara/dou/VestOnePiece/Skirt') && opt(VestSkirt) < 38",
+  "when": [],
+  "stage": "skirts"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt",
+  "field": "num:VestSkirt_lv",
+  "expr": "table[opt(VestSkirt)]",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on",
+  "table": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/hit0",
+  "field": "num:VestSkirt_h0",
+  "expr": "touch('chara/dou/VestOnePiece/Skirt/hit0', hitTest0_, 'chara/ashi0/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && VestSkirt_lv == 1"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/hit1",
+  "field": "num:VestSkirt_h1",
+  "expr": "touch('chara/dou/VestOnePiece/Skirt/hit1', hitTest0_, 'chara/ashi1/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && VestSkirt_lv == 1 && opt(Ashi) != opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/hit0",
+  "field": "num:VestSkirt_h0",
+  "expr": "touch('chara/dou/VestOnePiece/Skirt/hit0', hitTest1_, 'chara/ashi0/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && VestSkirt_lv == 2"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/hit1",
+  "field": "num:VestSkirt_h1",
+  "expr": "touch('chara/dou/VestOnePiece/Skirt/hit1', hitTest1_, 'chara/ashi1/thigh/actual/thigh', SHitTest, 12, sk_s, 59.75, sk_ty, 0.1, -0.1, 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && VestSkirt_lv == 2 && opt(Ashi) != opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/hit1",
+  "field": "num:VestSkirt_h1",
+  "expr": "VestSkirt_h0",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && opt(Ashi) == opt(Ashi2)"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0",
+  "field": "num:VestSkirt_f0",
+  "expr": "sk_vib ? (VestSkirt_lv == 0 ? 4 : 22) : (sk_d0 >= 1) && (sk_d1 >= 1) ? (VestSkirt_lv == 0 ? 3 : 21) : sk_d0 >= 1 ? (VestSkirt_lv == 0 ? 0 : VestSkirt_h0 + 11) : sk_d1 >= 1 ? (VestSkirt_lv == 0 ? 2 : VestSkirt_h0 + 11) : (VestSkirt_lv == 0 ? 1 : VestSkirt_h0 + 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0",
+  "field": "jump",
+  "expr": "VestSkirt_f0",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0",
+  "field": "paint",
+  "expr": "3",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && VestSkirt_f0 >= 1",
+  "tab": "VestSkirt",
+  "names": [
+   "chara/dou/VestOnePiece/Skirt/skirt0",
+   "chara/dou/VestOnePiece/Skirt/skirt1"
+  ]
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0",
+  "field": "hide",
+  "expr": "(sk_d0 >= 1) && !(sk_d1 >= 1) && !sk_vib",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0",
+  "field": "show",
+  "expr": "!((sk_d0 >= 1) && !(sk_d1 >= 1) && !sk_vib)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0/right0_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0/right1_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0/right2_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0/right0_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && !sk_all && !(sk_d0 >= 1)"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt0/left1_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && !sk_all && !(sk_d0 >= 1)"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1",
+  "field": "num:VestSkirt_f1",
+  "expr": "sk_vib ? (VestSkirt_lv == 0 ? 4 : 22) : (sk_d0 >= 1) && (sk_d1 >= 1) ? (VestSkirt_lv == 0 ? 3 : 21) : sk_d1 >= 1 ? (VestSkirt_lv == 0 ? 0 : VestSkirt_h1 + 11) : sk_d0 >= 1 ? (VestSkirt_lv == 0 ? 2 : VestSkirt_h1 + 11) : (VestSkirt_lv == 0 ? 1 : VestSkirt_h1 + 1)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1",
+  "field": "jump",
+  "expr": "VestSkirt_f1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1",
+  "field": "paint",
+  "expr": "3",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && VestSkirt_f1 >= 1",
+  "tab": "VestSkirt",
+  "names": [
+   "chara/dou/VestOnePiece/Skirt/skirt0",
+   "chara/dou/VestOnePiece/Skirt/skirt1"
+  ]
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1",
+  "field": "hide",
+  "expr": "(sk_d1 >= 1) && !(sk_d0 >= 1) && !sk_vib",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1",
+  "field": "show",
+  "expr": "!((sk_d1 >= 1) && !(sk_d0 >= 1) && !sk_vib)",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1/left0_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1/left1_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1/left2_*",
+  "field": "hide",
+  "expr": "sk_all",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1/right1_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && !sk_all && sk_d0 >= 1"
+ },
+ {
+  "path": "chara/dou/VestOnePiece/Skirt/skirt1/left0_*",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "skirts",
+  "when_expr": "VestSkirt_on && !sk_all && sk_d0 >= 1"
+ }
+]

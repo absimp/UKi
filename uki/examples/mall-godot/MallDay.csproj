@@ -1,0 +1,12 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>disable</Nullable>
+    <RootNamespace>MallDay</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the UKi C# library, shared with other projects -->
+    <Compile Include="../../bindings/csharp/Uki.cs" Link="Uki.cs" />
+  </ItemGroup>
+</Project>

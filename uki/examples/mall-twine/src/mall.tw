@@ -1,0 +1,100 @@
+:: StoryTitle
+Mall Day
+
+:: StoryData
+{
+  "ifid": "6D1A3C52-8E4B-4F7A-9C11-2B5E7A0D4F93",
+  "format": "SugarCube",
+  "format-version": "2.37.3",
+  "start": "home"
+}
+
+:: StoryInit
+<<set $girl to null>>
+<<set $where to "home">>
+<<set $undressed to false>>
+<<set $anim to null>>
+<<set $fps to 24>>
+<<set $blink to true>>
+
+:: home
+<<lines "home">>
+
+[[Head to the mall|mall]]
+
+:: mall
+<<lines "mall">>
+
+* [[Snip hair salon|salon]]
+* [[Stitch & Thread boutique|boutique]]
+* [[Step Up shoes & socks|shoes]]
+* [[Lace & Co. underwear|undies]]
+* [[Glimmer accessories|accessories]]
+* [[Clear View optician|optician]]
+* [[Blush Bar makeup|makeup]]
+* [[Sun Deck tanning|tanning]]
+* [[Make Believe costumes|costume]]
+* [[Corner pharmacy|pharmacy]]
+* [[Snap! photo booth|photobooth]]
+
+[[Go home|end]]
+
+:: salon
+<<lines "salon">>
+<<shop "salon">>
+[[Back to the mall|mall]]
+
+:: boutique
+<<lines "boutique">>
+<<shop "boutique">>
+[[Back to the mall|mall]]
+
+:: shoes
+<<lines "shoes">>
+<<shop "shoes">>
+[[Back to the mall|mall]]
+
+:: undies
+<<lines "undies">>
+<<shop "undies">>
+[[Back to the mall|mall]]
+
+:: accessories
+<<lines "accessories">>
+<<shop "accessories">>
+[[Back to the mall|mall]]
+
+:: optician
+<<lines "optician">>
+<<shop "optician">>
+[[Back to the mall|mall]]
+
+:: makeup
+<<lines "makeup">>
+<<shop "makeup">>
+[[Back to the mall|mall]]
+
+:: tanning
+<<lines "tanning">>
+<<shop "tanning">>
+[[Back to the mall|mall]]
+
+:: costume
+<<lines "costume">>
+<<shop "costume">>
+[[Back to the mall|mall]]
+
+:: pharmacy
+<<lines "pharmacy">>
+<<pills "pharmacy">>
+[[Back to the mall|mall]]
+
+:: photobooth
+<<lines "photobooth">>
+<<shop "photobooth">>
+[[Back to the mall|mall]]
+
+:: end
+<<lines "ending">>
+
+<<link "Play again">><<run Engine.restart()>><</link>>

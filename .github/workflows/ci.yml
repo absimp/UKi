@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: uki
+      - name: Build
+        working-directory: uki
+        run: cargo build --release
+      - name: Tests (the picture test skips without a pack)
+        working-directory: uki
+        run: cargo test --release
+      - name: WebAssembly
+        working-directory: uki
+        run: cargo build --release -p uki-ffi --target wasm32-unknown-unknown
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uki-windows-x64
+          path: |
+            uki/target/release/uki.dll
+            uki/target/release/uki-convert.exe
+            uki/target/wasm32-unknown-unknown/release/uki.wasm

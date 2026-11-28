@@ -1,0 +1,102 @@
+[
+ {
+  "family": "Ribon",
+  "attach": 92,
+  "side": 0,
+  "node": "arm2/actual"
+ },
+ {
+  "family": "Ribon",
+  "attach": 93,
+  "side": 0,
+  "node": "arm0",
+  "slider": "LeftArmFrame",
+  "steps": 359,
+  "per": 1,
+  "offset": 0
+ },
+ {
+  "family": "Ribon",
+  "attach": 94,
+  "side": 0,
+  "slider": "LeftHand2",
+  "steps": 99,
+  "per": -1.2,
+  "offset": 30
+ },
+ {
+  "family": "Ribon",
+  "attach": 92,
+  "side": 1,
+  "node": "arm2/actual"
+ },
+ {
+  "family": "Ribon",
+  "attach": 93,
+  "side": 1,
+  "node": "arm0",
+  "slider": "RightArmFrame",
+  "steps": 359,
+  "per": 1,
+  "offset": 0
+ },
+ {
+  "family": "Ribon",
+  "attach": 94,
+  "side": 1,
+  "slider": "RightHand2",
+  "steps": 99,
+  "per": -1.2,
+  "offset": 30
+ },
+ {
+  "family": "HairEx",
+  "attach": 92,
+  "side": 0,
+  "node": "arm2/actual"
+ },
+ {
+  "family": "HairEx",
+  "attach": 93,
+  "side": 0,
+  "node": "arm0",
+  "slider": "LeftArmFrame",
+  "steps": 359,
+  "per": 1,
+  "offset": 0
+ },
+ {
+  "family": "HairEx",
+  "attach": 94,
+  "side": 0,
+  "slider": "LeftHand2",
+  "steps": 99,
+  "per": -1.2,
+  "offset": 30
+ },
+ {
+  "family": "HairEx",
+  "attach": 92,
+  "side": 1,
+  "node": "arm2/actual"
+ },
+ {
+  "family": "HairEx",
+  "attach": 93,
+  "side": 1,
+  "node": "arm0",
+  "slider": "RightArmFrame",
+  "steps": 359,
+  "per": 1,
+  "offset": 0
+ },
+ {
+  "family": "HairEx",
+  "attach": 94,
+  "side": 1,
+  "slider": "RightHand2",
+  "steps": 99,
+  "per": -1.2,
+  "offset": 30
+ }
+]

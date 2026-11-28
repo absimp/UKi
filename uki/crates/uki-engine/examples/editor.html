@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>UKi editor</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13px system-ui, sans-serif; background: #1e1f24; color: #ddd; display: flex; height: 100vh; }
+  #side { width: 430px; overflow-y: auto; padding: 8px 10px 40px; border-right: 1px solid #333; }
+  #view { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; position: relative;
+          background: repeating-conic-gradient(#2a2b31 0 25%, #25262b 0 50%) 0 0 / 24px 24px; }
+  #view img { max-height: 100%; max-width: 100%; image-rendering: auto; }
+  #view.zoom img { max-height: none; max-width: none; }
+  #view.busy img { opacity: .85; }
+  details { border-bottom: 1px solid #2c2d33; }
+  summary { cursor: pointer; padding: 6px 2px; font-weight: 600; color: #fff; }
+  .row { display: grid; grid-template-columns: 130px 1fr auto; gap: 6px; align-items: center; padding: 2px 0 2px 6px; }
+  .row label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #bbb; }
+  .row .ctl { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  select, button { background: #2b2c33; color: #ddd; border: 1px solid #44454d; border-radius: 3px; padding: 1px 4px; font: inherit; }
+  button { cursor: pointer; }
+  input[type=range] { width: 100%; }
+  input[type=color] { width: 22px; height: 18px; padding: 0; border: 1px solid #555; background: none; cursor: pointer; }
+  input[type=color].unset { opacity: .25; }
+  .num { width: 34px; text-align: right; color: #999; font-variant-numeric: tabular-nums; }
+  .copy { margin: 4px 0 8px 6px; padding: 4px 6px; border-left: 2px solid #555; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 4px 0 8px; }
+  .muted { color: #777; }
+  .off label { color: #666; }
+</style>
+</head>
+<body>
+<div id="side">
+  <div class="bar">
+    <select id="scale" title="zoom"><option value="0.5">50%</option><option value="1">100%</option><option value="1.5">150%</option><option value="2" selected>200%</option><option value="3">300%</option></select>
+    <button id="random">Random</button>
+    <button id="reset">Reset all</button>
+    <input id="filter" placeholder="filter…" style="flex:1;background:#2b2c33;color:#ddd;border:1px solid #44454d;border-radius:3px;padding:2px 4px">
+  </div>
+  <div id="panels"></div>
+</div>
+<div id="view"><img id="img"></div>
+<script>
+let pack, state;
+// a new character wears the base's accessory copies (ponytail, scrunchie): the pack lists them
+const baseCopies = () => structuredClone(pack?.default_copies ?? []);
+const fresh = () => ({options: {}, worn: {}, settings: {}, colors: {}, sliders: {}, copies: baseCopies()});
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  const {dataset, ...rest} = attrs;
+  Object.assign(e, rest);
+  Object.assign(e.dataset, dataset ?? {});
+  e.append(...kids);
+  return e;
+};
+
+// --- rendering: one request at a time, always the latest state
+let busy = false, again = false, url = null;
+async function render() {
+  if (busy) { again = true; return; }
+  busy = true; document.getElementById('view').classList.add('busy');
+  const scale = parseFloat(document.getElementById('scale').value);
+  try {
+    const r = await fetch('/render', {method: 'POST', body: JSON.stringify({...state, scale})});
+    const b = await r.blob();
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(b);
+    document.getElementById('img').src = url;
+  } finally {
+    busy = false; document.getElementById('view').classList.remove('busy');
+    if (again) { again = false; render(); }
+  }
+}
+document.getElementById('view').classList.toggle('zoom', true);
+document.getElementById('scale').onchange = () => { document.getElementById('view').classList.toggle('zoom', true); render(); };
+
+function colorInput(get, set) {
+  const c = el('input', {type: 'color'});
+  const v = get();
+  if (v) c.value = '#' + v; else c.classList.add('unset');
+  c.oninput = () => { c.classList.remove('unset'); set(c.value.slice(1).toUpperCase()); render(); };
+  c.oncontextmenu = e => { e.preventDefault(); c.classList.add('unset'); set(null); render(); };
+  c.title = 'right-click: item colour';
+  return c;
+}
+
+function slider(range, def, get, set) {
+  const r = el('input', {type: 'range', min: 0, max: range, value: get() ?? def});
+  const n = el('span', {className: 'num', textContent: r.value});
+  r.oninput = () => { n.textContent = r.value; set(+r.value); render(); };
+  r.ondblclick = () => { r.value = def; n.textContent = def; set(undefined); render(); };
+  r.title = 'double-click: default';
+  return [r, n];
+}
+
+function tabRow(t) {
+  const sel = el('select');
+  for (let i = 0; i < t.count; i++) sel.append(el('option', {value: i, textContent: i}));
+  sel.value = state.options[t.name] ?? t.default;
+  const ctl = el('div', {className: 'ctl'}, sel);
+  // worn as the engine decides it: an explicit choice, else worn when a non-default option is picked
+  const worn = () => state.worn[t.name] ?? ((state.options[t.name] ?? t.default) !== t.default || t.worn);
+  const w = t.switch ? el('input', {type: 'checkbox', title: 'worn'}) : null;
+  sel.onchange = () => { state.options[t.name] = +sel.value; delete state.worn[t.name]; if (w) w.checked = worn(); render(); };
+  if (w) {
+    w.checked = worn();
+    w.onchange = () => { state.worn[t.name] = w.checked; render(); };
+    ctl.append(w);
+  }
+  for (const s of t.settings) {
+    const ss = el('select', {title: s.field});
+    for (const v of s.values) ss.append(el('option', {value: v, textContent: `${s.field} ${v}`}));
+    ss.value = state.settings[t.name]?.[s.field] ?? s.default;
+    ss.onchange = () => { (state.settings[t.name] ??= {})[s.field] = +ss.value; render(); };
+    ctl.append(ss);
+  }
+  const cols = el('div', {className: 'ctl'});
+  for (let i = 0; i < t.slots; i++)
+    cols.append(colorInput(() => state.colors[t.name]?.[i], v => { (state.colors[t.name] ??= [null, null, null])[i] = v; }));
+  return el('div', {className: 'row', dataset: {key: (t.name + ' ' + t.label + ' ' + t.category).toLowerCase()}},
+            el('label', {textContent: t.label, title: t.name}), ctl, cols);
+}
+
+function sliderRow(s) {
+  const [r, n] = slider(s.range, s.default, () => state.sliders[s.name], v => { if (v === undefined) delete state.sliders[s.name]; else state.sliders[s.name] = v; });
+  return el('div', {className: 'row', dataset: {key: (s.name + ' ' + s.category).toLowerCase()}}, el('label', {textContent: s.name, title: s.name}), r, n);
+}
+
+function copyBox(f, c, list) {
+  const box = el('div', {className: 'copy'});
+  const opt = el('select'); for (let i = 0; i < f.count; i++) opt.append(el('option', {value: i, textContent: i}));
+  opt.value = c.option; opt.onchange = () => { c.option = +opt.value; render(); };
+  const at = el('select', {title: 'attach point'}); for (const a of f.attach) at.append(el('option', {value: a, textContent: 'at ' + a}));
+  at.value = c.attach ?? f.default_attach; at.onchange = () => { c.attach = +at.value; render(); };
+  const dp = el('select', {title: 'layer depth'}); for (const d of f.depths) dp.append(el('option', {value: d, textContent: 'depth ' + d}));
+  dp.value = c.depth ?? f.default_depth; dp.onchange = () => { c.depth = +dp.value; render(); };
+  const sd = el('select', {title: 'sides'}); [['0', 'both'], ['2', 'left'], ['1', 'right']].forEach(([v, l]) => sd.append(el('option', {value: v, textContent: l})));
+  sd.value = String(c.sides); sd.onchange = () => { c.sides = +sd.value; render(); };
+  const del = el('button', {textContent: '✕', title: 'remove'});
+  del.onclick = () => { list.splice(list.indexOf(c), 1); state.copies = state.copies.filter(x => x !== c); build(); render(); };
+  const cols = el('div', {className: 'ctl'});
+  for (let i = 0; i < 3; i++) cols.append(colorInput(() => c.colors[i], v => { c.colors[i] = v; }));
+  box.append(el('div', {className: 'ctl'}, opt, at, dp, sd, cols, del));
+  const sl = el('details', {}, el('summary', {textContent: 'sliders', className: 'muted'}));
+  for (const s of f.sliders) {
+    const [r, n] = slider(s.range, s.default, () => c.sliders[s.name], v => { if (v === undefined) delete c.sliders[s.name]; else c.sliders[s.name] = v; });
+    sl.append(el('div', {className: 'row'}, el('label', {textContent: s.name.replace(f.name, '')}), r, n));
+  }
+  box.append(sl);
+  return box;
+}
+
+const open = new Set();
+function section(title, rows) {
+  const d = el('details', {}, el('summary', {textContent: title}), ...rows);
+  d.open = open.has(title);
+  d.ontoggle = () => d.open ? open.add(title) : open.delete(title);
+  return d;
+}
+
+function build() {
+  const panels = document.getElementById('panels');
+  panels.textContent = '';
+  // accessories first: the newest part
+  for (const f of pack.accessories) {
+    const mine = state.copies.filter(c => c.family === f.name);
+    const add = el('button', {textContent: '+ ' + f.name});
+    add.onclick = () => {
+      state.copies.push({family: f.name, option: 0, attach: f.default_attach, depth: f.default_depth, sides: 0, sliders: {}, colors: [null, null, null]});
+      open.add('Accessory: ' + f.name); build(); render();
+    };
+    panels.append(section('Accessory: ' + f.name, [...mine.map(c => copyBox(f, c, mine)), el('div', {className: 'bar'}, add)]));
+  }
+  const cats = {};
+  for (const t of pack.tabs) (cats[t.category] ??= []).push(t);
+  for (const [c, ts] of Object.entries(cats)) panels.append(section(c, ts.map(tabRow)));
+  const sc = {};
+  for (const s of pack.sliders) (sc[s.category] ??= []).push(s);
+  for (const [c, ss] of Object.entries(sc)) panels.append(section('Sliders: ' + c, ss.map(sliderRow)));
+  applyFilter();
+}
+
+function applyFilter() {
+  const q = document.getElementById('filter').value.trim().toLowerCase();
+  for (const d of document.querySelectorAll('#panels > details')) {
+    let any = false;
+    for (const r of d.querySelectorAll(':scope > .row')) {
+      const hit = !q || r.dataset.key.includes(q);
+      r.style.display = hit ? '' : 'none'; any ||= hit;
+    }
+    d.style.display = !q || any || d.querySelector('summary').textContent.toLowerCase().includes(q) ? '' : 'none';
+    if (q && any) d.open = true;
+  }
+}
+document.getElementById('filter').oninput = applyFilter;
+document.getElementById('reset').onclick = () => { state = fresh(); build(); render(); };
+// random character: base-worn items mostly stay on, other wearables sometimes; random options, some
+// colours, a few slider nudges and accessories (genitals stay as in the base)
+const SKIP = new Set(['Tin']);
+const pick = n => Math.floor(Math.random() * n);
+const hex = () => pick(1 << 24).toString(16).padStart(6, '0').toUpperCase();
+function randomize() {
+  state = fresh();
+  for (const t of pack.tabs) {
+    if (SKIP.has(t.category) || t.count < 2) continue;
+    if (t.switch) {
+      const on = Math.random() < (t.worn ? 0.85 : 0.25);
+      state.worn[t.name] = on;
+      if (!on) continue;
+    }
+    state.options[t.name] = pick(t.count);
+    if (t.slots && Math.random() < 0.4) state.colors[t.name] = [hex(), hex(), hex()].map((c, i) => i < t.slots ? c : null);
+  }
+  for (const s of pack.sliders) {
+    if (Math.random() < 0.12 && s.category !== 'Pose' && s.category !== 'FootPose')
+      state.sliders[s.name] = Math.round(s.default + (Math.random() - 0.5) * 0.4 * s.range);
+  }
+  for (const f of pack.accessories) {
+    if (f.name === 'HairEx' || f.name === 'Ribon') continue; // keep the base's ponytail and scrunchie
+    if (Math.random() < 0.3) state.copies.push({family: f.name, option: pick(f.count), attach: f.attach[pick(f.attach.length)], depth: f.default_depth, sides: 0, sliders: {}, colors: [null, null, null]});
+  }
+  build(); render();
+}
+// KKL's own random button (menu/Tab_RandomClass.as), as if every category's dice were clicked on
+// the base character: only rows KKL marks "_random" roll; per row the category's dice say what may
+// change: option (uniform), slider (uniform over KKL's range for its meter type), worn 0/1, layer
+// depth 0/1 and flip 0/1 (with the option), colours. Accessories roll their first copy only (KKL
+// rolls the selected slot).
+const METER = {0: 100, 1: 360, 2: 1000, 3: 1000, 4: 3600};
+const SKIP_CATS = new Set(['Character', 'EasyCharacter', 'CharaFilter', 'Hand', 'Vibrator', 'HairEx']);
+// a colour from the KKL palette of this tab's option's slot (right-side twins use the left one's;
+// unknown -> the general clothes palette)
+function kklColor(name, option, slot) {
+  const R = pack.random;
+  const d = R.dress[name] ?? R.dress[name.replace(/1$/, '0')] ?? R.dress[name.replace('Right', 'Left')];
+  const o = d ? (d.length === 1 ? d[0] : d[option] ?? d[0]) : null;
+  const p = R.palettes[o?.[slot] ?? 0];
+  return p[pick(p.length)];
+}
+function randomizeKKL() {
+  state = fresh();
+  const tabs = new Map(pack.tabs.map(t => [t.name, t]));
+  const sliders = new Map(pack.sliders.map(s => [s.name, s]));
+  const fams = new Map(pack.accessories.map(f => [f.name, f]));
+  for (const [cat, c] of Object.entries(pack.random.categories)) {
+    if (SKIP_CATS.has(cat)) continue;
+    const dice = c.dice;
+    for (const [name, row] of Object.entries(c.rows)) {
+      const range = METER[row._meterType ?? 0];
+      if (row._data) { // accessory family (KKL "charaPlus"): the first copy
+        const fam = name.replace(/(Scale|Rotation|Alpha|ScaleX)$/, '');
+        const f = fams.get(fam);
+        if (!f) continue;
+        let copy = state.copies.find(x => x.family === fam);
+        if (name === fam) {
+          if (dice._visible && Math.random() < 0.5) { state.copies = state.copies.filter(x => x !== copy); continue; }
+          if (!copy) { copy = {family: fam, option: 0, attach: f.default_attach, depth: f.default_depth, sides: 0, sliders: {}, colors: [null, null, null]}; state.copies.push(copy); }
+          if (dice._menu) copy.option = pick(f.count);
+          for (let i = 0; i < 3; i++) if (dice['_color' + i]) copy.colors[i] = kklColor(fam, copy.option, i);
+        } else if (copy && dice._meter) {
+          copy.sliders[name] = pick(range);
+        }
+        continue;
+      }
+      const t = tabs.get(name);
+      if (t) {
+        if (dice._visible && t.switch && Math.random() < 0.5) { state.worn[name] = false; continue; }
+        if (dice._visible && t.switch) state.worn[name] = true;
+        if (dice._menu && t.count > 1) state.options[name] = pick(t.count);
+        for (const s of t.settings) {
+          if ((s.field === 'depth' && dice._menu) || (s.field === 'reversal' && (dice._menu || dice._meter)))
+            (state.settings[name] ??= {})[s.field] = pick(2);
+        }
+        const opt = state.options[name] ?? t.default;
+        if (t.slots) state.colors[name] = [0, 1, 2].map(i => i < t.slots && dice['_color' + i] ? kklColor(name, opt, i) : null);
+        continue;
+      }
+      if (sliders.has(name) && dice._meter) {
+        state.sliders[name] = pick(range);
+        if (/Arm2$/.test(name) && dice._menu) (state.settings[name] ??= {}).depth = pick(2);
+      }
+    }
+  }
+  build(); render();
+}
+document.getElementById('random').onclick = () => (pack.random ? randomizeKKL : randomize)();
+
+window.onerror = (m, src, line) => {
+  document.body.prepend(el('div', {textContent: `script error: ${m} (line ${line})`, style: 'position:fixed;top:0;left:0;right:0;background:#b00;color:#fff;padding:6px;z-index:9'}));
+};
+(async () => {
+  pack = await (await fetch('/pack')).json();
+  state = fresh();
+  build();
+  render();
+  if (location.hash === '#random') { (pack.random ? randomizeKKL : randomize)(); document.title = 'random ok'; }
+  if (location.hash === '#selftest') {
+    // every family gets a copy, every section opens, every dropdown moves to its next value
+    for (const b of [...document.querySelectorAll('#panels button')].filter(b => b.textContent.startsWith('+ '))) b.click();
+    for (const b of [...document.querySelectorAll('#panels button')].filter(b => b.textContent.startsWith('+ '))) b.click();
+    for (const d of document.querySelectorAll('#panels details')) d.open = true;
+    for (const sel of document.querySelectorAll('#panels select')) {
+      if (sel.options.length > 1) { sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length; sel.dispatchEvent(new Event('change')); }
+    }
+    for (const r of [...document.querySelectorAll('#panels input[type=range]')].slice(0, 5)) { r.value = r.max / 3 | 0; r.dispatchEvent(new Event('input')); }
+    document.getElementById('filter').value = 'megane'; applyFilter();
+    document.title = 'selftest ok ' + state.copies.length + ' copies';
+  }
+})();
+</script>
+</body>
+</html>

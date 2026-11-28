@@ -1,0 +1,39 @@
+{
+ "Belt": {
+  "boxes": [
+   {"path": "beltDou/belt0",
+    "sx": "(0.5 + var(BeltScale)) * (var(side) == 0 ? 1 : -1)",
+    "sy": "0.5 + var(BeltScaleY)",
+    "rot": "(360 - 360 * var(BeltRotation)) * (var(side) == 0 ? 1 : -1)",
+    "skew": "(1.5 - 3 * var(BeltScaleB)) * (var(side) == 0 ? 1 : -1)",
+    "x": "(150 - 300 * var(BeltX)) * (var(side) == 0 ? 1 : -1) + (0.5 - var(BeltFineX)) * (var(side) == 0 ? 1 : -1)",
+    "y": "(var(depth) >= 2 ? -750 : -450) * var(BeltY) + (0.5 - var(BeltFineY))"}
+  ],
+  "widths": [
+   {"paths": ["beltUeSen0", "beltNakaSen0/SenMask", "beltMask/ueMask"], "expr": "0.907 + (1.17 - 0.907) * meter(BodyWidth)"},
+   {"paths": ["beltMask/nakaMask", "beltUeSenMask0", "beltNakaSen0/Sen"], "expr": "0.96 + (1.18 - 0.96) * meter(HipWidth)"}
+  ],
+  "switches": [
+   {"setting": "mask", "value": 1, "unmask": ["beltDou"], "hide": ["beltMask", "beltNakaSen0", "beltUeSen0", "beltUeSenMask0"]}
+  ],
+  "seam_masks": [["beltUeSen0/ueSen", "beltDou/belt0/maskMcUe"], ["beltNakaSen0", "beltDou/belt0/maskMc"]],
+  "alpha": {"slider": "BeltAlpha", "per_piece": true}
+ },
+ "HairEx": {
+  "boxes": [
+   {"path": "HairEx0",
+    "sx": "var(attach) == 4 ? 0 : (0.5 + var(HairExScaleX)) * (var(side) == 1 ? -1 : 1)",
+    "sy": "var(attach) == 4 ? 0 : (0.5 + var(HairExScaleY)) * ((var(attach) >= 92 && var(attach) <= 94) ? -1 : 1)",
+    "rot": "(var(side) == 0 ? 360 - 360 * var(HairExRotation) : 360 * var(HairExRotation)) + (var(turn) == 0 ? 0 : (var(attach) == 2 && set(Bangs, reversal) == 0) ? -20 + 40 * slider(Head) / 100 : 20 - 40 * slider(Head) / 100)",
+    "skew": "var(side) == 0 ? 1.5 - 3 * var(HairExScaleB) : -1.5 + 3 * var(HairExScaleB)"}
+  ],
+  "alpha": {"slider": "HairExAlpha", "piece": "HairEx0"}
+ },
+ "Ribon": {
+  "alpha": {"slider": "RibonAlpha", "piece": "ribon0"},
+  "follow": {"family": "HairEx", "first": 6, "last": 10, "piece": "HairEx0"}
+ },
+ "Mark": {
+  "alpha": {"slider": "MarkAlpha", "piece": ""}
+ }
+}

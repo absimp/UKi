@@ -1,0 +1,3252 @@
+[
+{
+"path": "chara/mune/Bura/Bura/Bura0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/Bura/Bura/Bura0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/Bura/Bura/Bura1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/Bura/Bura/Bura1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/Nawa/Nawa/Nawa0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/Nawa/Nawa/Nawa0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/Nawa/Nawa/Nawa1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/Nawa/Nawa/Nawa1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/kage",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/kage'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu0/ysyatu/m_kage3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/kage",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/kage'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/SeihukuMune/ysyatu1/ysyatu/m_kage3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/TsyatuSen",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/TsyatuSen'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/TsyatuSenLeft",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/TsyatuSenLeft'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/kage",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/kage'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/left_m",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/left_m'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_kage3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/m_mask",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/m_mask'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu0/ysyatu/tsyatu_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/TsyatuSen",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/TsyatuSen'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/TsyatuSenRight",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/TsyatuSenRight'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/kage",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/kage'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_kage3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/m_mask",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/m_mask'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/right_m",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/right_m'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/TsyatuMune/ysyatu1/ysyatu/tsyatu_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/VestSen",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/VestSen'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/VestSenLeft",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/VestSenLeft'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/kage",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/kage'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/left_m",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/left_m'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_kage3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_kage3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/m_mask",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/m_mask'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/vest_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu0/ysyatu/vest_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/VestSen",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/VestSen'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/VestSenRight",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/VestSenRight'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/kage",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/kage'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_kage3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_kage3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/m_mask",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/m_mask'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/right_m",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/right_m'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/vest_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/VestMune/ysyatu1/ysyatu/vest_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/kage",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/kage'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/left0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/left0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/left1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/left1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/left2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/left2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/left3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/left3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_kage3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_left_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_mask",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_mask'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/m_right_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/right0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/right0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/right1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/right1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/right2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/right2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/right3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu0/ysyatu/right3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/kage",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/kage'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/left0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/left0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/left1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/left1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/left2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/left2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/left3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/left3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_color3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage0_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage0_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage0_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage0_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage0_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage0_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage1_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage1_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage1_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage1_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage1_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage1_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage2_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage2_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage2_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage2_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage2_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage2_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage3_1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage3_1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage3_2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage3_2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage3_3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_kage3_3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_left_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_mask",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_mask'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_color0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_color0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_color1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_color1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_color2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_color2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_color3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_color3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_kage0_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_kage0_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_kage1_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_kage1_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_kage2_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_kage2_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_kage3_0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/m_right_kage3_0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/right0",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/right0'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/right1",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/right1'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/right2",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/right2'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/right3",
+"field": "dress",
+"expr": "min(opt(Breast) + 1, frames('chara/mune/YsyatuMune/ysyatu1/ysyatu/right3'))",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_0/kataSeihukuMask",
+"field": "jump",
+"expr": "round(49 * meter(LeftArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_0/kataSeihukuMask",
+"field": "as_mask",
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/kataColor0_0",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataSeihukuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/kata",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataSeihukuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/himo",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataSeihukuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/kataMask",
+"field": "jump",
+"expr": "round(49 * meter(LeftArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_0/kataVestMask",
+"field": "jump",
+"expr": "round(49 * meter(LeftArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_0/kataVestMask",
+"field": "as_mask",
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/kataColor0_0",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataVestMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/kata",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataVestMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/himo",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataVestMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu0/ysyatu/kataMask",
+"field": "jump",
+"expr": "round(49 * meter(LeftArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_0/kataYsyatuMask",
+"field": "jump",
+"expr": "round(49 * meter(LeftArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_0/kataYsyatuMask",
+"field": "as_mask",
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/kataColor0_0",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataYsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/kata",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataYsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/himo",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataYsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/kataMask",
+"field": "jump",
+"expr": "round(49 * meter(LeftArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_0/kataTsyatuMask",
+"field": "jump",
+"expr": "round(49 * meter(LeftArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_0/kataTsyatuMask",
+"field": "as_mask",
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/kataColor0_0",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataTsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/kata",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataTsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/himo",
+"field": "cut_by",
+"names": [
+"chara/handm0_0/kataTsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/kataMask",
+"field": "jump",
+"expr": "round(49 * meter(LeftArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_1/kataSeihukuMask",
+"field": "jump",
+"expr": "round(49 * meter(RightArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_1/kataSeihukuMask",
+"field": "as_mask",
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/kataColor0_0",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataSeihukuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/kata",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataSeihukuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/himo",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataSeihukuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/kataMask",
+"field": "jump",
+"expr": "round(49 * meter(RightArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_1/kataVestMask",
+"field": "jump",
+"expr": "round(49 * meter(RightArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_1/kataVestMask",
+"field": "as_mask",
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/kataColor0_0",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataVestMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/kata",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataVestMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/himo",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataVestMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/VestMune/ysyatu1/ysyatu/kataMask",
+"field": "jump",
+"expr": "round(49 * meter(RightArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_1/kataYsyatuMask",
+"field": "jump",
+"expr": "round(49 * meter(RightArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_1/kataYsyatuMask",
+"field": "as_mask",
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/kataColor0_0",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataYsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/kata",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataYsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/himo",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataYsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/kataMask",
+"field": "jump",
+"expr": "round(49 * meter(RightArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_1/kataTsyatuMask",
+"field": "jump",
+"expr": "round(49 * meter(RightArm)) + 1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/handm0_1/kataTsyatuMask",
+"field": "as_mask",
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/kataColor0_0",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataTsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/kata",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataTsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/himo",
+"field": "cut_by",
+"names": [
+"chara/handm0_1/kataTsyatuMask"
+],
+"expr": "1",
+"when": [],
+"stage": "chest"
+},
+{
+"path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/kataMask",
+"field": "jump",
+"expr": "round(49 * meter(RightArm)) + 1",
+"when": [],
+"stage": "chest"
+}
+]

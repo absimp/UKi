@@ -1,0 +1,24 @@
+[
+ {
+  "path": "chara/handm1_0/hand/arm1/arm1/arm1/actual/sen",
+  "field": "mask_pick",
+  "expr": "1",
+  "when": [],
+  "stage": "settle",
+  "names": [
+   "chara/handm1_0/hand/arm0/hand/actual/MaskMc0",
+   "chara/handm1_0/hand/arm0/hand/actual/MaskMc1"
+  ]
+ },
+ {
+  "path": "chara/handm1_1/hand/arm1/arm1/arm1/actual/sen",
+  "field": "mask_pick",
+  "expr": "1",
+  "when": [],
+  "stage": "settle",
+  "names": [
+   "chara/handm1_1/hand/arm0/hand/actual/MaskMc0",
+   "chara/handm1_1/hand/arm0/hand/actual/MaskMc1"
+  ]
+ }
+]

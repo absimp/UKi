@@ -1,0 +1,1049 @@
+[
+ {
+  "path": "chara",
+  "field": "var:legs_raised",
+  "stage": "legs",
+  "table": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "expr": "(table[opt(Ashi)] >= 1) + (table[opt(Ashi2)] >= 1)"
+ },
+ {
+  "path": "chara",
+  "field": "var:legs_both1",
+  "stage": "legs",
+  "table": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "expr": "table[opt(Ashi)] == 1 && table[opt(Ashi2)] == 1"
+ },
+ {
+  "path": "chara/dou/VestDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/YsyatuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/TsyatuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/SeihukuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/VestDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-575.15"
+ },
+ {
+  "path": "chara/dou/YsyatuDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-575.15"
+ },
+ {
+  "path": "chara/dou/TsyatuDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-575.15"
+ },
+ {
+  "path": "chara/dou/dou_Skirt",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1.25"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Zubon",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-385.8"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-360"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Bura_hukin",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/hukin",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Bura_hukin",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-482"
+ },
+ {
+  "path": "chara/dou/hukin",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-482"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-2.25"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "126.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-2.25"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "126.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "-2.25"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "126.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "2.7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 0",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/VestDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/YsyatuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/TsyatuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/SeihukuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/VestDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-570.15"
+ },
+ {
+  "path": "chara/dou/YsyatuDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-570.15"
+ },
+ {
+  "path": "chara/dou/TsyatuDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-570.15"
+ },
+ {
+  "path": "chara/dou/dou_Skirt",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-4"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Zubon",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-382.8"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-360"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Bura_hukin",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/hukin",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Bura_hukin",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-485"
+ },
+ {
+  "path": "chara/dou/hukin",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-485"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "123.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.91"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "123.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.91"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "123.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "-10"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.96"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 1",
+  "expr": "0.91"
+ },
+ {
+  "path": "chara/dou/VestDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/YsyatuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/TsyatuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/SeihukuDou",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/VestDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-570.15"
+ },
+ {
+  "path": "chara/dou/YsyatuDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-570.15"
+ },
+ {
+  "path": "chara/dou/TsyatuDou",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-570.15"
+ },
+ {
+  "path": "chara/dou/dou_Skirt",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-8"
+ },
+ {
+  "path": "chara/dou/dou_Skirt/Zubon",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-385.8"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-360"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Bura_hukin",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/hukin",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Bura_hukin",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-485"
+ },
+ {
+  "path": "chara/dou/hukin",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-485"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "123.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-15"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-15"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-15"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.9"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "123.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-15"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-15"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-15"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Spantu/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.9"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "1"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "x",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "123.55"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu2",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "-7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu0",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu1",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.95"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Tights/Pantu2",
+  "field": "sx",
+  "stage": "legs",
+  "when_expr": "legs_raised == 2",
+  "expr": "0.9"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu",
+  "field": "y",
+  "stage": "legs",
+  "when_expr": "legs_both1",
+  "expr": "-372"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Pantu",
+  "field": "sy",
+  "stage": "legs",
+  "when_expr": "legs_both1",
+  "expr": "1.25"
+ }
+]

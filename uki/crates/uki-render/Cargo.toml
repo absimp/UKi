@@ -1,0 +1,8 @@
+[package]
+name = "uki-render"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tiny-skia = "0.12.0"
+uki-format = { version = "0.1.0", path = "../uki-format" }

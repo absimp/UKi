@@ -1,0 +1,41 @@
+[
+ {
+  "family": "Ribon",
+  "option": 46,
+  "attach": 0,
+  "depth": 1,
+  "sides": 1,
+  "sliders": {
+   "RibonAlpha": 100,
+   "RibonFineX": 50,
+   "RibonFineY": 50,
+   "RibonRotation": 0,
+   "RibonScale": 270,
+   "RibonScaleB": 500,
+   "RibonScaleY": 270,
+   "RibonX": 30,
+   "RibonY": 800
+  },
+  "turn": false
+ },
+ {
+  "family": "HairEx",
+  "option": 48,
+  "attach": 0,
+  "depth": 0,
+  "sides": 1,
+  "sliders": {
+   "HairExAlpha": 100,
+   "HairExFineX": 50,
+   "HairExFineY": 50,
+   "HairExRotation": 0,
+   "HairExRotationPlus": 0,
+   "HairExScaleB": 500,
+   "HairExScaleX": 500,
+   "HairExScaleY": 500,
+   "HairExX": 524,
+   "HairExY": 635
+  },
+  "turn": true
+ }
+]

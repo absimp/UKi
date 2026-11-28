@@ -1,0 +1,1827 @@
+{
+ "Xmove": {
+  "category": "FootPose",
+  "range": 1000,
+  "class": "TabMeter2Class",
+  "field": [
+   "bc",
+   0
+  ],
+  "item": "Xmove"
+ },
+ "Ymove": {
+  "category": "FootPose",
+  "range": 1000,
+  "class": "TabMeter2Class",
+  "field": [
+   "bc",
+   1
+  ],
+  "item": null
+ },
+ "Jump": {
+  "category": "FootPose",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "bc",
+   3
+  ],
+  "item": null
+ },
+ "BodyYMove": {
+  "category": "FootPose",
+  "range": 1000,
+  "class": "TabMeter2Class",
+  "field": [
+   "bc",
+   5
+  ],
+  "item": null
+ },
+ "Rmove": {
+  "category": "FootPose",
+  "range": 3600,
+  "class": "TabMeter2Class",
+  "field": [
+   "be",
+   0
+  ],
+  "item": "Rmove"
+ },
+ "BodyAlpha": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "bi",
+   2
+  ],
+  "item": null
+ },
+ "BodyPlusMeter": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "bi",
+   3
+  ],
+  "item": "BodyPlus"
+ },
+ "CharaDropShadowAlpha": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "bf",
+   5
+  ],
+  "item": "CharaDropShadow"
+ },
+ "CharaDropShadowStr": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "bf",
+   6
+  ],
+  "item": "CharaDropShadow"
+ },
+ "CharaDropShadowX": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "bf",
+   7
+  ],
+  "item": "CharaDropShadow"
+ },
+ "CharaDropShadowY": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "bf",
+   8
+  ],
+  "item": "CharaDropShadow"
+ },
+ "CharaDropShadowRotation": {
+  "category": "CharaFilter",
+  "range": 3600,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "bf",
+   9
+  ],
+  "item": "CharaDropShadow"
+ },
+ "CharaDropShadowDistance": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "bf",
+   10
+  ],
+  "item": "CharaDropShadow"
+ },
+ "BodyHeight": {
+  "category": "BodyHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   0
+  ],
+  "item": "BodyHeight"
+ },
+ "douHeight": {
+  "category": "BodyHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   2
+  ],
+  "item": null
+ },
+ "AshiHeight": {
+  "category": "BodyHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   3
+  ],
+  "item": null
+ },
+ "BodyWidth": {
+  "category": "BodyHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   4
+  ],
+  "item": null
+ },
+ "HipWidth": {
+  "category": "BodyHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   5
+  ],
+  "item": null
+ },
+ "HandWidth": {
+  "category": "BodyHeight",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   6
+  ],
+  "item": null
+ },
+ "AshiWidth": {
+  "category": "BodyHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   7
+  ],
+  "item": null
+ },
+ "ShoulderWidth": {
+  "category": "BodyHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   8
+  ],
+  "item": null
+ },
+ "WaistAlpha": {
+  "category": "BodyHeight",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ca",
+   10
+  ],
+  "item": null
+ },
+ "BodySize": {
+  "category": "BodyHeight",
+  "range": 1000,
+  "class": "TabMeterClass",
+  "field": [
+   "ca",
+   11
+  ],
+  "item": null
+ },
+ "LeftArmScaleX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "cc",
+   0
+  ],
+  "item": "LeftArmScaleX"
+ },
+ "LeftArmScaleY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "cc",
+   1
+  ],
+  "item": null
+ },
+ "LeftArmOffsetX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "cc",
+   2
+  ],
+  "item": null
+ },
+ "LeftArmOffsetY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "cc",
+   3
+  ],
+  "item": null
+ },
+ "RightArmScaleX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "cc",
+   4
+  ],
+  "item": null
+ },
+ "RightArmScaleY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "cc",
+   5
+  ],
+  "item": null
+ },
+ "RightArmOffsetX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "cc",
+   6
+  ],
+  "item": null
+ },
+ "RightArmOffsetY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "cc",
+   7
+  ],
+  "item": null
+ },
+ "LeftHandScaleX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "cd",
+   0
+  ],
+  "item": "LeftHandScaleX"
+ },
+ "LeftHandScaleY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "cd",
+   1
+  ],
+  "item": null
+ },
+ "LeftHandOffsetX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "cd",
+   2
+  ],
+  "item": null
+ },
+ "LeftHandOffsetY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "cd",
+   3
+  ],
+  "item": null
+ },
+ "RightHandScaleX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "cd",
+   4
+  ],
+  "item": null
+ },
+ "RightHandScaleY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "cd",
+   5
+  ],
+  "item": null
+ },
+ "RightHandOffsetX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "cd",
+   6
+  ],
+  "item": null
+ },
+ "RightHandOffsetY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "cd",
+   7
+  ],
+  "item": null
+ },
+ "LeftThighRotation": {
+  "category": "LegHeight",
+  "range": 3600,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cf",
+   0
+  ],
+  "item": "LeftThighRotation"
+ },
+ "LeftThighScaleX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "cf",
+   1
+  ],
+  "item": null
+ },
+ "LeftThighScaleY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "cf",
+   2
+  ],
+  "item": null
+ },
+ "LeftThighOffsetX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cf",
+   3
+  ],
+  "item": null
+ },
+ "LeftThighOffsetY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cf",
+   4
+  ],
+  "item": null
+ },
+ "RightThighRotation": {
+  "category": "LegHeight",
+  "range": 3600,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cf",
+   5
+  ],
+  "item": null
+ },
+ "RightThighScaleX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "cf",
+   6
+  ],
+  "item": null
+ },
+ "RightThighScaleY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "cf",
+   7
+  ],
+  "item": null
+ },
+ "RightThighOffsetX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cf",
+   8
+  ],
+  "item": null
+ },
+ "RightThighOffsetY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cf",
+   9
+  ],
+  "item": null
+ },
+ "LeftUpperArmScaleX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ce",
+   0
+  ],
+  "item": "LeftUpperArmScaleX"
+ },
+ "LeftUpperArmScaleY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ce",
+   1
+  ],
+  "item": null
+ },
+ "LeftUpperArmOffsetX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "ce",
+   2
+  ],
+  "item": null
+ },
+ "LeftUpperArmOffsetY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "ce",
+   3
+  ],
+  "item": null
+ },
+ "RightUpperArmScaleX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ce",
+   4
+  ],
+  "item": null
+ },
+ "RightUpperArmScaleY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ce",
+   5
+  ],
+  "item": null
+ },
+ "RightUpperArmOffsetX": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "ce",
+   6
+  ],
+  "item": null
+ },
+ "RightUpperArmOffsetY": {
+  "category": "ArmHeight",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "ce",
+   7
+  ],
+  "item": null
+ },
+ "LeftLegRotation": {
+  "category": "LegHeight",
+  "range": 3600,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cg",
+   0
+  ],
+  "item": "LeftLegRotation"
+ },
+ "LeftLegScaleX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "cg",
+   1
+  ],
+  "item": null
+ },
+ "LeftLegScaleY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "cg",
+   2
+  ],
+  "item": null
+ },
+ "LeftLegOffsetX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cg",
+   3
+  ],
+  "item": null
+ },
+ "LeftLegOffsetY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cg",
+   4
+  ],
+  "item": null
+ },
+ "RightLegRotation": {
+  "category": "LegHeight",
+  "range": 3600,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cg",
+   5
+  ],
+  "item": null
+ },
+ "RightLegScaleX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "cg",
+   6
+  ],
+  "item": null
+ },
+ "RightLegScaleY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "cg",
+   7
+  ],
+  "item": null
+ },
+ "RightLegOffsetX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cg",
+   8
+  ],
+  "item": null
+ },
+ "RightLegOffsetY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "cg",
+   9
+  ],
+  "item": null
+ },
+ "ContourWidth": {
+  "category": "Hiyake",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "dd",
+   2
+  ],
+  "item": null
+ },
+ "ContourHeight": {
+  "category": "Hiyake",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "dd",
+   3
+  ],
+  "item": null
+ },
+ "HeadScale": {
+  "category": "Hiyake",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "dd",
+   4
+  ],
+  "item": null
+ },
+ "NeckHeight": {
+  "category": "Hiyake",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "dd",
+   5
+  ],
+  "item": null
+ },
+ "NippleSize": {
+  "category": "Hiyake",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "dh",
+   1
+  ],
+  "item": "Nipple"
+ },
+ "NippleHeight": {
+  "category": "Hiyake",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "dh",
+   2
+  ],
+  "item": "Nipple"
+ },
+ "NippleWidth": {
+  "category": "Hiyake",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "dh",
+   3
+  ],
+  "item": "Nipple"
+ },
+ "TinSize": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "qa",
+   3
+  ],
+  "item": "Tin"
+ },
+ "TinEx": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "qa",
+   4
+  ],
+  "item": "Tin"
+ },
+ "TinSwing": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "qa",
+   9
+  ],
+  "item": "Tin"
+ },
+ "TinScaleX": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "qa",
+   13
+  ],
+  "item": "Tin"
+ },
+ "TinScaleY": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "qa",
+   14
+  ],
+  "item": "Tin"
+ },
+ "TinOffsetX": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "qa",
+   15
+  ],
+  "item": "Tin"
+ },
+ "TinOffsetY": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "qa",
+   16
+  ],
+  "item": "Tin"
+ },
+ "TamaSize": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "qb",
+   1
+  ],
+  "item": "Tama"
+ },
+ "UnderHairAlpha": {
+  "category": "Tin",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "eh",
+   2
+  ],
+  "item": "UnderHair"
+ },
+ "HairBack_Height": {
+  "category": "Hair",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ec",
+   1
+  ],
+  "item": "HairBack",
+  "fastload": true
+ },
+ "HairBack_Width": {
+  "category": "Hair",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ec",
+   5
+  ],
+  "item": "HairBack",
+  "fastload": true
+ },
+ "HairBack_Y": {
+  "category": "Hair",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ec",
+   6
+  ],
+  "item": "HairBack",
+  "fastload": true
+ },
+ "Bangs_Height": {
+  "category": "Hair",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ed",
+   1
+  ],
+  "item": "Bangs"
+ },
+ "SideBurnRight_Height": {
+  "category": "Hair",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "eg",
+   2
+  ],
+  "item": "SideBurnRight"
+ },
+ "SideBurnRight_x": {
+  "category": "Hair",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "eg",
+   6
+  ],
+  "item": "SideBurnRight"
+ },
+ "EyeX": {
+  "category": "Eye",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fa",
+   1
+  ],
+  "item": "Eye"
+ },
+ "EyeY": {
+  "category": "Eye",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fa",
+   2
+  ],
+  "item": "Eye"
+ },
+ "EyeScaleX": {
+  "category": "Eye",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fa",
+   3
+  ],
+  "item": "Eye"
+ },
+ "EyeScaleY": {
+  "category": "Eye",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fa",
+   4
+  ],
+  "item": "Eye"
+ },
+ "EyeRotation": {
+  "category": "Eye",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fa",
+   5
+  ],
+  "item": "Eye"
+ },
+ "EyeballScale": {
+  "category": "Eye",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fc",
+   6
+  ],
+  "item": null
+ },
+ "EyeballScaleY": {
+  "category": "Eye",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fc",
+   9
+  ],
+  "item": null
+ },
+ "EyeballX": {
+  "category": "Eye",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fc",
+   10
+  ],
+  "item": null
+ },
+ "EyeballY": {
+  "category": "Eye",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fc",
+   11
+  ],
+  "item": null
+ },
+ "EyebrowY": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fd",
+   2
+  ],
+  "item": "Eyebrow"
+ },
+ "EyebrowRotation": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fd",
+   5
+  ],
+  "item": "Eyebrow"
+ },
+ "EyebrowX": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fd",
+   6
+  ],
+  "item": "Eyebrow"
+ },
+ "EyeballLightRotation": {
+  "category": "Eye",
+  "range": 3600,
+  "class": "TabMeter2Class",
+  "field": [
+   "fj",
+   2
+  ],
+  "item": "EyeballLight"
+ },
+ "MouthScale": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fe",
+   0
+  ],
+  "item": "MouthScale"
+ },
+ "MouthY": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fe",
+   1
+  ],
+  "item": null
+ },
+ "NoseHeight": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fg",
+   1
+  ],
+  "item": "Nose"
+ },
+ "NoseScaleX": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fg",
+   6
+  ],
+  "item": "Nose"
+ },
+ "NoseScaleY": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fg",
+   7
+  ],
+  "item": "Nose"
+ },
+ "EarScale": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeterShort2Class",
+  "field": [
+   "pa",
+   4
+  ],
+  "item": "Ear"
+ },
+ "EarRotation": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "pa",
+   5
+  ],
+  "item": "Ear"
+ },
+ "EarX": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "pa",
+   6
+  ],
+  "item": "Ear"
+ },
+ "EarY": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "pa",
+   7
+  ],
+  "item": "Ear"
+ },
+ "NoseShadowAlpha": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fi",
+   1
+  ],
+  "item": "NoseShadow"
+ },
+ "NoseShadowHeight": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "fi",
+   2
+  ],
+  "item": "NoseShadow"
+ },
+ "NoseShadowScaleX": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fi",
+   3
+  ],
+  "item": "NoseShadow"
+ },
+ "NoseShadowScaleY": {
+  "category": "Eyebrow",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "fi",
+   4
+  ],
+  "item": "NoseShadow"
+ },
+ "HaneScale": {
+  "category": "Mimi",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "pd",
+   6
+  ],
+  "item": "Hane"
+ },
+ "HaneY": {
+  "category": "Mimi",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "pd",
+   8
+  ],
+  "item": "Hane"
+ },
+ "HornScale": {
+  "category": "Mimi",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "pc",
+   5
+  ],
+  "item": "Horn"
+ },
+ "HornY": {
+  "category": "Mimi",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "pc",
+   6
+  ],
+  "item": "Horn"
+ },
+ "defoEyeScale": {
+  "category": "Heart",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "gg",
+   2
+  ],
+  "item": "defoEye"
+ },
+ "defoEyeX": {
+  "category": "Heart",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "gg",
+   3
+  ],
+  "item": "defoEye"
+ },
+ "defoEyeY": {
+  "category": "Heart",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "gg",
+   4
+  ],
+  "item": "defoEye"
+ },
+ "KandoSet": {
+  "category": "Heart",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "gb",
+   2
+  ],
+  "item": null
+ },
+ "NamidaSet": {
+  "category": "Heart",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "gb",
+   3
+  ],
+  "item": null
+ },
+ "ikiSet": {
+  "category": "Heart",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "gb",
+   4
+  ],
+  "item": null
+ },
+ "EmotionEyeLeft": {
+  "category": "Emotion",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ha",
+   0
+  ],
+  "item": "EmotionEyeLeft"
+ },
+ "EmotionEyeRight": {
+  "category": "Emotion",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ha",
+   1
+  ],
+  "item": null
+ },
+ "LeftFootRotation": {
+  "category": "LegHeight",
+  "range": 3600,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "ch",
+   0
+  ],
+  "item": "LeftFootRotation"
+ },
+ "LeftFootScaleX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "ch",
+   1
+  ],
+  "item": null
+ },
+ "LeftFootScaleY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "ch",
+   2
+  ],
+  "item": null
+ },
+ "LeftFootOffsetX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "ch",
+   3
+  ],
+  "item": null
+ },
+ "LeftFootOffsetY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "ch",
+   4
+  ],
+  "item": null
+ },
+ "RightFootRotation": {
+  "category": "LegHeight",
+  "range": 3600,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "ch",
+   5
+  ],
+  "item": null
+ },
+ "RightFootScaleX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "ch",
+   6
+  ],
+  "item": null
+ },
+ "RightFootScaleY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeterShort3Class",
+  "field": [
+   "ch",
+   7
+  ],
+  "item": null
+ },
+ "RightFootOffsetX": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "ch",
+   8
+  ],
+  "item": null
+ },
+ "RightFootOffsetY": {
+  "category": "LegHeight",
+  "range": 1000,
+  "class": "TabMeter2Short2Class",
+  "field": [
+   "ch",
+   9
+  ],
+  "item": null
+ },
+ "EyeballXMove": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ReversalClass",
+  "field": [
+   "hb",
+   0
+  ],
+  "item": "EyeballXMove"
+ },
+ "EyeballYMove": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hb",
+   2
+  ],
+  "item": null
+ },
+ "EyeballWidth": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "hb",
+   3
+  ],
+  "item": null
+ },
+ "EyeballWidthRight": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "hb",
+   4
+  ],
+  "item": null
+ },
+ "EyeballXMoveRight": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hb",
+   5
+  ],
+  "item": "EyeballXMove"
+ },
+ "EyeballYMoveRight": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hb",
+   6
+  ],
+  "item": null
+ },
+ "EyebrowRotationLeft": {
+  "category": "Emotion",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hc",
+   1
+  ],
+  "item": null
+ },
+ "EyebrowMoveLeft": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hc",
+   2
+  ],
+  "item": null
+ },
+ "EyebrowRotationRight": {
+  "category": "Emotion",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hc",
+   4
+  ],
+  "item": null
+ },
+ "EyebrowMoveRight": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hc",
+   5
+  ],
+  "item": null
+ },
+ "EyebrowMoveHorizontalLeft": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hc",
+   6
+  ],
+  "item": null
+ },
+ "EyebrowMoveHorizontalRight": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hc",
+   7
+  ],
+  "item": null
+ },
+ "MouthWidth": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "hd",
+   2
+  ],
+  "item": null
+ },
+ "MouthHeight": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "hd",
+   3
+  ],
+  "item": null
+ },
+ "MouthYMove": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hd",
+   5
+  ],
+  "item": null
+ },
+ "MouthXMove": {
+  "category": "Emotion",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hd",
+   6
+  ],
+  "item": null
+ },
+ "MouthRotation": {
+  "category": "Emotion",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "hd",
+   7
+  ],
+  "item": null
+ },
+ "NippleGLeftSize": {
+  "category": "Bura",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "kc",
+   3
+  ],
+  "item": "NippleGLeft"
+ },
+ "SGSize": {
+  "category": "Bura",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "ke",
+   3
+  ],
+  "item": "SG"
+ },
+ "NippleGRightSize": {
+  "category": "Bura",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "kd",
+   3
+  ],
+  "item": "NippleGRight"
+ },
+ "MeganeY": {
+  "category": "Hat",
+  "range": 100,
+  "class": "TabMeter2Class",
+  "field": [
+   "lb",
+   6
+  ],
+  "item": "Megane"
+ },
+ "TailScale": {
+  "category": "Mimi",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "pe",
+   6
+  ],
+  "item": "Tail"
+ },
+ "VibratorScale": {
+  "category": "Vibrator",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "kg",
+   10
+  ],
+  "item": "Vibrator"
+ },
+ "VibratorAlpha": {
+  "category": "Vibrator",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "kg",
+   12
+  ],
+  "item": "Vibrator"
+ },
+ "SideBurnLeft_Height": {
+  "category": "Hair",
+  "range": 1000,
+  "class": "TabMeterShortClass",
+  "field": [
+   "ef",
+   2
+  ],
+  "item": "SideBurnLeft"
+ },
+ "SideBurnLeft_x": {
+  "category": "Hair",
+  "range": 1000,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "ef",
+   6
+  ],
+  "item": "SideBurnLeft"
+ },
+ "CharaBlurX": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "bg",
+   1
+  ],
+  "item": "CharaBlur"
+ },
+ "CharaBlurY": {
+  "category": "CharaFilter",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "bg",
+   2
+  ],
+  "item": "CharaBlur"
+ },
+ "BgY": {
+  "category": "Background",
+  "range": 100,
+  "class": "TabMeter2Class",
+  "field": [
+   "ua",
+   4
+  ],
+  "item": null
+ },
+ "Zoom": {
+  "category": "Tool",
+  "range": 100,
+  "class": "TabMeterLongClass",
+  "field": [
+   "uc",
+   0
+  ],
+  "item": "Zoom"
+ },
+ "SoundVolume": {
+  "category": "SystemOption",
+  "range": 100,
+  "class": "TabMeterClass",
+  "field": [
+   "ug",
+   0
+  ],
+  "item": "SoundVolume"
+ },
+ "HeartPlus": {
+  "category": "Heart",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "gc",
+   0
+  ],
+  "item": "HeartPlus"
+ },
+ "HeartMinus": {
+  "category": "Heart",
+  "range": 100,
+  "class": "TabMeterShortClass",
+  "field": [
+   "gc",
+   1
+  ],
+  "item": null
+ },
+ "LeftArm": {
+  "category": "Pose",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "aa",
+   0
+  ],
+  "item": "LeftArm",
+  "set": [
+   [
+    "aa",
+    10,
+    "1"
+   ]
+  ]
+ },
+ "LeftArm2": {
+  "category": "Pose",
+  "range": 360,
+  "class": "TabMeter2ShortDepthClass",
+  "field": [
+   "aa",
+   1
+  ],
+  "item": "LeftArm",
+  "derived": true
+ },
+ "LeftHand2": {
+  "category": "Pose",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "aa",
+   4
+  ],
+  "item": null
+ },
+ "RightArm": {
+  "category": "Pose",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "aa",
+   5
+  ],
+  "item": null,
+  "set": [
+   [
+    "aa",
+    11,
+    "1"
+   ]
+  ]
+ },
+ "RightArm2": {
+  "category": "Pose",
+  "range": 360,
+  "class": "TabMeter2ShortDepthClass",
+  "field": [
+   "aa",
+   6
+  ],
+  "item": null,
+  "derived": true
+ },
+ "RightHand2": {
+  "category": "Pose",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "aa",
+   9
+  ],
+  "item": null
+ },
+ "Head": {
+  "category": "FootPose",
+  "range": 100,
+  "class": "TabMeter2ShortClass",
+  "field": [
+   "ba",
+   0
+  ],
+  "item": "Head"
+ },
+ "LeftArmFrame": {
+  "category": "Pose",
+  "range": 359,
+  "class": "virtual",
+  "field": [
+   "aa",
+   1
+  ],
+  "item": "LeftArm",
+  "every": true,
+  "set": [
+   [
+    "aa",
+    10,
+    "1"
+   ]
+  ]
+ },
+ "RightArmFrame": {
+  "category": "Pose",
+  "range": 359,
+  "class": "virtual",
+  "field": [
+   "aa",
+   6
+  ],
+  "item": "RightArm",
+  "every": true,
+  "set": [
+   [
+    "aa",
+    11,
+    "1"
+   ]
+  ]
+ }
+}

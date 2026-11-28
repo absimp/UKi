@@ -1,0 +1,1823 @@
+[
+ {
+  "name": "Pose",
+  "label": "Pose",
+  "color": "FFBF00",
+  "row": 1,
+  "rows": [
+   [
+    "LeftArm",
+    "LeftArm2",
+    "LeftHand",
+    "LeftHand2",
+    "LinkHand"
+   ],
+   [
+    "RightArm",
+    "RightArm2",
+    "RightHand",
+    "RightHand2"
+   ],
+   [
+    "Item0",
+    "LinkItem",
+    "Item1"
+   ]
+  ],
+  "labels": [
+   [
+    "Right Shoulder",
+    "Right Elbow",
+    "Right Hand Shape",
+    "Right Hand Rotation",
+    "Link"
+   ],
+   [
+    "Left Shoulder",
+    "Left Elbow",
+    "Left Hand Shape",
+    "Left Hand Rotation"
+   ],
+   [
+    "Right Prop",
+    "Link",
+    "Left Prop"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkHand",
+    "label": "Link",
+    "pairs": [
+     [
+      "LeftArm",
+      "RightArm"
+     ],
+     [
+      "LeftArm2",
+      "RightArm2"
+     ],
+     [
+      "LeftHand",
+      "RightHand"
+     ],
+     [
+      "LeftHand2",
+      "RightHand2"
+     ]
+    ]
+   },
+   {
+    "name": "LinkItem",
+    "label": "Link",
+    "pairs": [
+     [
+      "Item0",
+      "Item1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "FootPose",
+  "label": "Legs & stance",
+  "color": "FFBF00",
+  "row": 1,
+  "rows": [
+   [
+    "Ashi",
+    "LinkAshi",
+    "Ashi2",
+    "Head",
+    "Rmove"
+   ],
+   [
+    "Xmove",
+    "Ymove",
+    "BodyYMove",
+    "Jump"
+   ]
+  ],
+  "labels": [
+   [
+    "Right Leg",
+    "Link",
+    "Left Leg",
+    "Rotation",
+    "Rotation"
+   ],
+   [
+    "X",
+    "Y",
+    "Body Y",
+    "Height"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkAshi",
+    "label": "Link",
+    "pairs": [
+     [
+      "Ashi",
+      "Ashi2"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "BodyHeight",
+  "label": "Body",
+  "color": "EC2F5E",
+  "row": 1,
+  "rows": [
+   [
+    "BodySize",
+    "BodyHeight",
+    "LinkBodyHeight",
+    "AshiHeight"
+   ],
+   [
+    "AshiWidth",
+    "HandWidth",
+    "BodyWidth",
+    "ShoulderWidth",
+    "HipWidth"
+   ],
+   [
+    "Heso",
+    "Waist",
+    "WaistAlpha",
+    "douHeight"
+   ]
+  ],
+  "labels": [
+   [
+    "Scale",
+    "Height",
+    "Link",
+    "Leg Length"
+   ],
+   [
+    "Leg Width",
+    "Arm Width",
+    "Torso Width",
+    "Shoulder Width",
+    "Hip Width"
+   ],
+   [
+    "Belly Button",
+    "Body Shape",
+    "Muscle Definition",
+    "Torso Height"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkBodyHeight",
+    "label": "Link",
+    "pairs": [
+     [
+      "BodyHeight",
+      "AshiHeight"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ArmHeight",
+  "label": "Arms",
+  "color": "EC2F5E",
+  "row": 1,
+  "rows": [
+   [
+    "LeftUpperArmScaleX",
+    "LeftUpperArmOffsetX",
+    "LeftUpperArmScaleY",
+    "LeftUpperArmOffsetY"
+   ],
+   [
+    "RightUpperArmScaleX",
+    "RightUpperArmOffsetX",
+    "RightUpperArmScaleY",
+    "RightUpperArmOffsetY"
+   ],
+   [
+    "LeftArmScaleX",
+    "LeftArmOffsetX",
+    "LeftArmScaleY",
+    "LeftArmOffsetY"
+   ],
+   [
+    "RightArmScaleX",
+    "RightArmOffsetX",
+    "RightArmScaleY",
+    "RightArmOffsetY"
+   ],
+   [
+    "LeftHandScaleX",
+    "LeftHandOffsetX",
+    "LeftHandScaleY",
+    "LeftHandOffsetY"
+   ],
+   [
+    "RightHandScaleX",
+    "RightHandOffsetX",
+    "RightHandScaleY",
+    "RightHandOffsetY"
+   ]
+  ],
+  "labels": [
+   [
+    "Left Upper Arm Scale X",
+    "Left Upper Arm Offset X",
+    "Left Upper Arm Scale Y",
+    "Left Upper Arm Offset Y"
+   ],
+   [
+    "Right Upper Arm Scale X",
+    "Right Upper Arm Offset X",
+    "Right Upper Arm Scale Y",
+    "Right Upper Arm Offset Y"
+   ],
+   [
+    "Left Arm Scale X",
+    "Left Arm Offset X",
+    "Left Arm Scale Y",
+    "Left Arm Offset Y"
+   ],
+   [
+    "Right Arm Scale X",
+    "Right Arm Offset X",
+    "Right Arm Scale Y",
+    "Right Arm Offset Y"
+   ],
+   [
+    "Left Hand Scale X",
+    "Left Hand Offset X",
+    "Left Hand Scale Y",
+    "Left Hand Offset Y"
+   ],
+   [
+    "Right Hand Scale X",
+    "Right Hand Offset X",
+    "Right Hand Scale Y",
+    "Right Hand Offset Y"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "LegHeight",
+  "label": "Legs",
+  "color": "EC2F5E",
+  "row": 1,
+  "rows": [
+   [
+    "LeftThighRotation",
+    "LeftThighScaleX",
+    "LeftThighOffsetX",
+    "LeftThighScaleY",
+    "LeftThighOffsetY"
+   ],
+   [
+    "RightThighRotation",
+    "RightThighScaleX",
+    "RightThighOffsetX",
+    "RightThighScaleY",
+    "RightThighOffsetY"
+   ],
+   [
+    "LeftLegRotation",
+    "LeftLegScaleX",
+    "LeftLegOffsetX",
+    "LeftLegScaleY",
+    "LeftLegOffsetY",
+    "LinkThighSettings"
+   ],
+   [
+    "RightLegRotation",
+    "RightLegScaleX",
+    "RightLegOffsetX",
+    "RightLegScaleY",
+    "RightLegOffsetY"
+   ],
+   [
+    "LeftFootRotation",
+    "LeftFootScaleX",
+    "LeftFootOffsetX",
+    "LeftFootScaleY",
+    "LeftFootOffsetY"
+   ],
+   [
+    "RightFootRotation",
+    "RightFootScaleX",
+    "RightFootOffsetX",
+    "RightFootScaleY",
+    "RightFootOffsetY"
+   ]
+  ],
+  "labels": [
+   [
+    "Left Thigh Rotation",
+    "Left Thigh Scale X",
+    "Left Thigh Offset X",
+    "Left Thigh Scale Y",
+    "Left Thigh Offset Y"
+   ],
+   [
+    "Right Thigh Rotation",
+    "Right Thigh Scale X",
+    "Right Thigh Offset X",
+    "Right Thigh Scale Y",
+    "Right Thigh Offset Y"
+   ],
+   [
+    "Left Leg Rotation",
+    "Left Leg Scale X",
+    "Left Leg Offset X",
+    "Left Leg Scale Y",
+    "Left Leg Offset Y",
+    "Link"
+   ],
+   [
+    "Right Leg Rotation",
+    "Right Leg Scale X",
+    "Right Leg Offset X",
+    "Right Leg Scale Y",
+    "Right Leg Offset Y"
+   ],
+   [
+    "Left Foot Rotation",
+    "Left Foot Scale X",
+    "Left Foot Offset X",
+    "Left Foot Scale Y",
+    "Left Foot Offset Y"
+   ],
+   [
+    "Right Foot Rotation",
+    "Right Foot Scale X",
+    "Right Foot Offset X",
+    "Right Foot Scale Y",
+    "Right Foot Offset Y"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkThighSettings",
+    "label": "Link",
+    "pairs": [
+     [
+      "LeftThighRotation",
+      "RightThighRotation"
+     ],
+     [
+      "LeftThighScaleX",
+      "RightThighScaleX"
+     ],
+     [
+      "LeftThighScaleY",
+      "RightThighScaleY"
+     ],
+     [
+      "LeftThighOffsetX",
+      "RightThighOffsetX"
+     ],
+     [
+      "LeftThighOffsetY",
+      "RightThighOffsetY"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hiyake",
+  "label": "Skin, face & chest",
+  "color": "EC2F5E",
+  "row": 1,
+  "rows": [
+   [
+    "Body",
+    "Hiyake",
+    "Hoho",
+    "HeadScale",
+    "NeckHeight"
+   ],
+   [
+    "Contour",
+    "ContourWidth",
+    "ContourHeight"
+   ],
+   [
+    "Breast",
+    "Nipple",
+    "NippleSize",
+    "NippleHeight",
+    "NippleWidth"
+   ]
+  ],
+  "labels": [
+   [
+    "Skin",
+    "Tan",
+    "Cheeks",
+    "Head Scale",
+    "Neck Length"
+   ],
+   [
+    "Face Shape",
+    "Face Width",
+    "Face Length"
+   ],
+   [
+    "Breasts",
+    "Nipples",
+    "Size",
+    "X Offset",
+    "Y Offset"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Tin",
+  "label": "Genitals",
+  "color": "EC2F5E",
+  "row": 1,
+  "rows": [
+   [
+    "Tin",
+    "TinEx",
+    "TinKawa",
+    "TinSize"
+   ],
+   [
+    "TinScaleX",
+    "TinScaleY",
+    "TinOffsetX",
+    "TinOffsetY"
+   ],
+   [
+    "TinSwing",
+    "Tama",
+    "TamaSize"
+   ],
+   [
+    "s",
+    "UnderHair",
+    "UnderHairAlpha"
+   ]
+  ],
+  "labels": [
+   [
+    "Penis",
+    "Erection Size",
+    "Foreskin",
+    "Scale"
+   ],
+   [
+    "Penis Scale X",
+    "Penis Scale Y",
+    "Penis Offset X",
+    "Penis Offset Y"
+   ],
+   [
+    "Angle",
+    "Balls",
+    "Scale"
+   ],
+   [
+    "Vagina",
+    "Pubic Hair",
+    "Opacity"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Hair",
+  "label": "Hair",
+  "color": "339900",
+  "row": 2,
+  "rows": [
+   [
+    "Hair",
+    "Bangs",
+    "Bangs_Height"
+   ],
+   [
+    "HairBack",
+    "HairBack_Height",
+    "HairBack_Width",
+    "HairBack_Y"
+   ],
+   [
+    "SideBurnLeft",
+    "SideBurnLeft_Height",
+    "SideBurnLeft_x",
+    "LinkSideBurn"
+   ],
+   [
+    "SideBurnRight",
+    "SideBurnRight_Height",
+    "SideBurnRight_x"
+   ]
+  ],
+  "labels": [
+   [
+    "Main Hair",
+    "Bangs",
+    "Height"
+   ],
+   [
+    "Back Hair",
+    "Length",
+    "X Scale",
+    "Y Scale"
+   ],
+   [
+    "Right Side",
+    "Length",
+    "X Offset",
+    "Link"
+   ],
+   [
+    "Left Side",
+    "Length",
+    "X Offset"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkSideBurn",
+    "label": "Link",
+    "pairs": [
+     [
+      "SideBurnLeft",
+      "SideBurnRight"
+     ],
+     [
+      "SideBurnLeft_Height",
+      "SideBurnRight_Height"
+     ],
+     [
+      "SideBurnLeft_x",
+      "SideBurnRight_x"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "HairEx",
+  "label": "Hairpieces",
+  "color": "339900",
+  "row": 2,
+  "rows": [
+   [
+    "HairEx",
+    "HairExAlpha"
+   ],
+   [
+    "HairExScaleX",
+    "HairExScaleY",
+    "HairExX",
+    "HairExY"
+   ],
+   [
+    "HairExScaleB",
+    "HairExRotation",
+    "HairExRotationPlus",
+    "HairExFineX",
+    "HairExFineY"
+   ]
+  ],
+  "labels": [
+   [
+    "Hairpiece",
+    "Alpha"
+   ],
+   [
+    "Scale X",
+    "Scale Y",
+    "X",
+    "Y"
+   ],
+   [
+    "Scale B",
+    "Rotation",
+    "Rotation Plus",
+    "Fine X",
+    "Fine Y"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Eye",
+  "label": "Eyes",
+  "color": "339900",
+  "row": 2,
+  "rows": [
+   [
+    "Eye",
+    "EyeX",
+    "EyeY",
+    "EyeScaleX",
+    "EyeScaleY"
+   ],
+   [
+    "EyeRotation",
+    "Eyelib",
+    "Eyelash",
+    "Lowerlash"
+   ],
+   [
+    "EyeballLeft",
+    "LinkEyeball",
+    "EyeballRight",
+    "EyeballScale",
+    "LinkEyeballScale",
+    "EyeballScaleY"
+   ],
+   [
+    "EyeballX",
+    "EyeballY",
+    "EyeballLight",
+    "EyeballLightRotation"
+   ]
+  ],
+  "labels": [
+   [
+    "Eyes",
+    "X Offset",
+    "Y Offset",
+    "Width",
+    "Height"
+   ],
+   [
+    "Rotation",
+    "Eyelids",
+    "Eyelash",
+    "Eyelid Bottom"
+   ],
+   [
+    "Iris",
+    "Link",
+    "Left Shape",
+    "Width",
+    "Link",
+    "Height"
+   ],
+   [
+    "X Offset",
+    "Y Offset",
+    "Pupil",
+    "Rotation"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkEyeball",
+    "label": "Link",
+    "pairs": [
+     [
+      "EyeballLeft",
+      "EyeballRight"
+     ]
+    ]
+   },
+   {
+    "name": "LinkEyeballScale",
+    "label": "Link",
+    "pairs": [
+     [
+      "EyeballScale",
+      "EyeballScaleY"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Eyebrow",
+  "label": "Eyebrows & mouth",
+  "color": "339900",
+  "row": 2,
+  "rows": [
+   [
+    "Eyebrow",
+    "EyebrowRotation",
+    "EyebrowY",
+    "EyebrowX"
+   ],
+   [
+    "MouthScale",
+    "MouthY"
+   ],
+   [
+    "Nose",
+    "NoseScaleX",
+    "LinkNoseScale",
+    "NoseScaleY",
+    "NoseHeight"
+   ],
+   [
+    "NoseShadow",
+    "NoseShadowAlpha",
+    "NoseShadowScaleX",
+    "LinkNoseShadowScale",
+    "NoseShadowScaleY",
+    "NoseShadowHeight"
+   ],
+   [
+    "Ear",
+    "EarScale",
+    "EarRotation",
+    "EarX",
+    "EarY"
+   ]
+  ],
+  "labels": [
+   [
+    "Eyebrows",
+    "Eyebrow Rotation",
+    "Height",
+    "Eyebrow X"
+   ],
+   [
+    "Width",
+    "Height"
+   ],
+   [
+    "Nose",
+    "X Scale",
+    "Link",
+    "Y Scale",
+    "Height"
+   ],
+   [
+    "Nose Hilite",
+    "Opacity",
+    "X Scale",
+    "Link",
+    "Y Scale",
+    "Height"
+   ],
+   [
+    "Ear",
+    "Scale X",
+    "Rotation",
+    "Offset X",
+    "Offset Y"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkNoseScale",
+    "label": "Link",
+    "pairs": [
+     [
+      "NoseScaleX",
+      "NoseScaleY"
+     ]
+    ]
+   },
+   {
+    "name": "LinkNoseShadowScale",
+    "label": "Link",
+    "pairs": [
+     [
+      "NoseShadowScaleX",
+      "NoseShadowScaleY"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Mark",
+  "label": "Marks",
+  "color": "339900",
+  "row": 2,
+  "rows": [
+   [
+    "Mark",
+    "MarkAlpha"
+   ],
+   [
+    "MarkScaleX",
+    "MarkScaleY",
+    "MarkScaleB",
+    "MarkRotation"
+   ],
+   [
+    "MarkX",
+    "MarkY",
+    "MarkFineX",
+    "MarkFineY"
+   ]
+  ],
+  "labels": [
+   [
+    "Mark",
+    "Alpha"
+   ],
+   [
+    "Scale X",
+    "Scale Y",
+    "Scale B",
+    "Rotation"
+   ],
+   [
+    "X",
+    "Y",
+    "Fine X",
+    "Fine Y"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Mimi",
+  "label": "Ears, horns & tail",
+  "color": "339900",
+  "row": 2,
+  "rows": [
+   [
+    "Mimi",
+    "Tail",
+    "TailScale"
+   ],
+   [
+    "Hane",
+    "HaneScale",
+    "HaneY"
+   ],
+   [
+    "Horn",
+    "HornScale",
+    "HornY"
+   ]
+  ],
+  "labels": [
+   [
+    "Animal Ears",
+    "Tail",
+    "Scale"
+   ],
+   [
+    "Wings",
+    "Scale X",
+    "Offset Y"
+   ],
+   [
+    "Horns",
+    "Scale",
+    "Offset X"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Heart",
+  "label": "Face extras",
+  "color": "3399CC",
+  "row": 2,
+  "rows": [
+   [
+    "ESituation",
+    "KandoSet",
+    "NamidaSet",
+    "ikiSet"
+   ],
+   [
+    "defoEye",
+    "defoEyeScale",
+    "defoEyeX",
+    "defoEyeY"
+   ],
+   [
+    "HeartPlus",
+    "HeartMinus"
+   ]
+  ],
+  "labels": [
+   [
+    "Situation",
+    "Arousal",
+    "Tears",
+    "Breath"
+   ],
+   [
+    "Special Eyes",
+    "Scale X",
+    "Offset X",
+    "Offset Y"
+   ],
+   [
+    "Blush",
+    "Anger"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Emotion",
+  "label": "Expression",
+  "color": "3399CC",
+  "row": 2,
+  "rows": [
+   [
+    "EmotionEyeLeft",
+    "LinkEmotionEye",
+    "EmotionEyeRight",
+    "EyeballWidth",
+    "LinkEyeballWidth",
+    "EyeballWidthRight"
+   ],
+   [
+    "EyeballXMove",
+    "LinkEyeballXMove",
+    "EyeballXMoveRight",
+    "EyeballYMove",
+    "LinkEyeballYMove",
+    "EyeballYMoveRight"
+   ],
+   [
+    "EmotionEyebrowLeft",
+    "EyebrowRotationLeft",
+    "EyebrowMoveLeft",
+    "EyebrowMoveHorizontalLeft",
+    "LinkEmotionEyebrow"
+   ],
+   [
+    "EmotionEyebrowRight",
+    "EyebrowRotationRight",
+    "EyebrowMoveRight",
+    "EyebrowMoveHorizontalRight",
+    "ESituation"
+   ],
+   [
+    "EmotionMouth",
+    "MouthWidth",
+    "LinkMouthWidth",
+    "MouthHeight",
+    "MouthSen"
+   ],
+   [
+    "MouthRotation",
+    "MouthXMove",
+    "MouthYMove"
+   ]
+  ],
+  "labels": [
+   [
+    "Right Eye",
+    "Link",
+    "Left Eye",
+    "Left Pupil Size",
+    "Link",
+    "Right Pupil Size"
+   ],
+   [
+    "Left Horizontal",
+    "Link",
+    "Right Horizontal",
+    "Left Vertical",
+    "Link",
+    "Right Vertical"
+   ],
+   [
+    "Expression Brow",
+    "Right Angle",
+    "Right Height",
+    "Eyebrow Move Horizontal Left",
+    "Link"
+   ],
+   [
+    "Left Shape",
+    "Left Angle",
+    "Left Height",
+    "Eyebrow Move Horizontal Right",
+    "Situation"
+   ],
+   [
+    "Expression Mouth",
+    "Width",
+    "Link",
+    "Height",
+    "Outline"
+   ],
+   [
+    "Rotation",
+    "Offset Y",
+    "Offset X"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkEmotionEye",
+    "label": "Link",
+    "pairs": [
+     [
+      "EmotionEyeLeft",
+      "EmotionEyeRight"
+     ]
+    ]
+   },
+   {
+    "name": "LinkEyeballWidth",
+    "label": "Link",
+    "pairs": [
+     [
+      "EyeballWidth",
+      "EyeballWidthRight"
+     ]
+    ]
+   },
+   {
+    "name": "LinkEyeballXMove",
+    "label": "Link",
+    "pairs": [
+     [
+      "EyeballXMove",
+      "EyeballXMoveRight"
+     ]
+    ]
+   },
+   {
+    "name": "LinkEyeballYMove",
+    "label": "Link",
+    "pairs": [
+     [
+      "EyeballYMove",
+      "EyeballYMoveRight"
+     ]
+    ]
+   },
+   {
+    "name": "LinkEmotionEyebrow",
+    "label": "Link",
+    "pairs": [
+     [
+      "EmotionEyebrowLeft",
+      "EmotionEyebrowRight"
+     ],
+     [
+      "EyebrowRotationLeft",
+      "EyebrowRotationRight"
+     ],
+     [
+      "EyebrowMoveLeft",
+      "EyebrowMoveRight"
+     ],
+     [
+      "EyebrowMoveHorizontalLeft",
+      "EyebrowMoveHorizontalRight"
+     ]
+    ]
+   },
+   {
+    "name": "LinkMouthWidth",
+    "label": "Link",
+    "pairs": [
+     [
+      "MouthWidth",
+      "MouthHeight"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Hand",
+  "label": "Hands",
+  "color": "3399CC",
+  "row": 2,
+  "rows": [
+   [
+    "BreastLeft",
+    "BreastRight",
+    "NippleLeft",
+    "NippleRight"
+   ]
+  ],
+  "labels": [
+   [
+    "Breast Position",
+    "Left Breast",
+    "Right Nipple",
+    "Left Nipple"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Seihuku",
+  "label": "Tops",
+  "color": "CC0000",
+  "row": 3,
+  "rows": [
+   [
+    "Seihuku",
+    "SeihukuLeftArm",
+    "LinkSeihukuArm",
+    "SeihukuRightArm"
+   ],
+   [
+    "SeihukuBreastOption",
+    "SeihukuDouOption"
+   ],
+   [
+    "Vest",
+    "VestLeftArm",
+    "LinkVestArm",
+    "VestRightArm"
+   ],
+   [
+    "VestDou",
+    "VestSkirt",
+    "VestBreastOption",
+    "VestDouOption"
+   ]
+  ],
+  "labels": [
+   [
+    "Jacket",
+    "Right Sleeve",
+    "Link",
+    "Left Sleeve"
+   ],
+   [
+    "Pocket",
+    "Lower Pocket"
+   ],
+   [
+    "Sweater",
+    "Right Sleeve",
+    "Link",
+    "Left Sleeve"
+   ],
+   [
+    "Chest",
+    "Length",
+    "Pocket",
+    "Lower Pocket"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkSeihukuArm",
+    "label": "Link",
+    "pairs": [
+     [
+      "SeihukuLeftArm",
+      "SeihukuRightArm"
+     ]
+    ]
+   },
+   {
+    "name": "LinkVestArm",
+    "label": "Link",
+    "pairs": [
+     [
+      "VestLeftArm",
+      "VestRightArm"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ysyatu",
+  "label": "Shirts & vests",
+  "color": "CC0000",
+  "row": 3,
+  "rows": [
+   [
+    "Ysyatu",
+    "YsyatuOption",
+    "YsyatuLeftArm",
+    "LinkYsyatuArm",
+    "YsyatuRightArm"
+   ],
+   [
+    "YsyatuDou",
+    "YsyatuSkirt",
+    "YsyatuBreastOption",
+    "YsyatuDouOption"
+   ],
+   [
+    "Tsyatu",
+    "TsyatuLeftArm",
+    "LinkTsyatuArm",
+    "TsyatuRightArm"
+   ],
+   [
+    "TsyatuDou",
+    "TsyatuSkirt",
+    "TsyatuBreastOption",
+    "TsyatuDouOption"
+   ]
+  ],
+  "labels": [
+   [
+    "Shirt",
+    "Collar Style",
+    "Right Sleeve",
+    "Link",
+    "Left Sleeve"
+   ],
+   [
+    "Chest",
+    "Length",
+    "Pocket",
+    "Lower Pocket"
+   ],
+   [
+    "Undershirt",
+    "Right Sleeve",
+    "Link",
+    "Left Sleeve"
+   ],
+   [
+    "Chest",
+    "Length",
+    "Pocket",
+    "Lower Pocket"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkYsyatuArm",
+    "label": "Link",
+    "pairs": [
+     [
+      "YsyatuLeftArm",
+      "YsyatuRightArm"
+     ]
+    ]
+   },
+   {
+    "name": "LinkTsyatuArm",
+    "label": "Link",
+    "pairs": [
+     [
+      "TsyatuLeftArm",
+      "TsyatuRightArm"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Skirt",
+  "label": "Skirts & pants",
+  "color": "993366",
+  "row": 3,
+  "rows": [
+   [
+    "Skirt",
+    "Tights"
+   ],
+   [
+    "Zubon",
+    "ZubonAshi0",
+    "LinkZubon",
+    "ZubonAshi1"
+   ]
+  ],
+  "labels": [
+   [
+    "Skirt",
+    "Pantyhose"
+   ],
+   [
+    "Pants",
+    "Right Leg Length",
+    "Link",
+    "Left Leg Length"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkZubon",
+    "label": "Link",
+    "pairs": [
+     [
+      "ZubonAshi0",
+      "ZubonAshi1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Socks0",
+  "label": "Legwear",
+  "color": "993366",
+  "row": 3,
+  "rows": [
+   [
+    "Socks0",
+    "LinkSocks",
+    "Socks1"
+   ],
+   [
+    "LegBand0",
+    "LinkLegBand",
+    "LegBand1"
+   ]
+  ],
+  "labels": [
+   [
+    "Right Sock",
+    "Link",
+    "Left Sock"
+   ],
+   [
+    "Right Anklet",
+    "Link",
+    "Left Anklet"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkSocks",
+    "label": "Link",
+    "pairs": [
+     [
+      "Socks0",
+      "Socks1"
+     ]
+    ]
+   },
+   {
+    "name": "LinkLegBand",
+    "label": "Link",
+    "pairs": [
+     [
+      "LegBand0",
+      "LegBand1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Kutu",
+  "label": "Shoes",
+  "color": "993366",
+  "row": 3,
+  "rows": [
+   [
+    "Kutu0",
+    "KutuLong0",
+    "LinkKutu"
+   ],
+   [
+    "Kutu1",
+    "KutuLong1"
+   ]
+  ],
+  "labels": [
+   [
+    "Right Shoe",
+    "Top",
+    "Link"
+   ],
+   [
+    "Left Shoe",
+    "Top"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkKutu",
+    "label": "Link",
+    "pairs": [
+     [
+      "Kutu0",
+      "Kutu1"
+     ],
+     [
+      "KutuLong0",
+      "KutuLong1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Bura",
+  "label": "Underwear",
+  "color": "009999",
+  "row": 3,
+  "rows": [
+   [
+    "Bura",
+    "LinkBura",
+    "Pantu"
+   ],
+   [
+    "Nawa",
+    "SG",
+    "SGSize"
+   ],
+   [
+    "NippleGLeft",
+    "NippleGLeftSize",
+    "LinkNippleG",
+    "NippleGRight",
+    "NippleGRightSize"
+   ]
+  ],
+  "labels": [
+   [
+    "Swimsuit",
+    "Link",
+    "Panties"
+   ],
+   [
+    "Bondage",
+    "Vag Pasty",
+    "Scale"
+   ],
+   [
+    "Right Pasty",
+    "Scale",
+    "Link",
+    "Left Pasty",
+    "Scale"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkBura",
+    "label": "Link",
+    "pairs": [
+     [
+      "Bura",
+      "Pantu"
+     ]
+    ]
+   },
+   {
+    "name": "LinkNippleG",
+    "label": "Link",
+    "pairs": [
+     [
+      "NippleGLeft",
+      "NippleGRight"
+     ],
+     [
+      "NippleGLeftSize",
+      "NippleGRightSize"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Vibrator",
+  "label": "Toys",
+  "color": "009999",
+  "row": 3,
+  "rows": [
+   [
+    "Vibrator",
+    "VibratorScale",
+    "VibratorMove",
+    "VibratorSpeed"
+   ],
+   [
+    "VibratorAlpha"
+   ]
+  ],
+  "labels": [
+   [
+    "Toy",
+    "Scale",
+    "Mode",
+    "Speed"
+   ],
+   [
+    "Opacity"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Hat",
+  "label": "Headwear & glasses",
+  "color": "999900",
+  "row": 3,
+  "rows": [
+   [
+    "Hat",
+    "Headband"
+   ],
+   [
+    "Megane",
+    "MeganeY",
+    "Gag"
+   ],
+   [
+    "Headphone",
+    "Earring0",
+    "LinkEarring",
+    "Earring1"
+   ],
+   [
+    "Collar",
+    "Necklace",
+    "Necktie"
+   ]
+  ],
+  "labels": [
+   [
+    "Hat",
+    "Headband"
+   ],
+   [
+    "Glasses",
+    "Height",
+    "Mask"
+   ],
+   [
+    "Headphones",
+    "Right Earring",
+    "Link",
+    "Left Earring"
+   ],
+   [
+    "Choker",
+    "Necklace",
+    "Tie"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkEarring",
+    "label": "Link",
+    "pairs": [
+     [
+      "Earring0",
+      "Earring1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Ribon",
+  "label": "Ribbons",
+  "color": "999900",
+  "row": 3,
+  "rows": [
+   [
+    "Ribon"
+   ],
+   [
+    "RibonScale",
+    "RibonScaleY"
+   ],
+   [
+    "RibonScaleB",
+    "RibonRotation",
+    "RibonX",
+    "RibonY"
+   ],
+   [
+    "RibonAlpha",
+    "RibonFineX",
+    "RibonFineY"
+   ]
+  ],
+  "labels": [
+   [
+    "Ribbon"
+   ],
+   [
+    "Scale",
+    "Scale Y"
+   ],
+   [
+    "Scale B",
+    "Rotation",
+    "X",
+    "Y"
+   ],
+   [
+    "Alpha",
+    "Fine X",
+    "Fine Y"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Belt",
+  "label": "Belts",
+  "color": "FF6600",
+  "row": 3,
+  "rows": [
+   [
+    "Belt"
+   ],
+   [
+    "BeltScale",
+    "BeltScaleY"
+   ],
+   [
+    "BeltScaleB",
+    "BeltRotation",
+    "BeltX",
+    "BeltY"
+   ],
+   [
+    "BeltAlpha",
+    "BeltFineX",
+    "BeltFineY"
+   ]
+  ],
+  "labels": [
+   [
+    "Belt"
+   ],
+   [
+    "Scale",
+    "Scale Y"
+   ],
+   [
+    "Scale B",
+    "Rotation",
+    "X",
+    "Y"
+   ],
+   [
+    "Alpha",
+    "Fine X",
+    "Fine Y"
+   ]
+  ],
+  "links": []
+ },
+ {
+  "name": "Wristband0",
+  "label": "Wrists & neck",
+  "color": "FF6600",
+  "row": 3,
+  "rows": [
+   [
+    "Wristband0",
+    "LinkWristband",
+    "Wristband1"
+   ],
+   [
+    "Armband0",
+    "LinkArmband",
+    "Armband1"
+   ],
+   [
+    "Bracelet0",
+    "LinkBracelet",
+    "Bracelet1"
+   ]
+  ],
+  "labels": [
+   [
+    "Right Bracelet",
+    "Link",
+    "Left Bracelet"
+   ],
+   [
+    "Right Armlet",
+    "Link",
+    "Left Armlet"
+   ],
+   [
+    "Right Armband",
+    "Link",
+    "Left Armband"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkWristband",
+    "label": "Link",
+    "pairs": [
+     [
+      "Wristband0",
+      "Wristband1"
+     ]
+    ]
+   },
+   {
+    "name": "LinkArmband",
+    "label": "Link",
+    "pairs": [
+     [
+      "Armband0",
+      "Armband1"
+     ]
+    ]
+   },
+   {
+    "name": "LinkBracelet",
+    "label": "Link",
+    "pairs": [
+     [
+      "Bracelet0",
+      "Bracelet1"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "ArmBracelet0",
+  "label": "Arms & items",
+  "color": "FF6600",
+  "row": 3,
+  "rows": [
+   [
+    "ArmBracelet0",
+    "LinkArmBracelet",
+    "ArmBracelet1"
+   ],
+   [
+    "Elbowpad0",
+    "LinkElbowpad",
+    "Elbowpad1"
+   ],
+   [
+    "Glove0",
+    "GloveLength0",
+    "LinkGlove",
+    "Glove1",
+    "GloveLength1"
+   ]
+  ],
+  "labels": [
+   [
+    "Right Bicep",
+    "Link",
+    "Left Bicep"
+   ],
+   [
+    "Right Elbow",
+    "Link",
+    "Left Elbow"
+   ],
+   [
+    "Right Glove",
+    "Length",
+    "Link",
+    "Left Glove",
+    "Length"
+   ]
+  ],
+  "links": [
+   {
+    "name": "LinkArmBracelet",
+    "label": "Link",
+    "pairs": [
+     [
+      "ArmBracelet0",
+      "ArmBracelet1"
+     ]
+    ]
+   },
+   {
+    "name": "LinkElbowpad",
+    "label": "Link",
+    "pairs": [
+     [
+      "Elbowpad0",
+      "Elbowpad1"
+     ]
+    ]
+   },
+   {
+    "name": "LinkGlove",
+    "label": "Link",
+    "pairs": [
+     [
+      "Glove0",
+      "Glove1"
+     ],
+     [
+      "GloveLength0",
+      "GloveLength1"
+     ]
+    ]
+   }
+  ]
+ }
+]
