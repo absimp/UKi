@@ -49,6 +49,8 @@ const layers = engine.renderLayers({ options: { Hair: 3 } }, { scale: 0.5, pixel
 | [Guide](uki/release/docs/GUIDE.md) | **start here**: how a character works, a worked example, colours, sliders, accessories, framing |
 | [API](uki/release/docs/API.md) | every function and render option in C#, Python and JavaScript |
 | [Demos](uki/release/docs/DEMOS.md) | how the Mall Day demo games use UKi |
+| [Features](FEATURES.md) | what UKi draws, its own additions, and every known difference from Kisekae |
+| [Roadmap](ROADMAP.md) | what's planned |
 | [Changelog](CHANGELOG.md) | what changed per release |
 
 `REFERENCE.md` (every tab, slider and accessory with its range and default) is generated from a pack and ships in
@@ -87,7 +89,7 @@ They come in the Pack Maker download: put its `data/parts` folder in `data/`, th
 | `uki/bindings` | C#, Python and JavaScript libraries |
 | `apps/UKi.EditorWeb` | a one-file browser character editor |
 | `data/` | the rule data the converter puts in a pack (no art) |
-| `docs/` | how the rules are organised (`RULE_LEDGER.md`, `PACK_DATA.md`) and known differences from KKL |
+| `docs/` | how the rules are organised (`RULE_LEDGER.md`, `PACK_DATA.md`) |
 
 ## Contributing
 

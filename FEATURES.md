@@ -1,18 +1,46 @@
-# Planned features
-Extras the user wants later. PLAN.md holds the current work; see PLAN.md for the agenda.
+# Features
 
-## See-through colours (user 2026-11-20; planned, parked for the Mall Day demos)
-The user wants single colours see-through (an `RRGGBBAA` slot), outlines kept solid, and what the item hides shown
-underneath, without turning layers on. Plan:
-1. When a worn item has a colour with alpha < 255, also draw the pieces it hides, in place under it (the `under` runs
-   of `layer_plan`, cached in `LayerCache`); draw the normal picture split only where those runs go in (1 + 2k draws).
-2. Reveal only pieces the item covers, not ones it swaps (tucked shirt hem, `buraSet` breast frame): check how well
-   the plan data tells them apart.
-3. Outlines: most are fixed (not settable); only families with a `sen` line colour slot (belts etc.) have one, and
-   that slot may be see-through too if the user sets alpha there. Just make sure fill alpha never leaks into lines.
-   Performance target (user 2026-11-20: a game wants ~100 characters on screen): a see-through colour may cost at
-   most ~1.5x a normal render of that character, and a still character costs nothing after its first render.
-4. Later, only if visible: even fading per colour where an item's own pieces overlap (now they get darker).
-5. `see_through` (whole item fades, `seethrough.rs`) stays for ghosts and fade-outs, but n + 1 renders (each item
-   faded over the picture without it) instead of the exact 2^n mix.
+## What UKi draws
+Any single frame Kisekae Local (KKL) 108.1 can show of one character: body, face, expressions, hair, clothing,
+held items, ribbons, hairpieces, belts, marks, every pose slider. It's checked against KKL itself on thousands of
+random characters, KKL's built-in presets and real character codes.
 
+Out of scope: scenes, backgrounds, map props, free-floating items, speech bubbles, filters (glow, blur), and moving
+the whole character (place the picture yourself).
+
+## Beyond Kisekae (UKi only)
+| Feature | What |
+|---|---|
+| Layers | each clothing item, held item, belt and ribbon as its own picture, for damage, wet or dirty effects and fades |
+| Raw pixels | layers or pictures as straight RGBA, no PNG packing, for per-frame use |
+| See-through colours | any colour slot as `RRGGBBAA` |
+| See-through items | whole items faded, showing what they cover |
+| SVG | the picture as vector paths, also by layers |
+| Fixed canvas | sprites that don't jump between poses; `focus` frames one body part |
+| Hiding | leave items or single pieces out of one picture without changing the character |
+| Readable names | `Jacket`, `RightArmFrame` instead of Kisekae's internal names |
+| Same pixels everywhere | native and browser builds draw identical pictures on any machine |
+| Kisekae codes | import and export (code versions 105-108) |
+
+## Differences from Kisekae
+UKi draws what KKL draws, with these exceptions.
+
+**On purpose:**
+- **Edges:** UKi's anti-aliasing is sharper than Flash's, so outlines can differ by a pixel.
+- **KKL bugs aren't copied.** For example, belt design 18 makes KKL draw a hand mask as a solid column.
+- **No load-order effects:** in KKL, a few results depend on what was loaded before, such as a hat hiding a bangs
+  outline only after a code load. UKi always gives the result of setting the value in KKL's menu.
+- **Old codes:** codes from Kisekae versions 104 and older are read as the current format, without KKL's upgrade
+  steps.
+
+**Known limits:**
+- **Skirts:** about 2% of skirt frames come out one frame off KKL's in some leg poses. Flash's hit test has a
+  rounding step that can't be reproduced exactly.
+- **A few rare pieces** in a handful of tested pictures: a small glass piece by the lower leg, a belt mask, and a
+  faint smear that only KKL draws.
+- **Hairpieces** added from scratch can sit oddly: they reuse another copy's position.
+- **Large breasts** show a faint extra outline. **Headphones** sit on the head where KKL puts them on the neck.
+- **`HeadRotation`** doesn't tilt the head.
+- **Some colours** don't reach every part of an item (a T-shirt colour paints the sleeves but not the body).
+- **Seams:** where clothing lies exactly on skin with the same edge (elbows, knees), a faint light seam can show.
+- **Layers:** the body under clothes keeps its dressed shape (a worn bra holds the breasts).
