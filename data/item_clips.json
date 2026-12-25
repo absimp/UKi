@@ -1,0 +1,22 @@
+[
+ {
+  "tab": "Tin",
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin/Tin",
+  "note": "Every penis drawing as Kisekae draws it hanging: frame = TinData[Penis].Kawa + TinKawaData[Foreskin].Kawa[erect] + 1 (shape 0 is frames 2-6, shape 1 is 7-11, and so on to shape 9 at 47-51). The rules pick the frame; frame 1 is blank."
+ },
+ {
+  "tab": "Tin",
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin/TinUp",
+  "note": "The same drawings as Kisekae draws them raised (covered by clothes, or an erection). Same frame numbers as the hanging clip."
+ },
+ {
+  "tab": "Tama",
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tama/Tama",
+  "note": "The uncovered balls: frame = Balls + 2 (frame 1 is blank, frame 2 is Balls 0). Shown while nothing covers them."
+ },
+ {
+  "tab": "Tama",
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/TamaIn",
+  "note": "The balls tucked in, drawn in place of the uncovered ones while clothes cover them: frame 2."
+ }
+]

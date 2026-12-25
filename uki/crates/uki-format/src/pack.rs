@@ -87,6 +87,13 @@ pub struct RigNode {
     pub sprite: Option<u32>,
 }
 
+/// An empty group with no name.
+impl Default for RigNode {
+    fn default() -> Self {
+        RigNode { id: String::new(), kind: NodeKind::Group, depth: 0, props: Props::default(), children: Vec::new(), sprite: None }
+    }
+}
+
 /// Whether `id` is the first segment of `path`; the rest after its `/` (empty at the end).
 #[inline]
 fn segment<'a>(path: &'a [u8], id: &str) -> Option<&'a [u8]> {
@@ -241,7 +248,7 @@ pub struct Tab {
     /// option the base rig already shows
     pub default: u32,
     pub options: Vec<Vec<Op>>,
-    /// number of color slots (0-3)
+    /// number of color slots the tab's own items use (0-3; an item can have more, see its bindings)
     #[serde(default)]
     pub color_slots: u8,
     /// per option: which nodes follow the color slots
@@ -314,7 +321,8 @@ pub struct Variant {
     pub bindings: Vec<(u32, Vec<ColorBinding>)>,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+/// (Default: an empty pack, a placeholder while a pack is rebuilt in place.)
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Pack {
     pub id: String,
     pub version: String,
@@ -364,6 +372,494 @@ pub struct Pack {
     /// readable names a game uses in code for the pack's own names (see `Names`)
     #[serde(default)]
     pub names: Names,
+    /// which rule stages run at each of the engine's fixed build points, in order (`stages.json`); a stage not listed
+    /// never runs. Points: `inputs` (rules that set sliders), `posed` (after sliders), `pieces` (after pose pieces),
+    /// `framed` (after the character's own frames and alphas), `copies` (after accessory copies), `drawn` (on the
+    /// coloured character, before patterns)
+    #[serde(default)]
+    pub stages: std::collections::BTreeMap<String, Vec<String>>,
+    /// what the art's piece and setting names mean to the engine (`conventions.json`)
+    #[serde(default)]
+    pub piece_roles: PieceRoles,
+    /// the pack's header and the named items of the packs stacked into it (`docs/PACKS.md`); stored after the
+    /// pack's own bytes, so packs written before it load unchanged
+    #[serde(skip)]
+    pub stack: Stack,
+}
+
+/// A pack's header (`pack.json`): who it is and what it builds on.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct PackHeader {
+    /// unique and never changing (`author.name` by convention)
+    pub id: String,
+    #[serde(default)]
+    pub version: String,
+    /// pack ids this pack builds on, each with an optional lowest version (`"kk>=0.1"`)
+    #[serde(default)]
+    pub needs: Vec<String>,
+    #[serde(default)]
+    pub label: String,
+    #[serde(default)]
+    pub author: String,
+}
+
+/// An item with a stable name: `<pack id>:<item id>` is option `option` of tab `tab` (the pack's own tab name).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct NamedItem {
+    pub id: String,
+    pub tab: String,
+    pub option: u32,
+    #[serde(default)]
+    pub label: String,
+    /// the same item for the other side (a left shoe made from a right one): the other item's full id
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pair: Option<String>,
+    /// readable names of the item's colours, per slot ("" or past the end: none)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub color_names: Vec<String>,
+}
+
+/// What stacking adds to a pack: its header, the headers of the packs stacked onto it (load order), named items.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Stack {
+    #[serde(default)]
+    /// None: a pack from before headers; its id is `Pack::id`
+    pub header: Option<PackHeader>,
+    #[serde(default)]
+    pub loaded: Vec<PackHeader>,
+    #[serde(default)]
+    pub items: Vec<NamedItem>,
+    /// item colours changed by add-ons: (tab, option, per slot). The art keeps its own colours; a character that
+    /// sets no colour for a slot gets this one
+    #[serde(default)]
+    pub colors: Vec<(String, u32, Colors)>,
+    /// items made from a template: (tab, option, source option). Rules read the option as its source's (tables
+    /// and formulas indexed by option: skirt hems, sleeve shapes); the item draws its own art
+    #[serde(default)]
+    pub rule_as: Vec<(String, u32, u32)>,
+    /// readable names of item parts by rig path ("Chest, left: shading"), for editors
+    #[serde(default)]
+    pub part_names: std::collections::BTreeMap<String, String>,
+    /// art an item redraws where a pose brings its own symbol of a piece (socks, shoes): (tab, option, the pose's
+    /// sprite, the item's sprite). While the option is worn, the engine shows the item's sprite in its place
+    #[serde(default)]
+    pub sprite_swaps: Vec<(String, u32, u32, u32)>,
+    /// where a swap applies: (tab, option, the pose's sprite, rig path). A swap with entries here applies only at
+    /// those nodes and below (a forearm symbol the undershirt, shirt and jacket sleeves all show: the undershirt's
+    /// redraw must not replace the jacket's); without entries it applies wherever the sprite is shown
+    #[serde(default)]
+    pub swap_paths: Vec<(String, u32, u32, String)>,
+    /// patterns: tiles a character can lay over an item's coloured pieces (`Character::patterns`)
+    #[serde(default)]
+    pub patterns: Vec<PatternDef>,
+    /// curved body surfaces a pattern can bend over (`PatternUse::curve`): the rig's own data (a breast), never
+    /// named in the engine
+    #[serde(default)]
+    pub curves: Vec<CurveSurface>,
+    /// the groups patterns move with (a forearm, a thigh, the head), the rig's own data: a piece's pattern lies in the
+    /// space of the nearest one above it (none: the character's own space)
+    #[serde(default)]
+    pub spaces: Vec<PatternSpace>,
+    /// effects a character can show, any number at once (`Character::effects`): tears, sparkles, sweat drops...
+    #[serde(default)]
+    pub effects: Vec<EffectDef>,
+    /// where an effect can sit, the rig's own data
+    #[serde(default)]
+    pub effect_places: Vec<EffectPlace>,
+    /// options that are sets of on/off switches (a bit each: tears, emotion marks), for editors and wrappers
+    #[serde(default)]
+    pub flags: Vec<FlagSet>,
+    /// body parts a character can colour apart from the rest of the skin (`Character::part_colors`): readable name,
+    /// label, rig paths (the rig's own data, never named in the engine)
+    #[serde(default)]
+    pub body_parts: Vec<BodyPart>,
+    /// parts a tab's items can draw although another tab picks their drawing (a glove's hand: one drawing per hand
+    /// shape); the rig's own data, never named in the engine
+    #[serde(default)]
+    pub shared_parts: Vec<SharedPart>,
+    /// clips a tab's item draws whose frame the rules work out instead of the recording (the penis and the balls:
+    /// one clip holds every shape and foreskin drawing): each is a part of that item, with the clip's own frames.
+    /// The rig's own data, never named in the engine
+    #[serde(default)]
+    pub item_clips: Vec<ItemClip>,
+    /// choices the recordings do not list as a tab's settings, for editors: a slider's (an arm's layer) or a tab's (horns
+    /// behind the hair); the character's `settings` under the slider's or tab's name
+    #[serde(default)]
+    pub slider_settings: Vec<SliderSetting>,
+    /// what items say about themselves and each other: tags, needs, reactions, borrowed colours, attachment points
+    #[serde(default)]
+    pub links: Vec<ItemLinks>,
+    /// attachment points the body itself offers, by name
+    #[serde(default)]
+    pub points: std::collections::BTreeMap<String, AttachPlace>,
+    /// what of a character is its outfit (saved and put on apart from the rest); None: the pack does not say
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outfit: Option<OutfitDef>,
+}
+
+/// What an outfit is: everything the controls of these menu pages (and these single controls) set, and the figure its pictures show it on.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct OutfitDef {
+    /// `MenuPage::name`
+    pub pages: Vec<String>,
+    /// tabs, sliders or families on other pages that belong to it too, each by itself
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub controls: Vec<String>,
+    #[serde(default)]
+    pub mannequin: Mannequin,
+}
+
+/// The default character with these options and colours ("RRGGBB" per slot) by tab, without these rig paths.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Mannequin {
+    #[serde(default)]
+    pub options: std::collections::BTreeMap<String, u32>,
+    #[serde(default)]
+    pub colors: std::collections::BTreeMap<String, Vec<String>>,
+    #[serde(default)]
+    pub hide: Vec<String>,
+}
+
+/// What one item says about itself and others (`docs/ITEM_FORMAT.md`, "Tags"). Tag and point names are pack data.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct ItemLinks {
+    /// tab or accessory family (the pack's own name) and option
+    pub tab: String,
+    pub option: u32,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<String>,
+    /// drawn only while other worn items have every one of these tags
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub needs: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub when: Vec<WhenTag>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub borrows: Vec<Borrow>,
+    /// places it offers to accessories, by name
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub points: std::collections::BTreeMap<String, AttachPlace>,
+    /// (accessories) the place it sits on; not drawn while nothing offers it
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub attach: String,
+    /// the item with the other art of some `when` entries: (which entries hold, option drawn then)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub alternates: Vec<(Vec<u16>, u32)>,
+}
+
+/// While another worn item has `tag`: these parts (rig paths; `~<copy id>/...` inside an accessory's copy) are hidden.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct WhenTag {
+    pub tag: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hide: Vec<String>,
+}
+
+/// Colour slot `slot` takes colour `color` of the first other worn item tagged `from`, until the character sets it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Borrow {
+    #[serde(default)]
+    pub slot: u8,
+    pub from: String,
+    #[serde(default)]
+    pub color: u8,
+}
+
+/// A place on a part, in the part's own coordinates; `depth`: "over" (default) or "under" what the part draws.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct AttachPlace {
+    pub part: String,
+    #[serde(default)]
+    pub x: f32,
+    #[serde(default)]
+    pub y: f32,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub depth: String,
+}
+
+/// A choice that goes with a slider or a tab (`settings[slider][field] = value`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct SliderSetting {
+    pub slider: String,
+    /// whose `settings` it is, when not the slider's own (KKL's automatic / manual switches)
+    #[serde(default)]
+    pub owner: String,
+    pub field: String,
+    pub label: String,
+    /// (value, what it does); the first is the default when `default` is not given
+    pub values: Vec<(i32, String)>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default: Option<i32>,
+    /// a number from .. to instead of listed values (a slider)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub range: Option<(i32, i32)>,
+    /// while it is not set, its value comes from another setting of the same owner
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub from: Option<SettingFrom>,
+    /// the value that brings the limb before everything, for editors that show an item on it ...
+    #[serde(default)]
+    pub front: Option<i32>,
+    /// ... which items those are: the ones with parts under these rig paths
+    #[serde(default)]
+    pub under: Vec<String>,
+    /// part tabs of clothes over the limb (sleeves) and the option that leaves it bare
+    #[serde(default)]
+    pub bare: std::collections::BTreeMap<String, u32>,
+}
+
+/// `values[the other setting's value]` (its `default` when that is not set either).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct SettingFrom {
+    pub field: String,
+    pub default: i32,
+    pub values: Vec<i32>,
+}
+
+/// Items of `tab` can redraw the part at `path`, whose drawing is `by`'s option (one drawing per option of `by`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct SharedPart {
+    pub tab: String,
+    pub path: String,
+    pub by: String,
+    /// for people drawing it: what its frames are (which hand shapes hold items)
+    #[serde(default)]
+    pub note: String,
+}
+
+/// A clip whose frames are an item's drawings, although the rules and not the recording pick the frame
+/// (`Stack::item_clips`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct ItemClip {
+    pub tab: String,
+    pub path: String,
+    /// for people drawing it: what its frames are
+    #[serde(default)]
+    pub note: String,
+}
+
+/// A body part by its rig paths: everything the skin colour tints under them takes the part's own colour.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct BodyPart {
+    pub name: String,
+    #[serde(default)]
+    pub label: String,
+    pub paths: Vec<String>,
+}
+
+/// An option read as a bit mask (`opt(name) / 2^i % 2`): one switch per bit, each with a label and, for a piece
+/// that plays, the number input that picks its frame (`Pack::inputs`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct FlagSet {
+    pub name: String,
+    pub bits: Vec<FlagBit>,
+    /// the set can be shown mirrored (setting `reversal`: KKL's emotion marks on the other side)
+    #[serde(default)]
+    pub flip: bool,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct FlagBit {
+    pub label: String,
+    /// the frame input of a playing piece: name, largest value, value when unset
+    #[serde(default)]
+    pub frame: Option<(String, i32, i32)>,
+}
+
+/// A rounded surface: points inside `outline` (rig path of a clip layer or shape; its drawn outline) bulge as on a
+/// sphere seen from the front, around `centre` (rig path of a node whose origin is the surface's top).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct CurveSurface {
+    pub outline: String,
+    pub centre: String,
+}
+
+/// An effect: numbered frames (1 and up) the caller picks from. Either clips the rig has (`nodes`: the game's own, each
+/// drawn where the rig has it until it is given a place), or drawn frames (`art`: an add-on's), centred on their place.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct EffectDef {
+    /// `<pack id>:<effect id>`
+    pub id: String,
+    pub label: String,
+    /// how many frames it has, and the one shown when none is picked (0: the last)
+    #[serde(default)]
+    pub frames: u16,
+    #[serde(default)]
+    pub frame: u16,
+    /// rig clips, one for each side (right, left) or one for all; frame n is the clip's frame n + 1 (its first is empty)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub nodes: Vec<String>,
+    /// drawn frames: (frame, pieces: name, shape, place); a frame not listed shows the one before it
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub art: Vec<(u16, Vec<(String, u32, Affine)>)>,
+    /// the place it takes when the character gives none (`EffectPlace::name`; drawn frames only)
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub place: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub color_names: Vec<String>,
+    /// the colours it is drawn in
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub colors: Colors,
+    /// the switch the game has for it: bit `bit` of option `option`, and the number input with its frame - 1 (for
+    /// characters and codes that carry those)
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub option: String,
+    #[serde(default)]
+    pub bit: u8,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub input: String,
+    /// the option and its setting that mirror it in the game (1 = mirrored)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub flip: Option<(String, String)>,
+}
+
+/// Where an effect can sit: it moves with `parent` (`other`: the same part on the other side; none: a part on the middle).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct EffectPlace {
+    pub name: String,
+    pub label: String,
+    pub parent: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub other: Option<String>,
+    /// the effect's middle on the default character, in the character's own space
+    pub x: f32,
+    pub y: f32,
+}
+
+/// A group patterns move with (`Stack::spaces`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct PatternSpace {
+    /// rig path
+    pub group: String,
+    /// true: the pattern lies as on the unturned character while the group is where the default character has it, so it
+    /// lines up with the pieces around it (a shoulder, the hips); false: along the group itself (a sleeve)
+    #[serde(default)]
+    pub rest: bool,
+}
+
+/// A pattern: one tile of pieces (pack shapes placed in tile space), repeated every `width` x `height`. The tile is
+/// a mask: its colours are multiplied by the layer's colour (`PatternUse::color`), so white tiles take that colour.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct PatternDef {
+    /// `<pack id>:<name>`
+    pub id: String,
+    #[serde(default)]
+    pub label: String,
+    pub width: f32,
+    pub height: f32,
+    pub pieces: Vec<(String, u32, crate::art::Affine)>,
+}
+
+impl Pack {
+    /// Gives the pack's own items their tags from a tag file: `{tab or family: {tag: "*" or [options]}}`. Tags they had go.
+    /// Returns how many items have tags now.
+    pub fn set_tags(&mut self, text: &str) -> Result<usize, String> {
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum Of {
+            Some(Vec<u32>),
+            All(String),
+        }
+        let file: std::collections::BTreeMap<String, std::collections::BTreeMap<String, Of>> = serde_json::from_str(text).map_err(|e| e.to_string())?;
+        let mut tags: std::collections::BTreeMap<(String, u32), Vec<String>> = Default::default();
+        for (tab, of) in file {
+            let count = self.tabs.iter().find(|t| t.name == tab).map(|t| t.options.len());
+            let count = count.or_else(|| self.accessories.iter().find(|f| f.name == tab).map(|f| f.options.len())).ok_or_else(|| format!("tags: no tab or family {tab}"))? as u32;
+            for (tag, of) in of {
+                let options = match of {
+                    Of::Some(o) => o,
+                    Of::All(s) if s == "*" => (0..count).collect(),
+                    Of::All(s) => return Err(format!("tags: {tab} {tag}: \"*\" or a list of options, not \"{s}\"")),
+                };
+                for o in options {
+                    if o >= count {
+                        return Err(format!("tags: {tab} has no option {o} ({tag})"));
+                    }
+                    tags.entry((tab.clone(), o)).or_default().push(tag.clone());
+                }
+            }
+        }
+        self.stack.links.iter_mut().for_each(|l| l.tags.clear());
+        let n = tags.len();
+        for ((tab, option), tags) in tags {
+            match self.stack.links.iter_mut().find(|l| l.tab == tab && l.option == option) {
+                Some(l) => l.tags = tags,
+                None => self.stack.links.push(ItemLinks { tab, option, tags, ..Default::default() }),
+            }
+        }
+        Ok(n)
+    }
+
+    /// The pack's id for stacking: its header's, else `Pack::id`.
+    pub fn stack_id(&self) -> &str {
+        self.stack.header.as_ref().map_or(self.id.as_str(), |h| h.id.as_str())
+    }
+}
+
+/// Name prefixes that give art pieces a role: a fill piece takes its slot's colour (`<prefix><slot>_<n>`), a shade
+/// piece the colour through the item's shade table, a line piece is an outline. `wrappers` are prefixes in front of
+/// those (copies of the same pieces in another shape). `dress`: pieces of a limb that items dress, carried over when a
+/// slider swaps the limb's symbol. `mirror_setting`: the copy setting that mirrors a copy.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct PieceRoles {
+    #[serde(default)]
+    pub dress: Vec<String>,
+    #[serde(default)]
+    pub mirror_setting: String,
+    #[serde(default)]
+    pub fill: Vec<String>,
+    #[serde(default)]
+    pub shade: Vec<String>,
+    #[serde(default)]
+    pub line: Vec<String>,
+    #[serde(default)]
+    pub wrappers: Vec<String>,
+}
+
+/// Colours per slot, as many as the item has (`None`, or a slot past the end: not set).
+pub type Colors = Vec<Option<crate::art::Rgba>>;
+
+/// Set slot `i`, growing the list when it is short.
+pub fn set_color(c: &mut Colors, i: usize, v: Option<crate::art::Rgba>) {
+    if c.len() <= i {
+        c.resize(i + 1, None);
+    }
+    c[i] = v;
+}
+
+impl PieceRoles {
+    /// The colour slot a piece name gives and whether it is its shade: the first digit after the role
+    /// (`color1_0` = 1), or, for an item's own slots past the game's three, the number before a `u` (`color11u_front`).
+    pub fn slot(&self, id: &str) -> Option<(u8, bool)> {
+        let (r, shade) = self.slot_of(id)?;
+        let n = r.bytes().take_while(|b| b.is_ascii_digit()).count();
+        if n > 0 && r[n..].starts_with('u') {
+            return Some((r[..n].parse().ok()?, shade));
+        }
+        Some((r.chars().next()?.to_digit(10)? as u8, shade))
+    }
+    /// The slot a piece of an item takes its colour from. The game's own `color3_0` and up are not coloured (their art's
+    /// colour is final); an item's own slots past the third are marked (see `slot`).
+    pub fn item_slot(&self, id: &str) -> Option<(u8, bool)> {
+        let (s, shade) = self.slot(id)?;
+        let marked = self.slot_of(id)?.0.trim_start_matches(|c: char| c.is_ascii_digit()).starts_with('u');
+        (s < 3 || marked).then_some((s, shade))
+    }
+    /// The rest of `id` after a fill (false) or shade (true) prefix.
+    pub fn slot_of<'a>(&self, id: &'a str) -> Option<(&'a str, bool)> {
+        let fill = self.fill.iter().find_map(|p| id.strip_prefix(p.as_str())).map(|r| (r, false));
+        fill.or_else(|| self.shade.iter().find_map(|p| id.strip_prefix(p.as_str())).map(|r| (r, true)))
+    }
+    pub fn unwrap<'a>(&self, id: &'a str) -> &'a str {
+        self.wrappers.iter().find_map(|p| id.strip_prefix(p.as_str())).unwrap_or(id)
+    }
+    pub fn is_fill(&self, id: &str) -> bool {
+        self.fill.iter().any(|p| id.starts_with(p.as_str()))
+    }
+    pub fn is_shade(&self, id: &str) -> bool {
+        self.shade.iter().any(|p| id.starts_with(p.as_str()))
+    }
+    pub fn is_line(&self, id: &str) -> bool {
+        self.line.iter().any(|p| id.starts_with(p.as_str()))
+    }
 }
 
 /// Readable names for what a game sets in code: tabs, sliders, tab settings, accessory families and their sliders and
@@ -528,6 +1024,22 @@ pub struct MenuPage {
     /// link switches named in `rows`: while one is on, the second of each pair follows the first (both shoes)
     #[serde(default)]
     pub links: Vec<MenuLink>,
+    /// what each of `rows` is, same length (empty: rows without titles)
+    #[serde(default)]
+    pub sections: Vec<MenuSection>,
+}
+
+/// A titled block of a menu page: one of its rows.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct MenuSection {
+    pub title: String,
+    /// the page's own tab it is on ("" = the page has none)
+    #[serde(default)]
+    pub tab: String,
+    /// the item it is about when the row does not hold it (a jacket's sleeves): an editor folds the section while
+    /// that item is off. "" = the switchable items in the row
+    #[serde(default)]
+    pub item: String,
 }
 
 /// A switch that makes pairs of controls (tabs or sliders) follow each other in an editor.
@@ -607,7 +1119,7 @@ pub struct Accessory {
     /// per option: colors a copy takes when it sets none (options built from the art; recorded ones have
     /// theirs in the art already: empty / None)
     #[serde(default)]
-    pub default_colors: Vec<[Option<crate::art::Rgba>; 3]>,
+    pub default_colors: Vec<Colors>,
     /// copies at these attach points are hidden while `when` holds (KKL: a hat hides hairpieces / ribbons on the head)
     #[serde(default)]
     pub hide_rules: Vec<CopyHide>,
@@ -850,8 +1362,13 @@ pub struct Slider {
 
 impl Pack {
     pub fn to_bytes(&self) -> Vec<u8> {
-        let mut out = b"UKIPACK0".to_vec();
+        let mut out = b"UKIPACK1".to_vec();
         out.extend(postcard::to_stdvec(self).expect("serialize pack"));
+        if self.stack != Stack::default() {
+            // JSON, so the stack can grow fields and older stacks still read
+            out.extend(b"UKISTAK1");
+            out.extend(serde_json::to_vec(&self.stack).expect("serialize stack"));
+        }
         out
     }
 
@@ -871,10 +1388,17 @@ impl Pack {
             flate2::read::GzDecoder::new(b).read_to_end(&mut plain).map_err(|e| format!("cannot unpack the gzipped pack: {e}"))?;
             return Pack::from_bytes(&plain);
         }
-        if b.len() < 8 || &b[..8] != b"UKIPACK0" {
+        if b.starts_with(b"UKIPACK0") {
+            return Err("this pack was made for an older UKi: make it again with the Pack Maker".into());
+        }
+        if b.len() < 8 || &b[..8] != b"UKIPACK1" {
             return Err("not a UKi pack (or an unsupported version)".into());
         }
-        postcard::from_bytes(&b[8..]).map_err(|e| e.to_string())
+        let (mut pack, rest): (Pack, &[u8]) = postcard::take_from_bytes(&b[8..]).map_err(|e| e.to_string())?;
+        if let Some(t) = rest.strip_prefix(b"UKISTAK1") {
+            pack.stack = serde_json::from_slice(t).map_err(|e| format!("pack stack: {e}"))?;
+        }
+        Ok(pack)
     }
 }
 
@@ -1104,23 +1628,22 @@ pub fn apply_slider(tree: &mut RigNode, slider: &Slider, value: i32) {
 /// that moves more pieces (thigh) acts on the result of one that moves fewer (lower leg), the way
 /// KKL places the lower leg from the thigh's angle; among equals a pure move goes outermost.
 /// Pieces of a forearm that items dress (Huku_Ude): the new instance takes their state, in the place its own timeline gives.
-fn redress_arm(new: &mut RigNode, old: &RigNode) {
-    const DRESS: [&str; 11] = ["Tsyatu", "Ysyatu", "Vest", "Seihuku", "Elbowpad", "Bracelet", "Glove", "Glove_mask", "Wristband", "item", "itemSwapMc"];
+fn redress_arm(new: &mut RigNode, old: &RigNode, dress: &[String]) {
     for c in &mut new.children {
         let Some(o) = old.children.iter().find(|o| o.id == c.id) else { continue };
-        if DRESS.contains(&c.id.as_str()) {
+        if dress.iter().any(|d| *d == c.id) {
             let (t, d, cd) = (c.props.transform, c.depth, c.props.clip_depth);
             *c = o.clone();
             c.props.transform = t;
             c.depth = d;
             c.props.clip_depth = cd;
         } else {
-            redress_arm(c, o);
+            redress_arm(c, o, dress);
         }
     }
 }
 
-pub fn apply_sliders(tree: &mut RigNode, base: &RigNode, active: &[(&Slider, i32)], sprites: &[SpriteDef]) {
+pub fn apply_sliders(tree: &mut RigNode, base: &RigNode, active: &[(&Slider, i32)], sprites: &[SpriteDef], dress: &[String]) {
     // structure first from the outside in: an upper arm's frame lays out the forearm sprite, whose
     // own frame comes after
     let depth = |s: &Slider, v: i32| s.span(v).map_or(usize::MAX, |(a, _, _)| a.1.iter().map(|op| match op {
@@ -1153,7 +1676,7 @@ pub fn apply_sliders(tree: &mut RigNode, base: &RigNode, active: &[(&Slider, i32
             apply_op_in(tree, op, sprites);
             if let (Some(old), Op::Children { path, .. }) = (old, op) {
                 if let Some(n) = tree.find_mut(path) {
-                    redress_arm(n, &old);
+                    redress_arm(n, &old, dress);
                 }
             }
         }
@@ -1240,6 +1763,17 @@ pub fn instantiate(slot: &FrameSlot, sprites: &[SpriteDef]) -> RigNode {
     RigNode { id: slot.id.clone(), kind, depth: slot.depth, props, children, sprite }
 }
 
+/// A holder (a clip whose symbol is empty on every frame) only shows what the game's code put into it, a chest
+/// pocket for one: the clip `c` that takes the place of `old` keeps those pieces.
+pub fn keep_held(old: &RigNode, c: &mut RigNode, sprites: &[SpriteDef]) {
+    if !c.children.is_empty() || old.children.is_empty() || (old.sprite.is_some() && old.sprite != c.sprite) {
+        return;
+    }
+    if c.sprite.and_then(|i| sprites.get(i as usize)).is_some_and(|d| d.frames.iter().all(|f| f.is_empty())) {
+        c.children = old.children.clone();
+    }
+}
+
 /// Show another frame of a sprite node, the way Flash does: pieces the new frame also has (same
 /// id and art) stay, with their own state, and take the timeline's placement; the others are
 /// replaced by fresh pieces; pieces added by code (depth 16384 and up) stay.
@@ -1249,8 +1783,12 @@ pub fn goto(node: &mut RigNode, frame: u16, sprites: &[SpriteDef]) {
     let mut old: Vec<RigNode> = std::mem::take(&mut node.children);
     let mut kids = Vec::new();
     for slot in slots {
-        let fresh = instantiate(slot, sprites);
-        match old.iter().position(|c| c.id == slot.id && c.kind == fresh.kind && c.sprite == fresh.sprite) {
+        let (kind, sprite) = match slot.art {
+            SlotArt::Shape(i) => (NodeKind::Shape(i), None),
+            SlotArt::Sprite(i) => (NodeKind::Group, Some(i)),
+            SlotArt::Empty => (NodeKind::Empty, None),
+        };
+        match old.iter().position(|c| c.id == slot.id && c.kind == kind && c.sprite == sprite) {
             Some(j) => {
                 let mut c = old.remove(j);
                 c.props.transform = slot.transform;
@@ -1258,12 +1796,49 @@ pub fn goto(node: &mut RigNode, frame: u16, sprites: &[SpriteDef]) {
                 c.depth = slot.depth;
                 kids.push(c);
             }
-            None => kids.push(fresh),
+            None => {
+                let mut c = instantiate(slot, sprites);
+                if let Some(o) = old.iter().find(|o| o.id == slot.id) {
+                    keep_held(o, &mut c, sprites);
+                }
+                kids.push(c);
+            }
         }
     }
     kids.extend(old.into_iter().filter(|c| c.depth >= 16384));
     node.children = kids;
     node.props.frame = frame;
+}
+
+/// `goto` on a clip that has been playing: each clip inside it shows the frame it has reached since it came on
+/// stage (frame `frame` minus the first frame of its unbroken run, plus 1; held on its last frame), and so on down.
+/// What a Flash clip shows after `gotoAndPlay` and that many frames.
+pub fn play(node: &mut RigNode, frame: u16, sprites: &[SpriteDef]) {
+    goto(node, frame, sprites);
+    let Some(def) = node.sprite.and_then(|i| sprites.get(i as usize)) else { return };
+    // a playing timeline sets its pieces' colour transforms on every frame (a fade), not only when they come on
+    if let Some(slots) = def.frames.get(frame as usize - 1) {
+        for c in &mut node.children {
+            if let Some(s) = slots.iter().find(|s| s.id == c.id) {
+                if s.tint.is_some() {
+                    c.props.tint = s.tint;
+                }
+            }
+        }
+    }
+    let here = |f: usize, id: &str, sp: Option<u32>| {
+        def.frames.get(f).is_some_and(|slots| slots.iter().any(|s| s.id == id && matches!(s.art, SlotArt::Sprite(i) if Some(i) == sp)))
+    };
+    for c in &mut node.children {
+        let Some(sp) = c.sprite else { continue };
+        let mut first = frame as usize - 1;
+        while first > 0 && here(first - 1, &c.id, Some(sp)) {
+            first -= 1;
+        }
+        let len = sprites.get(sp as usize).map_or(1, |d| d.frames.len().max(1));
+        let inner = (frame as usize - first).min(len) as u16;
+        play(c, inner, sprites);
+    }
 }
 
 /// `worn`: the tab is worn. `field`: a setting of `tab` equals `eq`. `table`: table[option of tab] equals `eq`.
@@ -1468,4 +2043,9 @@ pub struct OptionSet {
     /// `slider:NAME` its recorded keys (both keep their default)
     #[serde(default)]
     pub replaces: bool,
+}
+
+/// Whether a piece name holds `word` as a word of its own (`color0_front`, `skin-shade-front-2`).
+pub fn has_word(name: &str, word: &str) -> bool {
+    name.split(['_', '-', '.', ' ']).any(|w| w.eq_ignore_ascii_case(word))
 }

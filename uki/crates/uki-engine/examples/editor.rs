@@ -74,9 +74,10 @@ fn hex(v: &Value) -> Option<Rgba> {
     Some(Rgba((n >> 16) as u8, (n >> 8) as u8, n as u8, 255))
 }
 
-fn colors(v: &Value) -> [Option<Rgba>; 3] {
-    let mut c = [None; 3];
-    for (i, x) in v.as_array().into_iter().flatten().enumerate().take(3) {
+fn colors(v: &Value) -> Vec<Option<Rgba>> {
+    let mut c = vec![None; 3];
+    for (i, x) in v.as_array().into_iter().flatten().enumerate() {
+        if i >= c.len() { c.push(None); }
         c[i] = hex(x);
     }
     c
@@ -113,6 +114,7 @@ fn character(v: &Value) -> Character {
             line_color: None,
             settings: c["settings"].as_object().into_iter().flatten().filter_map(|(k, x)| Some((k.clone(), x.as_i64()? as i32))).collect(),
             turn: c["turn"].as_bool().unwrap_or(false),
+            ..Default::default()
         });
     }
     ch

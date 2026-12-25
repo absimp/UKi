@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="67" height="39" viewBox="-35 -4 67 39">
+<g id="fill1">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#d59171" d="{7916.0 08db24ee61 0-22}"/>
+</g>
+</g>
+<g id="shade1">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#b15232" d="{7917.0 b0d6d47b24 0-10 *-0.7362976,-0.70840454,-0.6932831,0.72062683,1.5,11.8}"/>
+</g>
+</g>
+<g id="skin-0_0">
+<g data-node="skin-0_0">
+<path fill-rule="evenodd" fill="#d59171" d="{7923.0 69602f021f 0-25 *1,0,0,1,-12.2,20.9}"/>
+</g>
+</g>
+<g id="skin-0_1">
+<g data-node="skin-0_1">
+<path fill-rule="evenodd" fill="#d59171" d="{401.0 a36bc8aed6 0-5 *1,0,0,1,1.75,8.65}"/>
+</g>
+</g>
+<g id="fill3-nails">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#0000ff" d="M-0.22 18.82Q0.42 18.64 0.94 18.05Q1.47 17.47 1.58 16.82Q1.69 16.17 1.32 15.84Q0.95 15.51 0.32 15.68Q-0.32 15.86 -0.84 16.45Q-1.37 17.03 -1.48 17.68Q-1.59 18.33 -1.22 18.66Q-0.85 18.99 -0.22 18.82ZM-25.89 19.04Q-25.07 19.39 -24.11 19.14Q-23.15 18.88 -22.61 18.16Q-22.14 17.52 -22.25 16.85{7923.0 69602f021f 20@0.81458:0+0,0,-1,0 *1,0,0,1,-12.2,20.9}{7923.0 69602f021f 19@1:0.97394 *1,0,0,1,-12.2,20.9}Q-26.58 18.74 -25.89 19.04Z"/>
+</g>
+</g>
+<g id="line-cut0">
+<g data-node="#0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{402.0 87c3ad002e 0-3 *1,0,0,1,1.75,8.65}"/>
+</g>
+</g>
+<g id="line-cut1">
+<g data-node="#1">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{7920.0 e1cecefbfe 0-4}"/>
+</g>
+</g>
+<g id="sen0">
+<g data-node="sen0">
+<path fill="none" stroke="#000000" stroke-opacity="0.694" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{7926.0 a7804987c8 0-37 *1,0,0,1,-2.05,14.8}"/>
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{7926.1 c8b2976418 0-26 *1,0,0,1,-2.05,14.8}"/>
+</g>
+</g>
+</svg>

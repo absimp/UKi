@@ -1,0 +1,8 @@
+{ "id": "test-items", "items": [
+  { "id": "cone-hat", "tab": "Hat", "label": "Cone hat (test)", "part": "chara/head/Hat", "art": "cone.svg",
+    "origin": [40, 80], "place": { "x": 0, "y": -60, "scale": 1 } },
+  { "id": "ball-hat", "tab": "Hat", "label": "Ball hat (test)", "part": "chara/head/Hat", "art": "ball.svg",
+    "origin": [30, 58], "place": { "x": 0, "y": -60, "scale": 1 } },
+  { "id": "stripe-hat", "tab": "Hat", "label": "Bitmap hat (test)", "part": "chara/head/Hat", "art": "stripes.png",
+    "origin": [20, 38], "place": { "x": 0, "y": -60, "scale": 1 } }
+] }

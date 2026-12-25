@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="211" height="266" viewBox="-104 -22 211 266">
+<g id="color0_0">
+<g data-node="color0_0">
+<path fill-rule="evenodd" fill="#f5f5f5" d="{651.0 2e1bb4e168 0-5}"/>
+</g>
+</g>
+<defs><linearGradient id="fadegrad" gradientUnits="userSpaceOnUse" x1="0" y1="12.30" x2="0" y2="103.17"><stop offset="0" stop-color="#ffffff" stop-opacity="0.147"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+<path id="fade" fill="url(#fadegrad)" d="{651.0 2e1bb4e168 0-5}"/>
+</svg>

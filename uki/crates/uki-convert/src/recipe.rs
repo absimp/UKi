@@ -114,6 +114,8 @@ pub struct Converter<'a> {
     pub frame_kept: std::collections::HashSet<String>,
     /// accessory options to build from the art (see `fill_accessory`)
     pub fills: Vec<Fill>,
+    /// clips one tab's option picks the frame of inside another tab's clip (`clip_picks.json`)
+    pub picks: Vec<ClipPick>,
 }
 
 #[derive(Deserialize, Clone)]
@@ -134,7 +136,7 @@ pub struct Fill {
 
 impl<'a> Converter<'a> {
     pub fn new(movies: &'a HashMap<String, Movie>) -> Self {
-        Converter { frame_kept: Default::default(), movies, shapes: Vec::new(), shape_index: HashMap::new(), sprites: Vec::new(), sprite_index: HashMap::new(), stack: Vec::new(), hit_index: HashMap::new(), missing: 0, remap: HashMap::new(), keep: Default::default(), fills: Vec::new() }
+        Converter { picks: Vec::new(), frame_kept: Default::default(), movies, shapes: Vec::new(), shape_index: HashMap::new(), sprites: Vec::new(), sprite_index: HashMap::new(), stack: Vec::new(), hit_index: HashMap::new(), missing: 0, remap: HashMap::new(), keep: Default::default(), fills: Vec::new() }
     }
 
     fn shape(&mut self, movie: &str, id: i32) -> Option<u32> {
@@ -444,7 +446,20 @@ impl<'a> Converter<'a> {
                 let n = self.fill_accessory(a, &f.movie, f.holder_id, &f.holder, &f.pieces, f.offset, f.count);
                 if !f.colors.is_empty() {
                     let hex = |h: &Option<String>| h.as_deref().and_then(|h| u32::from_str_radix(h, 16).ok()).map(|v| uki_format::Rgba((v >> 16) as u8, (v >> 8) as u8, v as u8, 255));
-                    a.default_colors = (0..a.options.len()).map(|o| if o < first_new { [None; 3] } else { let r = &f.colors[o.min(f.colors.len() - 1)]; [hex(&r[0]), hex(&r[1]), hex(&r[2])] }).collect();
+                    // one shared entry (KKL HairEx: the slot's colours, following the hair; the same for every option):
+                    // built options take the colours the recorded first option carries (its tints), as recorded ones
+                    // show them, not the entry's raw codes (pink)
+                    let recorded = |slot: u8| -> Option<uki_format::Rgba> {
+                        let node = &a.options.first()?[0];
+                        a.bindings.first()?.iter().filter(|b| b.slot == slot && b.shade.is_none())
+                            .find_map(|b| node.find(&b.path).and_then(|n| n.props.tint).filter(|t| t.mult[..3].iter().all(|m| *m == 0.0)))
+                            .map(|t| uki_format::Rgba(t.add[0].round().clamp(0.0, 255.0) as u8, t.add[1].round().clamp(0.0, 255.0) as u8, t.add[2].round().clamp(0.0, 255.0) as u8, 255))
+                    };
+                    let shared = (f.colors.len() == 1).then(|| { let r = &f.colors[0]; vec![recorded(0).or(hex(&r[0])), recorded(1).or(hex(&r[1])), recorded(2).or(hex(&r[2]))] });
+                    a.default_colors = (0..a.options.len()).map(|o| if o < first_new { vec![None; 3] } else if let Some(c) = &shared { c.clone() } else { let r = &f.colors[o.min(f.colors.len() - 1)]; vec![hex(&r[0]), hex(&r[1]), hex(&r[2])] }).collect();
+                    if let Some(c) = shared {
+                        println!("{}: built options take the recorded colours {c:?}", f.family);
+                    }
                 }
                 println!("{}: {n} options added from {} (now {})", f.family, f.movie, a.options.len());
             }
@@ -461,7 +476,13 @@ impl<'a> Converter<'a> {
         let ids: Vec<String> = accessories.iter().map(|a| a.copy_id.clone()).collect();
         strip(&mut base, &|id: &str| ids.iter().any(|w| id.strip_prefix(w.as_str()).and_then(|r| r.split_once('_')).is_some_and(|(n, s)| n.parse::<u32>().is_ok() && (s == "0" || s == "1"))));
         let missing = self.missing;
-        Ok((Pack { menu: Vec::new(), layer_items: Vec::new(), id: "kisekae-base".into(), version: "0.1.0".into(), shapes: self.shapes, base, tabs, shades: Vec::new(), sliders, inputs: Vec::new(), computed: Vec::new(), sprites: self.sprites, accessories, default_copies: Vec::new(), pose_pieces: Vec::new(), leg_rule: None, option_sets: Vec::new(), code_tables: String::new(), names: Default::default() }, missing))
+        let mut pack = Pack { menu: Vec::new(), layer_items: Vec::new(), id: "kisekae-base".into(), version: "0.1.0".into(), shapes: std::mem::take(&mut self.shapes), base, tabs, shades: Vec::new(), sliders, inputs: Vec::new(), computed: Vec::new(), sprites: std::mem::take(&mut self.sprites), accessories, default_copies: Vec::new(), pose_pieces: Vec::new(), leg_rule: None, option_sets: Vec::new(), code_tables: String::new(), names: Default::default(), stages: Default::default(), piece_roles: Default::default(), stack: Default::default() };
+        for p in std::mem::take(&mut self.picks) {
+            for b in self.clip_pick(&mut pack, &p) {
+                println!("clip pick: {b}");
+            }
+        }
+        Ok((pack, missing))
     }
 
     /// A slider from parts/slider_<name>.jsonl (lines "default<TAB>N", "value<TAB>edits from the
@@ -505,6 +526,31 @@ impl<'a> Converter<'a> {
         let keys: Vec<(i32, Vec<Op>)> = keys.into_iter().collect();
         let kept = thin_keys(base, &keys, default);
         Ok(uki_format::Slider { name: name.to_string(), category: category.to_string(), default, range, item, keys: kept })
+    }
+}
+
+/// `clip_picks.json`: see `Converter::clip_pick`.
+#[derive(Clone, Debug, serde::Deserialize)]
+pub struct ClipPick {
+    pub tab: String,
+    pub path: String,
+    /// the outer clip in the game's files, `<file>:<symbol>`, and the tab that picks its frame: option + `by_add`
+    pub clip: String,
+    pub by: String,
+    pub by_add: u16,
+    /// the frame per option of `tab`; past the list (or without one): option + `add`
+    #[serde(default)]
+    pub frames: Vec<u16>,
+    #[serde(default)]
+    pub add: u16,
+    /// the option also shows the clip (it is hidden while the item is off)
+    #[serde(default)]
+    pub shows: bool,
+}
+
+fn op_path(op: &Op) -> &str {
+    match op {
+        Op::Set { path, .. } | Op::Replace { path, .. } | Op::Children { path, .. } | Op::Reorder { path, .. } => path,
     }
 }
 
@@ -556,6 +602,106 @@ impl Converter<'_> {
             added += 1;
         }
         added
+    }
+
+    /// A clip KKL sends to a frame by the tab's option, inside a clip another tab picks the frame of (the lower lash by the
+    /// lash design, inside the eye by the eye shape). Recorded, each pair of the two was flat art of its own; here the
+    /// clip gets its symbols back from the outer clip's timeline, and the option picks the frame, as KKL does. The part
+    /// joins `pose_pieces`: an item can then hold one drawing per symbol. Returns what it could not place.
+    pub fn clip_pick(&mut self, pack: &mut Pack, pick: &ClipPick) -> Vec<String> {
+        let mut bad = Vec::new();
+        let Some((holder, id)) = pick.path.rsplit_once('/') else { return vec![format!("{}: no parent", pick.path)] };
+        let Some((movie, sid)) = pick.clip.split_once(':').and_then(|(m, i)| Some((m.to_string(), i.parse::<u16>().ok()?))) else { return vec![format!("bad clip {}", pick.clip)] };
+        // (the pack is made: new symbols and shapes go to the end of its lists)
+        std::mem::swap(&mut self.sprites, &mut pack.sprites);
+        std::mem::swap(&mut self.shapes, &mut pack.shapes);
+        let def = self.sprite_def(&movie, sid);
+        std::mem::swap(&mut self.sprites, &mut pack.sprites);
+        std::mem::swap(&mut self.shapes, &mut pack.shapes);
+        let Some(def) = def else { return vec![format!("no clip {}", pick.clip)] };
+        let frames = pack.sprites[def as usize].frames.clone();
+        let sprites = &pack.sprites;
+        // the clip as the outer clip's frame for option `o` of `by` holds it (a frame past the last shows the last)
+        let fresh = |o: u32| -> Option<RigNode> {
+            let f = frames.get((o as usize + pick.by_add as usize).clamp(1, frames.len()) - 1)?;
+            let s = f.iter().find(|s| s.id == id && matches!(s.art, SlotArt::Sprite(_)))?;
+            Some(uki_format::instantiate(s, sprites))
+        };
+        let put = |old: &RigNode, o: u32| -> Option<RigNode> {
+            let mut n = fresh(o)?;
+            n.depth = old.depth;
+            let frame = n.props.frame.max(1);
+            n.props = old.props.clone();
+            n.props.frame = frame;
+            Some(n)
+        };
+        let Some(by) = pack.tabs.iter().position(|t| t.name == pick.by) else { return vec![format!("no tab {}", pick.by)] };
+        let by_default = pack.tabs[by].default;
+        match pack.base.find_mut(&pick.path) {
+            Some(n) => match put(n, by_default) {
+                Some(x) => *n = x,
+                None => bad.push(format!("{}: nothing for the base", pick.path)),
+            },
+            None => bad.push(format!("{}: not in the base", pick.path)),
+        }
+        let base = pack.base.find(&pick.path).cloned();
+        let last = frames.len() as u32;
+        for (o, ops) in pack.tabs[by].options.iter_mut().enumerate() {
+            let mut met = o as u32 == by_default;
+            for op in ops.iter_mut() {
+                let Op::Children { path, list } = op else { continue };
+                if path != holder {
+                    continue;
+                }
+                for c in list.iter_mut() {
+                    let old = match c {
+                        ChildRef::New(n) if n.id == id => n.clone(),
+                        ChildRef::Keep(k) if k == id => match &base {
+                            Some(b) => b.clone(),
+                            None => continue,
+                        },
+                        _ => continue,
+                    };
+                    met = true;
+                    match put(&old, o as u32) {
+                        Some(x) => *c = ChildRef::New(x),
+                        None => bad.push(format!("{}: nothing for {} {o}", pick.path, pick.by)),
+                    }
+                }
+            }
+            if !met && (o as u32 + pick.by_add as u32) < last {
+                bad.push(format!("{}: {} {o} does not say which it shows", pick.path, pick.by));
+            }
+        }
+        let below = format!("{}/", pick.path);
+        let Some(ti) = pack.tabs.iter().position(|t| t.name == pick.tab) else { return vec![format!("no tab {}", pick.tab)] };
+        let t = &mut pack.tabs[ti];
+        let default = t.default;
+        let set = |ops: &mut Vec<Op>, o: u32| {
+            let at = ops.iter().position(|op| op_path(op) == pick.path);
+            ops.retain(|op| op_path(op) != pick.path && !op_path(op).starts_with(&below));
+            let frame = pick.frames.get(o as usize).copied().unwrap_or(o as u16 + pick.add);
+            let props = uki_format::Props { frame, ..Default::default() };
+            let at = at.unwrap_or(ops.len()).min(ops.len());
+            ops.insert(at, Op::Set { path: pick.path.clone(), props, keep: Keep::ALL & !Keep::FRAME & !if pick.shows { Keep::VISIBLE } else { 0 } });
+        };
+        for (o, ops) in t.options.iter_mut().enumerate() {
+            if o as u32 != default || t.worn {
+                set(ops, o as u32);
+            }
+        }
+        if !t.worn {
+            set(&mut t.show, default);
+        }
+        for v in &mut t.variants {
+            for (o, ops) in &mut v.options {
+                set(ops, *o);
+            }
+        }
+        if !pack.pose_pieces.contains(&pick.path) {
+            pack.pose_pieces.push(pick.path.clone());
+        }
+        bad
     }
 
     /// A multi-copy accessory family from parts/acc_<name>.jsonl (kklrecord UKI_ACCESSORIES: lines

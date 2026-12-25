@@ -40,6 +40,11 @@ def write(path, lines):
         f.write(CRLF.join(lines) + CRLF)
 
 
+def addons(d):
+    """UKi's own add-on pack beside the game, as a file."""
+    subprocess.run([os.path.join(UKI, "target", "release", "uki-pack.exe"), "pack", os.path.join(UKI, "addons", "UKiAddons"), os.path.join(d, "UKiAddons.ukpack")], check=True)
+
+
 def play_bat(d, engine, pack, start, convert=()):
     """Play Mall Day.bat: start the game when its pack is in place, else say where to put kkl.ukpack."""
     write(os.path.join(d, "Play Mall Day.bat"), [
@@ -72,7 +77,10 @@ def readme(d, engine, where, extra=()):
         'Start: double-click "Play Mall Day.bat".',
         *extra,
         "",
-        "UKi (beta) draws Kisekae-style characters inside your own games.",
+        "UKiAddons.ukpack is UKi's own add-on pack (patterns, gloves, hooves, Godette's clothes...). It is already built into",
+        "this game's UKi library; the file is there to open in the UKi editors or use in your own project.",
+        "",
+        "UKi draws Kisekae-style characters inside your own games.",
     ])
 
 
@@ -90,6 +98,7 @@ tree(os.path.join(proj, "game"), os.path.join(d, "game"),
      ignore=("saves", "cache", "*.ukpack", "zz_smoke_test.rpy*", "__pycache__", "tests"))
 play_bat(d, "Ren'Py", r"game\uki\kkl.ukpack", r'start "" "%H%MallDay.exe"')
 readme(d, "Ren'Py", r"game\uki\kkl.ukpack (inside this folder)")
+addons(d)
 print("MallDay-RenPy")
 
 # ---- Twine: the story page. It loads scripts (so it also works opened from disk): the first start turns
@@ -119,11 +128,12 @@ readme(d, "Twine", "kkl.ukpack, next to mall.html (the first start turns it into
     "beside the page, it asks the player to choose their kkl.ukpack file once and keeps it in the browser.",
     "(The UKi Pack Maker itself runs on Windows; copy the pack it makes to the phone.)",
 ])
+addons(d)
 print("MallDay-Twine")
 
 # ---- zips for sharing: release/zips/<package>.zip ----
 ZIPS = os.path.join(OUT, "zips")
 os.makedirs(ZIPS, exist_ok=True)
-for name in ["MallDay-RenPy", "MallDay-Twine", "UKi-PackMaker", "uki-0.1.0-beta2"]:
+for name in ["MallDay-RenPy", "MallDay-Twine", "UKi-PackMaker", "uki-1.0.0"]:
     z = shutil.make_archive(os.path.join(ZIPS, name), "zip", OUT, name)
     print("%s (%.0f MB)" % (os.path.relpath(z, ROOT), os.path.getsize(z) / 1e6))

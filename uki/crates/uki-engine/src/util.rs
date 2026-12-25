@@ -24,7 +24,8 @@ pub(crate) fn carry_dress(new: &mut RigNode, old: &RigNode) {
         }
         let Some(o) = old.children.iter().find(|o| o.id == c.id) else { continue };
         let (t, d, cd, sprite) = (c.props.transform, c.depth, c.props.clip_depth, c.sprite);
-        if sprite == o.sprite {
+        // (a plain shape is the frame's own art: another frame's shape is not the same piece)
+        if sprite == o.sprite && c.kind == o.kind {
             *c = o.clone();
             c.props.transform = t;
             c.depth = d;
@@ -94,13 +95,12 @@ pub(crate) fn slot_tints(n: &RigNode, out: &mut HashMap<u8, Tint>) {
 
 /// Pieces a new frame brought (no tint yet) take their slot's colour: `color<slot>_<n>` the colour itself,
 /// `kage<slot>_<n>` through the shade table.
-pub(crate) fn paint_new(n: &mut RigNode, refs: &HashMap<u8, Tint>, custom: &[Option<uki_format::Rgba>; 3], shade: Option<&uki_format::Shade>) {
+pub(crate) fn paint_new(n: &mut RigNode, refs: &HashMap<u8, Tint>, custom: &[Option<uki_format::Rgba>], shade: Option<&uki_format::Shade>, roles: &uki_format::PieceRoles) {
     if n.props.tint.is_none() {
         // (KKL Chara_ColorClass also colours the breast-shaped copies `m_color<j>_<k>` / `m_kage<j>_<k>`, the collar
         // pieces `c_color<j>_<k>` and the sleeve tops `sodeColor<j>` by the same slots: SeihukuMuneColor and kin)
-        let id = n.id.strip_prefix("m_").or_else(|| n.id.strip_prefix("c_")).unwrap_or(&n.id);
-        let slot = id.strip_prefix("color").or_else(|| id.strip_prefix("sodeColor")).map(|r| (r, false)).or_else(|| id.strip_prefix("kage").map(|r| (r, true)));
-        if let Some((d, kage)) = slot.and_then(|(r, k)| Some((r.chars().next()?.to_digit(10)? as u8, k))) {
+        let id = roles.unwrap(&n.id);
+        if let Some((d, kage)) = roles.slot(id) {
             let base = refs.get(&d).copied();
             let col = custom.get(d as usize).copied().flatten().map(|c| [c.0, c.1, c.2]).or_else(|| base.map(|t| [t.add[0].round().clamp(0.0, 255.0) as u8, t.add[1].round().clamp(0.0, 255.0) as u8, t.add[2].round().clamp(0.0, 255.0) as u8]));
             // a shadow piece needs its shade table: without one it keeps its art rather than a guessed colour
@@ -126,7 +126,7 @@ pub(crate) fn paint_new(n: &mut RigNode, refs: &HashMap<u8, Tint>, custom: &[Opt
         }
     }
     for c in n.children.iter_mut() {
-        paint_new(c, refs, custom, shade);
+        paint_new(c, refs, custom, shade, roles);
     }
 }
 

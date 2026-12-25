@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="60" height="47" viewBox="-27 -10 60 47">
+<g id="skin">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#ffd5d5" d="{8525.0 3ad7849bf4 0-62}"/>
+</g>
+</g>
+<g id="skin-shade">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#e0a8a8" d="M-11.25 22.8{8011.0 6dae9ce662 11~8}{8011.0 6dae9ce662 7@1:0.54396}Q-1.54 26.37 -3.6 24.9L-5.52 25.56Q-6.34 23.14 -8.2 21.3L-9.56 21.91Q-10.25 19.01 -12.2 16.7L-12.53 16.81Q-12.91 15.07 -13.62 13.47{8013.0 e89d3e51cc 12@0.16482:0 *1,0,0,1,-6.25,15.05}{8013.0 e89d3e51cc 11~10 *1,0,0,1,-6.25,15.05}{8011.0 6dae9ce662 13~12}Z"/>
+</g>
+</g>
+<g id="fill1">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#ffffff" d="M-14.55 11.68Q-13.12 14.08 -12.53 16.81L-12.2 16.7Q-10.25 19.01 -9.56 21.91L-8.2 21.3Q-6.34 23.14 -5.52 25.56L-3.6 24.9Q-1.54 26.37 -0.44 28.58{8011.0 6dae9ce662 7@0.54396:0}{8525.0 3ad7849bf4 6~1}{8525.0 3ad7849bf4 61~57}L1.05 -0.55{8525.0 3ad7849bf4 53~45}L0.35 0.4{8525.0 3ad7849bf4 42~33}L-0.55 1.6{8525.0 3ad7849bf4 30~29}L-1.1 2.2{8525.0 3ad7849bf4 25~24}L-1.65 2.8{8525.0 3ad7849bf4 20~16}{8011.0 6dae9ce662 15@1:0.22584}Z"/>
+</g>
+</g>
+<g id="shade1">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#cccccc" d="M1.6 28.2{8011.0 6dae9ce662 6@1:0.84662}{8013.0 e89d3e51cc 15@0.99125:0 *1,0,0,1,-6.25,15.05}{8013.0 e89d3e51cc 14~13 *1,0,0,1,-6.25,15.05}{8013.0 e89d3e51cc 12@1:0.16482 *1,0,0,1,-6.25,15.05}Q-12.91 15.07 -12.53 16.81L-12.2 16.7Q-10.25 19.01 -9.56 21.91L-8.2 21.3Q-6.34 23.14 -5.52 25.56L-3.6 24.9Q-1.54 26.37 -0.44 28.58{8011.0 6dae9ce662 7@0.54396:0}Z"/>
+</g>
+</g>
+<g id="sen0">
+<g data-node="sen0">
+<path fill="none" stroke="#000000" stroke-opacity="0.694" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8022.1 32b1f53c53 2-7 *1,0,0,1,3.1,11.05}"/>
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8532.1 75dd5ce672 0-20 *1,0,0,1,3.1,11.05}"/>
+<path fill="none" stroke="#000000" stroke-opacity="0.988" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8532.2 d761b89045 0-2 *1,0,0,1,3.1,11.05}"/>
+</g>
+</g>
+</svg>

@@ -7,10 +7,11 @@
 use std::collections::HashMap;
 
 use lyon_tessellation::{self as lt, geom::point, path::Path as LPath, BuffersBuilder, FillOptions, FillRule, FillTessellator, FillVertex, StrokeOptions, StrokeTessellator, StrokeVertex, VertexBuffers};
-use uki_engine::{Character, DrawCmd, DrawList, DrawPaint, Engine, Image, RenderOptions};
+use uki_engine::{Character, DrawCmd, DrawLayers, DrawList, DrawPaint, Engine, Image, RenderOptions};
 use uki_format::{Affine, Blend, Spread, Verb};
 use wgpu::util::DeviceExt;
 
+/// multisamples per pixel when the card can do no more (every card can do 4)
 const SAMPLES: u32 = 4;
 const COLOR: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
 const STENCIL: wgpu::TextureFormat = wgpu::TextureFormat::Stencil8;
@@ -46,6 +47,8 @@ pub struct GpuRenderer {
     device: wgpu::Device,
     queue: wgpu::Queue,
     pub adapter_name: String,
+    /// multisamples per pixel
+    pub samples: u32,
     layout0: wgpu::BindGroupLayout,
     layout1: wgpu::BindGroupLayout,
     draw_pipe: wgpu::RenderPipeline,
@@ -55,11 +58,14 @@ pub struct GpuRenderer {
     comp_screen: wgpu::RenderPipeline,
     comp_mul_a: wgpu::RenderPipeline,
     comp_mul_b: wgpu::RenderPipeline,
+    comp_add: wgpu::RenderPipeline,
     // path triangles of the pack, made on first use
     verts: Vec<[f32; 2]>,
     idx: Vec<u32>,
     meshes: HashMap<(u32, u32), Option<Mesh>>,
-    strokes: HashMap<(u32, u32, bool, i32), Option<Mesh>>,
+    /// `Engine::shape_epoch` the meshes and images were made for
+    epoch: (u64, u64),
+    strokes: HashMap<(u32, u32, bool, i32, (i32, i32)), Option<Mesh>>,
     mesh_buf: Option<(wgpu::Buffer, wgpu::Buffer, usize, usize)>,
     images: HashMap<(u32, u32), (wgpu::BindGroup, u32, u32)>,
     dummy: wgpu::BindGroup,
@@ -67,6 +73,8 @@ pub struct GpuRenderer {
     size: (u32, u32),
     stencil: Option<wgpu::Texture>,
     targets: Vec<Target>,
+    /// where `draw_mix` adds its pictures up
+    accum: Option<Target>,
 }
 
 fn affine_inverse(m: &Affine) -> Affine {
@@ -151,7 +159,18 @@ impl GpuRenderer {
         let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor::default());
         let adapter = instance.request_adapter(&wgpu::RequestAdapterOptions { power_preference: wgpu::PowerPreference::HighPerformance, ..Default::default() }).await?;
         let adapter_name = format!("{} ({:?})", adapter.get_info().name, adapter.get_info().backend);
-        let (device, queue) = adapter.request_device(&wgpu::DeviceDescriptor { label: Some("uki"), ..Default::default() }, None).await.ok()?;
+        // 4 samples per pixel: the closest to the CPU's 2x2 supersampled edges (8 measured further off, no faster);
+        // UKI_GPU_SAMPLES=1/2/4/8 picks (8 where the card has it for both formats)
+        let can8 = adapter.features().contains(wgpu::Features::TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES)
+            && [COLOR, STENCIL].iter().all(|f| adapter.get_texture_format_features(*f).flags.sample_count_supported(8));
+        let want = std::env::var("UKI_GPU_SAMPLES").ok().and_then(|v| v.parse::<u32>().ok()).unwrap_or(SAMPLES);
+        let samples = match want {
+            8 if can8 => 8,
+            1 | 2 => want,
+            _ => SAMPLES,
+        };
+        let features = if samples == 8 { wgpu::Features::TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES } else { wgpu::Features::empty() };
+        let (device, queue) = adapter.request_device(&wgpu::DeviceDescriptor { label: Some("uki"), required_features: features, ..Default::default() }, None).await.ok()?;
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor { label: Some("uki"), source: wgpu::ShaderSource::Wgsl(include_str!("shader.wgsl").into()) });
         let layout0 = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: None,
@@ -186,7 +205,7 @@ impl GpuRenderer {
                     stencil: wgpu::StencilState { front: face(compare, op), back: face(compare, op), read_mask: 0xff, write_mask: 0xff },
                     bias: Default::default(),
                 }),
-                multisample: wgpu::MultisampleState { count: SAMPLES, mask: !0, alpha_to_coverage_enabled: false },
+                multisample: wgpu::MultisampleState { count: samples, mask: !0, alpha_to_coverage_enabled: false },
                 multiview: None,
                 cache: None,
             })
@@ -202,6 +221,8 @@ impl GpuRenderer {
         // multiply: S*D + S*(1-Da) + D*(1-Sa), in two steps (the first keeps the alpha)
         let comp_mul_a = make("vs_full", true, Some(bs(F::Dst, F::OneMinusSrcAlpha, F::Dst, F::OneMinusSrcAlpha)), wgpu::ColorWrites::ALL, C::Always, S::Keep);
         let comp_mul_b = make("vs_full", true, Some(bs(F::OneMinusDstAlpha, F::One, F::OneMinusDstAlpha, F::One)), wgpu::ColorWrites::ALL, C::Always, S::Keep);
+        // add: a weighted picture onto the sum
+        let comp_add = make("vs_full", true, Some(bs(F::One, F::One, F::One, F::One)), wgpu::ColorWrites::ALL, C::Always, S::Keep);
         let dummy_tex = device.create_texture(&wgpu::TextureDescriptor {
             label: None,
             size: wgpu::Extent3d { width: 1, height: 1, depth_or_array_layers: 1 },
@@ -217,6 +238,7 @@ impl GpuRenderer {
             device,
             queue,
             adapter_name,
+            samples,
             layout0,
             layout1,
             draw_pipe,
@@ -226,9 +248,11 @@ impl GpuRenderer {
             comp_screen,
             comp_mul_a,
             comp_mul_b,
+            comp_add,
             verts: Vec::new(),
             idx: Vec::new(),
             meshes: HashMap::new(),
+            epoch: (0, 0),
             strokes: HashMap::new(),
             mesh_buf: None,
             images: HashMap::new(),
@@ -236,6 +260,7 @@ impl GpuRenderer {
             size: (0, 0),
             stencil: None,
             targets: Vec::new(),
+            accum: None,
         })
     }
 
@@ -247,12 +272,37 @@ impl GpuRenderer {
         engine.image_from_premultiplied(list.width, list.height, &px, list.origin, trim)
     }
 
+    /// `Engine::render_see_through` on the graphics card: `items` = (tab or `<family>:<n>`, opacity 0..1). Builds
+    /// the layers, then mixes them on the card. To redraw at other opacities without building again, keep
+    /// `Engine::layer_draw_lists` and call `draw_layers`.
+    pub fn render_see_through(&mut self, engine: &Engine, ch: &Character, opt: &RenderOptions, items: &[(String, f32)]) -> Image {
+        let mut names: Vec<String> = Vec::new();
+        for (n, _) in items {
+            let fam = n.rsplit_once(':').filter(|(_, k)| k.parse::<usize>().is_ok()).map(|(f, _)| f).unwrap_or(n);
+            if !names.iter().any(|x| x == fam) {
+                names.push(fam.to_string());
+            }
+        }
+        let layers = engine.layer_draw_lists(ch, opt, &names);
+        let alpha: HashMap<String, f32> = items.iter().cloned().collect();
+        let px = self.draw_layers(engine, &layers, &alpha);
+        let trim = (opt.focus.is_none() && opt.canvas.is_none()).then_some(opt.padding);
+        engine.image_from_premultiplied(layers.width.max(1), layers.height.max(1), &px, layers.origin, trim)
+    }
+
+    /// Layers stacked with these item opacities (item -> 0..1, missing = 1), see `DrawLayers::mix`. Premultiplied
+    /// RGBA rows of the layers' frame.
+    pub fn draw_layers(&mut self, engine: &Engine, layers: &DrawLayers, alpha: &HashMap<String, f32>) -> Vec<u8> {
+        self.draw_mix(engine, &layers.mix(alpha))
+    }
+
     fn mesh(&mut self, engine: &Engine, shape: u32, path: u32) -> Option<Mesh> {
         if let Some(m) = self.meshes.get(&(shape, path)) {
             return *m;
         }
         let made = (|| {
-            let p = engine.pack().shapes.get(shape as usize)?.paths.get(path as usize)?;
+            let sr = engine.shape(shape)?;
+            let p = sr.art().paths.get(path as usize)?;
             let lp = lyon_path(p, None);
             let mut out: VertexBuffers<[f32; 2], u32> = VertexBuffers::new();
             FillTessellator::new()
@@ -270,14 +320,15 @@ impl GpuRenderer {
         made
     }
 
-    /// A stroke's triangles in path space; `step`: the local width as round(log2(width) * 8).
-    fn stroke_mesh(&mut self, engine: &Engine, shape: u32, path: u32, round: bool, step: i32) -> Option<Mesh> {
-        if let Some(m) = self.strokes.get(&(shape, path, round, step)) {
+    /// A stroke's triangles in path space stretched by `stretch`; `step`: the width there as round(log2(width) * 8).
+    fn stroke_mesh(&mut self, engine: &Engine, shape: u32, path: u32, round: bool, step: i32, stretch: (i32, i32)) -> Option<Mesh> {
+        if let Some(m) = self.strokes.get(&(shape, path, round, step, stretch)) {
             return *m;
         }
         let made = (|| {
-            let p = engine.pack().shapes.get(shape as usize)?.paths.get(path as usize)?;
-            let lp = lyon_path(p, None);
+            let sr = engine.shape(shape)?;
+            let p = sr.art().paths.get(path as usize)?;
+            let lp = lyon_path(p, Some(&Affine::stretch(stretch)));
             let width = 2f32.powf(step as f32 / 8.0);
             let (cap, join) = if round { (lt::LineCap::Round, lt::LineJoin::Round) } else { (lt::LineCap::Butt, lt::LineJoin::Miter) };
             let opts = StrokeOptions::tolerance((width * 0.05).min(TOLERANCE)).with_line_width(width).with_line_cap(cap).with_line_join(join);
@@ -291,7 +342,7 @@ impl GpuRenderer {
             self.idx.extend_from_slice(&out.indices);
             Some(m)
         })();
-        self.strokes.insert((shape, path, round, step), made);
+        self.strokes.insert((shape, path, round, step, stretch), made);
         made
     }
 
@@ -299,7 +350,8 @@ impl GpuRenderer {
         if let Some((_, w, h)) = self.images.get(&(shape, image)) {
             return Some((*w, *h));
         }
-        let im = engine.pack().shapes.get(shape as usize)?.images.get(image as usize)?;
+        let sr = engine.shape(shape)?;
+        let im = sr.art().images.get(image as usize)?;
         let (w, h) = (im.width.max(1), im.height.max(1));
         if im.rgba.len() < (w * h * 4) as usize {
             return None;
@@ -337,7 +389,7 @@ impl GpuRenderer {
                 view_formats: &[],
             })
         };
-        let msaa = tex(SAMPLES, wgpu::TextureUsages::RENDER_ATTACHMENT);
+        let msaa = tex(self.samples, wgpu::TextureUsages::RENDER_ATTACHMENT);
         let resolved = tex(1, wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_SRC);
         let bind = self.device.create_bind_group(&wgpu::BindGroupDescriptor { label: None, layout: &self.layout1, entries: &[wgpu::BindGroupEntry { binding: 0, resource: wgpu::BindingResource::TextureView(&resolved.create_view(&Default::default())) }] });
         Target { msaa, resolved, bind }
@@ -345,15 +397,85 @@ impl GpuRenderer {
 
     /// Draw a list; premultiplied RGBA rows, `width * height * 4` bytes.
     pub fn draw(&mut self, engine: &Engine, list: &DrawList) -> Vec<u8> {
+        let mut enc = self.device.create_command_encoder(&Default::default());
+        self.encode(engine, list, &mut enc);
+        self.read_back(enc, 0)
+    }
+
+    /// The weighted sum of several lists' pixels (one size: the first list's), added up on the card:
+    /// `DrawLayers::mix` output, so a see-through picture is one GPU frame. Premultiplied RGBA rows.
+    pub fn draw_mix(&mut self, engine: &Engine, lists: &[(DrawList, f32)]) -> Vec<u8> {
+        let Some((first, _)) = lists.first() else { return Vec::new() };
+        if lists.len() == 1 && lists[0].1 >= 1.0 {
+            return self.draw(engine, first);
+        }
+        let (w, h) = (first.width.max(1), first.height.max(1));
+        let mut enc = self.device.create_command_encoder(&Default::default());
+        for (k, (list, weight)) in lists.iter().enumerate() {
+            let one = DrawList { width: w, height: h, origin: list.origin, cmds: list.cmds.clone() };
+            self.encode(engine, &one, &mut enc);
+            if self.accum.is_none() {
+                self.accum = Some(self.target(w, h));
+            }
+            let draw = GpuDraw { inv_t: [0.0, 0.0, 0.0, *weight], t: [0.0, 0.0, 4.0, 0.0], ..Default::default() };
+            let view_buf = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: None, contents: bytemuck::cast_slice(&[w as f32, h as f32, 0.0, 0.0]), usage: wgpu::BufferUsages::UNIFORM });
+            let draw_buf = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: None, contents: bytemuck::cast_slice(&[draw]), usage: wgpu::BufferUsages::STORAGE });
+            let stop_buf = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor { label: None, contents: bytemuck::cast_slice(&[[0f32; 4]]), usage: wgpu::BufferUsages::STORAGE });
+            let bind0 = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+                label: None,
+                layout: &self.layout0,
+                entries: &[
+                    wgpu::BindGroupEntry { binding: 0, resource: view_buf.as_entire_binding() },
+                    wgpu::BindGroupEntry { binding: 1, resource: draw_buf.as_entire_binding() },
+                    wgpu::BindGroupEntry { binding: 2, resource: stop_buf.as_entire_binding() },
+                ],
+            });
+            let acc = self.accum.as_ref().unwrap();
+            let (mv, rv) = (acc.msaa.create_view(&Default::default()), acc.resolved.create_view(&Default::default()));
+            let sv = self.stencil.as_ref().unwrap().create_view(&Default::default());
+            let load = if k == 0 { wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT) } else { wgpu::LoadOp::Load };
+            let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: None,
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment { view: &mv, resolve_target: Some(&rv), ops: wgpu::Operations { load, store: wgpu::StoreOp::Store } })],
+                depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment { view: &sv, depth_ops: None, stencil_ops: Some(wgpu::Operations { load: wgpu::LoadOp::Load, store: wgpu::StoreOp::Store }) }),
+                timestamp_writes: None,
+                occlusion_query_set: None,
+            });
+            pass.set_bind_group(0, &bind0, &[]);
+            pass.set_bind_group(1, &self.targets[0].bind, &[]);
+            pass.set_pipeline(&self.comp_add);
+            pass.draw(0..3, 0..1);
+        }
+        self.read_back(enc, usize::MAX)
+    }
+
+    /// Forget meshes and pictures made for another engine or before its made shapes started over.
+    fn check_epoch(&mut self, engine: &Engine) {
+        let e = engine.shape_epoch();
+        if e != self.epoch {
+            self.epoch = e;
+            self.verts.clear();
+            self.idx.clear();
+            self.meshes.clear();
+            self.strokes.clear();
+            self.mesh_buf = None;
+            self.images.clear();
+        }
+    }
+
+    /// Record a list's drawing into `targets[0]`.
+    fn encode(&mut self, engine: &Engine, list: &DrawList, enc: &mut wgpu::CommandEncoder) {
+        self.check_epoch(engine);
         let (w, h) = (list.width.max(1), list.height.max(1));
         if self.size != (w, h) {
             self.size = (w, h);
             self.targets.clear();
+            self.accum = None;
             self.stencil = Some(self.device.create_texture(&wgpu::TextureDescriptor {
                 label: None,
                 size: wgpu::Extent3d { width: w, height: h, depth_or_array_layers: 1 },
                 mip_level_count: 1,
-                sample_count: SAMPLES,
+                sample_count: self.samples,
                 dimension: wgpu::TextureDimension::D2,
                 format: STENCIL,
                 usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
@@ -451,15 +573,18 @@ impl GpuRenderer {
                     ops.push(Op::Draw { id, mesh, stroke: false, image });
                 }
                 DrawCmd::Stroke { shape, path, transform, width, round, paint } => {
-                    // made in the path's own space and cached: the width there is the pixel width over the matrix's
-                    // average scale, rounded to steps of ~9% so animated scales reuse meshes
+                    // made in the path's space with the matrix's stretch put in (the line keeps one width) and cached: the
+                    // width there is the pixel width over the scale that is left, in steps of ~9% so animated scales
+                    // reuse meshes
+                    let stretch = transform.stretch_steps();
+                    let transform = &Affine::stretch(stretch).inverse().then(transform);
                     let [a, b, c, d, ..] = transform.0;
                     let rms = ((a * a + b * b + c * c + d * d) / 2.0).sqrt();
                     if rms <= 1e-6 {
                         continue;
                     }
                     let step = ((width.max(1.0) / rms).log2() * 8.0).round() as i32;
-                    let Some(mesh) = self.stroke_mesh(engine, *shape, *path, *round, step) else { continue };
+                    let Some(mesh) = self.stroke_mesh(engine, *shape, *path, *round, step, stretch) else { continue };
                     let id = paint_draw(&mut draws, &mut stops, transform, paint, None);
                     ops.push(Op::Draw { id, mesh, stroke: false, image: None });
                 }
@@ -535,7 +660,6 @@ impl GpuRenderer {
         // 3. passes: one per run of commands on the same layer
         let stencil_view = self.stencil.as_ref().unwrap().create_view(&Default::default());
         let views: Vec<(wgpu::TextureView, wgpu::TextureView)> = self.targets.iter().map(|t| (t.msaa.create_view(&Default::default()), t.resolved.create_view(&Default::default()))).collect();
-        let mut enc = self.device.create_command_encoder(&Default::default());
         let mut level = 0usize;
         let mut clip_depth: u32 = 0;
         let mut fresh = vec![true; views.len()];
@@ -648,11 +772,16 @@ impl GpuRenderer {
             i += 1;
         }
 
-        // 4. read back
+    }
+
+    /// Submit and read a target back: 0 = `targets[0]`, usize::MAX = the mix target.
+    fn read_back(&self, mut enc: wgpu::CommandEncoder, which: usize) -> Vec<u8> {
+        let (w, h) = self.size;
+        let tex = if which == usize::MAX { &self.accum.as_ref().unwrap().resolved } else { &self.targets[which].resolved };
         let row = (w * 4).div_ceil(256) * 256;
         let out_buf = self.device.create_buffer(&wgpu::BufferDescriptor { label: None, size: (row * h) as u64, usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ, mapped_at_creation: false });
         enc.copy_texture_to_buffer(
-            wgpu::TexelCopyTextureInfo { texture: &self.targets[0].resolved, mip_level: 0, origin: wgpu::Origin3d::ZERO, aspect: wgpu::TextureAspect::All },
+            wgpu::TexelCopyTextureInfo { texture: tex, mip_level: 0, origin: wgpu::Origin3d::ZERO, aspect: wgpu::TextureAspect::All },
             wgpu::TexelCopyBufferInfo { buffer: &out_buf, layout: wgpu::TexelCopyBufferLayout { offset: 0, bytes_per_row: Some(row), rows_per_image: Some(h) } },
             wgpu::Extent3d { width: w, height: h, depth_or_array_layers: 1 },
         );

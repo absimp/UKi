@@ -1,0 +1,19 @@
+{
+ "pages": ["Mimi", "Seihuku", "Ysyatu", "Skirt", "Socks0", "Kutu", "Bura", "Vibrator", "Hat", "Ribon", "Belt", "Wristband0", "ArmBracelet0"],
+ "controls": ["Item0", "Item1"],
+ "mannequin": {
+  "options": {"Breast": 1},
+  "colors": {"Body": ["B4B4B8"]},
+  "hide": [
+   "chara/head/eye0", "chara/head/eye1", "chara/head/eyebrow0", "chara/head/eyebrow1", "chara/head/mouth",
+   "chara/head/nose", "chara/head/noseShadow", "chara/head/hoho", "chara/head/defoEye",
+   "chara/head/eye_swap0", "chara/head/eye_swap1", "chara/head/eyebrow0_swap", "chara/head/eyebrow1_swap",
+   "chara/head/faceKage0", "chara/head/faceKage1", "chara/Emotion",
+   "chara/mune/mune0/mune/Nipple", "chara/mune/mune1/mune/Nipple",
+   "chara/head/hair", "chara/head/hairUnder", "chara/head/HairBaseSen", "chara/head/Bangs", "chara/head/Bangs_swap",
+   "chara/head/SideBurnLeft", "chara/head/SideBurnRight", "chara/head/SideBurnLeft_swap", "chara/head/SideBurnRight_swap",
+   "chara/SideBurnMiddle", "chara/HairBack", "chara/HairUshiro",
+   "chara/head/kage", "chara/head/faceSen/faceHair", "chara/dou/dou_shitaHuku/UnderHair"
+  ]
+ }
+}

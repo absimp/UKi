@@ -1,0 +1,8 @@
+{
+  "inputs": ["sliders"],
+  "posed": ["hands", "turns", "leg_place", "chest", "head", "body", "leg_order", "thighs"],
+  "pieces": ["trousers", "vibrator", "checks", "meter", "", "chest", "frames", "order", "skirts", "places", "scales", "legs", "settle"],
+  "framed": ["late", "arms"],
+  "copies": ["copies"],
+  "drawn": ["held"]
+}

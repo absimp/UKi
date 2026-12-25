@@ -20,8 +20,12 @@ byte[] png = engine.RenderPng(girl, new Uki.RenderOptions {
 ```
 
 Kisekae codes: `Uki.Character c = engine.ImportCode(code);` and `string code = engine.ExportCode(c);`.
+Outfits and files (README, "Saving characters and outfits"): `string outfit = engine.Outfit(girl);`,
+`other = engine.Wear(other, outfit, add: false);`, `byte[] png = engine.SavePng(girl);`, `engine.Open(png)`.
 Per-piece opacity: `new Uki.RenderOptions { Alpha = new Dictionary<string, float> { { "chara/dou", 0.5f } } }`.
 SVG (README, "SVG"): `string svg = engine.RenderSvg(girl, options);`, options as RenderPng.
+Draw list (README, "Draw lists"): `string list = engine.DrawList(girl, options);` (JSON) and
+`engine.PathMesh(shape, path)` for each path's triangles.
 Layers (README, "Layers"): `Uki.LayerSet set = engine.RenderLayers(girl, options);` then each `set.Layers[i]` has
 `Owner`, `Png`, `X`, `Y`, `Blend`, `Under`.
 
@@ -57,6 +61,10 @@ static string UkiPath(string part)
 
 Every part KisekaeImporter offers maps this way (checked in UKi). Only the latest code format is read, so characters
 saved in old Kisekae versions should be opened and copied once in current KKL.
+
+Graphics card (README "Draw lists"): `using var gpu = Uki.Gpu.TryOpen();` (null without a card), then
+`gpu.RenderRgba(engine, character, options)`, or `using var l = gpu.Layers(engine, character, options);` and
+`l.Mix(new Dictionary<string, float> { ["Jacket"] = 0.3f })` for fast opacity changes.
 
 `engine.Info` (a `JsonNode`) lists tabs, sliders and accessory families. `RenderPng` also takes the character as a
 JSON string. Rendering is thread-safe: render animation frames on a `Task.Run` and make textures on the main thread.

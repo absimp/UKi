@@ -39,6 +39,54 @@ fn main() {
             }
         }
     }
+    if let Ok(prefix) = std::env::var("GPU_SEE_THROUGH") {
+        // worn layer items see-through on the CPU and the card: sizes, differing pixels, times
+        let k: usize = std::env::var("ITEMS").ok().and_then(|v| v.parse().ok()).unwrap_or(4);
+        let worn: Vec<(String, f32)> = e.layer_items().iter().filter(|t| ch.worn.get(*t) == Some(&true)).take(k).enumerate().map(|(i, t)| (t.clone(), 0.3 + 0.15 * i as f32)).collect();
+        let opt = RenderOptions { scale: 1.0, padding: 4, threads: 0, focus: None, canvas: None };
+        // one fixed frame for both (trimming to visible pixels can differ by an edge pixel)
+        let f = e.render(&ch, &opt);
+        let opt = RenderOptions { canvas: Some(uki_engine::CanvasSpec { width: f.width, height: f.height, x: f.origin.0, y: f.origin.1 }), ..opt };
+        let mut g = uki_gpu::GpuRenderer::new().expect("no graphics card");
+        println!("card: {}; items {:?}", g.adapter_name, worn);
+        let cpu = e.render_see_through(&ch, &opt, &worn);
+        let gpu = g.render_see_through(&e, &ch, &opt, &worn);
+        let t = std::time::Instant::now();
+        for _ in 0..5 {
+            std::hint::black_box(e.render_see_through(&ch, &opt, &worn));
+        }
+        let tc = t.elapsed() / 5;
+        let t = std::time::Instant::now();
+        for _ in 0..5 {
+            std::hint::black_box(g.render_see_through(&e, &ch, &opt, &worn));
+        }
+        let tg = t.elapsed() / 5;
+        let names: Vec<String> = worn.iter().map(|x| x.0.clone()).collect();
+        let layers = e.layer_draw_lists(&ch, &opt, &names);
+        let alpha: std::collections::HashMap<String, f32> = worn.iter().cloned().collect();
+        let t = std::time::Instant::now();
+        for _ in 0..10 {
+            std::hint::black_box(g.draw_layers(&e, &layers, &alpha));
+        }
+        let tm = t.elapsed() / 10;
+        println!("cpu {}x{} {:?}; gpu {}x{} {:?} (mix only, layers kept: {:?}, {} lists)", cpu.width, cpu.height, tc, gpu.width, gpu.height, tg, tm, layers.mix(&alpha).len());
+        if (cpu.width, cpu.height) == (gpu.width, gpu.height) {
+            let (mut n10, mut n100) = (0, 0);
+            let mut diff = vec![0u8; cpu.rgba.len()];
+            for (i, (a, b)) in cpu.rgba.chunks_exact(4).zip(gpu.rgba.chunks_exact(4)).enumerate() {
+                let d = a.iter().zip(b).map(|(x, y)| (*x as i32 - *y as i32).abs()).max().unwrap();
+                n10 += (d > 10) as u32;
+                n100 += (d > 100) as u32;
+                let v = (d * 4).min(255) as u8;
+                diff[i * 4..i * 4 + 4].copy_from_slice(&[v, v, v, 255]);
+            }
+            println!("pixels off >10: {n10}, >100: {n100} of {}", cpu.width * cpu.height);
+            save(&format!("{prefix}_diff.png"), cpu.width, cpu.height, &diff);
+        }
+        save(&format!("{prefix}_cpu.png"), cpu.width, cpu.height, &cpu.rgba);
+        save(&format!("{prefix}_gpu.png"), gpu.width, gpu.height, &gpu.rgba);
+        return;
+    }
     if let Ok(out) = std::env::var("SEE_THROUGH") {
         // four worn layer items see-through: time and save the picture's pixels
         let worn: Vec<(String, f32)> = e.layer_items().iter().filter(|t| ch.worn.get(*t) == Some(&true)).take(4).map(|t| (t.clone(), 0.5)).collect();
@@ -69,7 +117,7 @@ fn main() {
     }
     let t = std::time::Instant::now();
     let mut g = uki_gpu::GpuRenderer::new().expect("no graphics card");
-    println!("card: {} (start {:?})", g.adapter_name, t.elapsed());
+    println!("card: {} x{} (start {:?})", g.adapter_name, g.samples, t.elapsed());
     for scale in [1.0f32, 2.0] {
         let opt = RenderOptions { scale, padding: 4, threads: 0, focus: None, canvas: None };
         let cpu = e.render(&ch, &opt);

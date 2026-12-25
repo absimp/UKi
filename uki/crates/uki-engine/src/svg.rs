@@ -6,6 +6,7 @@ use std::fmt::Write;
 
 use uki_format::{Art, Group, Node, Paint, Path, Rgba, Spread, Verb};
 
+use super::svg_hidden::{flatten, Hidden, Lines};
 use super::*;
 
 /// A rendered character as SVG text.
@@ -18,8 +19,9 @@ pub struct Svg {
 }
 
 impl Engine {
-    /// The character as an SVG picture, sized and placed like `render` with the same options.
-    pub fn render_svg(&self, ch: &Character, opt: &RenderOptions) -> Svg {
+    /// The character as an SVG picture, sized and placed like `render` with the same options. `seam_fix`: keep browsers
+    /// from showing lines where clothes meet (`svg_hidden`); it hides and cuts covered shapes and takes longer.
+    pub fn render_svg(&self, ch: &Character, opt: &RenderOptions, seam_fix: bool) -> Svg {
         // a fixed canvas gives size and anchor directly; otherwise from the pixel picture (same trim and focus)
         let (width, height, origin) = match (&opt.focus, opt.canvas) {
             (None, Some(c)) => (c.width.max(1), c.height.max(1), (c.x, c.y)),
@@ -35,38 +37,111 @@ impl Engine {
         world_matrices(&tree, "", &placement, &mut world);
         let mut defs = Defs::default();
         let mut body = String::new();
-        let mut w = SvgWriter { engine: self, root: &tree, world: &world, defs: &mut defs, only: None };
+        let mut w = SvgWriter { engine: self, root: &tree, world: &world, defs: &mut defs, only: None, min_stroke: 1.0, hidden: seam_fix.then(Hidden::default) };
         w.node(&mut body, &tree, "", &placement, &Tint::IDENTITY);
+        let body = match w.hidden.take() {
+            Some(h) => h.plan(width, height).apply(&body, |d| defs.cut(d)),
+            None => body,
+        };
         Svg { width, height, origin, text: document(width, height, &defs.text, &body) }
     }
 
     /// The picture as SVG with one group per layer (as `render_layers`, same frame): `<g data-layer="z"
     /// data-owner="<tab>" ...>`, bottom first. Layers with `data-under` (pieces worn items hide) are written with
     /// `display="none"`: the normal picture shows without them.
-    pub fn render_svg_layers(&self, ch: &Character, opt: &RenderOptions, items: &[String]) -> Svg {
+    /// `seam_fix` as in `render_svg`; its patches show as squares when a layer is made see-through afterwards.
+    pub fn render_svg_layers(&self, ch: &Character, opt: &RenderOptions, items: &[String], seam_fix: bool) -> Svg {
         let plan = self.layer_plan(ch, opt, items);
         let worlds: Vec<HashMap<String, Affine>> = plan.trees.iter().map(|t| plan.world(t)).collect();
         let mut defs = Defs::default();
         let mut body = String::new();
+        let mut hidden = seam_fix.then(Hidden::default);
+        let mut written = Vec::new();
         for (z, r) in plan.runs.iter().enumerate() {
             let t = &plan.trees[r.tree];
             let keep = layers::keep_of(t, &r.shapes);
             let mut inner = String::new();
-            let mut w = SvgWriter { engine: self, root: t, world: &worlds[r.tree], defs: &mut defs, only: Some(&keep) };
+            // (layers with `data-under` are not in the normal picture)
+            if let Some(h) = &mut hidden {
+                h.begin_layer(r.under.is_empty().then(|| r.owner.clone().unwrap_or_default()));
+            }
+            let mut w = SvgWriter { engine: self, root: t, world: &worlds[r.tree], defs: &mut defs, only: Some(&keep), min_stroke: 1.0, hidden };
             w.node(&mut inner, t, "", &plan.root_placement, &Tint::IDENTITY);
+            hidden = w.hidden.take();
             if inner.is_empty() {
                 continue;
             }
-            let _ = write!(body, "<g data-layer=\"{z}\"");
+            let mut head = format!("<g data-layer=\"{z}\"");
             if let Some(o) = &r.owner {
-                let _ = write!(body, " data-owner=\"{}\"", esc(o));
+                let _ = write!(head, " data-owner=\"{}\"", esc(o));
             }
             if !r.under.is_empty() {
-                let _ = write!(body, " data-under=\"{}\" display=\"none\"", esc(&r.under.join(" ")));
+                let _ = write!(head, " data-under=\"{}\" display=\"none\"", esc(&r.under.join(" ")));
             }
-            let _ = write!(body, ">\n{inner}</g>\n");
+            written.push((z, head, inner));
+        }
+        let found = hidden.map(|h| h.plan(plan.width, plan.height));
+        for (z, head, inner) in &written {
+            let _ = match &found {
+                Some(f) => write!(body, "{head}>\n{}{}</g>\n", f.starts.get(z).map_or("", |s| s), f.apply(inner, |d| defs.cut(d))),
+                None => write!(body, "{head}>\n{inner}</g>\n"),
+            };
         }
         Svg { width: plan.width, height: plan.height, origin: plan.origin, text: document(plan.width, plan.height, &defs.text, &body) }
+    }
+}
+
+impl Engine {
+    /// Single art pieces as an SVG for editing (the asset editor's frame art): each piece is `<g id="<name>">`, drawn
+    /// in its own units (1 = one pixel at scale 1) with its placement; the `viewBox` frames the art (8 units margin),
+    /// so the art sits at the coordinates it has in the item. Colours are the art's own.
+    pub fn pieces_svg(&self, pieces: &[(String, u32, Affine, Option<Tint>)]) -> String {
+        let mut b = [f32::MAX, f32::MAX, f32::MIN, f32::MIN];
+        for (_, s, m, _) in pieces {
+            if let Some(Some([x0, y0, x1, y1])) = self.shape(*s).map(|x| x.bounds()).as_ref() {
+                for (x, y) in [(*x0, *y0), (*x1, *y0), (*x0, *y1), (*x1, *y1)] {
+                    let [a, bb, c, d, e, f] = m.0;
+                    let (px, py) = (a * x + c * y + e, bb * x + d * y + f);
+                    b = [b[0].min(px), b[1].min(py), b[2].max(px), b[3].max(py)];
+                }
+            }
+        }
+        if b[0] > b[2] {
+            b = [0.0, 0.0, 100.0, 100.0];
+        }
+        let (x, y) = ((b[0] - 8.0).floor(), (b[1] - 8.0).floor());
+        let (w, h) = ((b[2] + 8.0).ceil() - x, (b[3] + 8.0).ceil() - y);
+        let root = RigNode {
+            id: String::new(), kind: NodeKind::Group, depth: 0, props: Default::default(), sprite: None,
+            children: pieces.iter().enumerate().map(|(i, (id, s, m, t))| RigNode {
+                id: id.clone(), kind: NodeKind::Shape(*s), depth: i as i32 + 1,
+                props: uki_format::Props { transform: *m, tint: *t, ..Default::default() }, children: Vec::new(), sprite: None,
+            }).collect(),
+        };
+        let mut world = HashMap::new();
+        world_matrices(&root, "", &Affine::IDENTITY, &mut world);
+        let mut defs = Defs::default();
+        let mut body = String::new();
+        let mut wr = SvgWriter { engine: self, root: &root, world: &world, defs: &mut defs, only: None, min_stroke: 0.0, hidden: None };
+        for c in &root.children {
+            let mut inner = String::new();
+            wr.node(&mut inner, c, &c.id, &Affine::IDENTITY, &Tint::IDENTITY);
+            let _ = write!(body, "<g id=\"{}\">
+{inner}</g>
+", esc(&c.id));
+        }
+        let mut text = String::new();
+        let _ = write!(text, "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"{w}\" height=\"{h}\" viewBox=\"{x} {y} {w} {h}\">
+");
+        if !defs.text.is_empty() {
+            let _ = write!(text, "<defs>
+{}</defs>
+", defs.text);
+        }
+        text.push_str(&body);
+        text.push_str("</svg>
+");
+        text
     }
 }
 
@@ -86,13 +161,23 @@ fn document(w: u32, h: u32, defs: &str, body: &str) -> String {
     text
 }
 
-/// Gradients, clip paths and bitmaps shared by the whole document.
+/// Gradients, clips and bitmaps shared by the whole document.
 #[derive(Default)]
 struct Defs {
     text: String,
     next_id: u32,
     /// (shape, image index) -> def id of the embedded bitmap
     images: HashMap<(usize, u32), String>,
+}
+
+impl Defs {
+    /// Stores the clip path of a partly covered shape (see `svg_hidden`) and gives its id.
+    fn cut(&mut self, d: &str) -> String {
+        self.next_id += 1;
+        let id = format!("v{}", self.next_id);
+        let _ = write!(self.text, "<clipPath id=\"{id}\"><path d=\"{d}\"/></clipPath>\n");
+        id
+    }
 }
 
 struct SvgWriter<'a> {
@@ -102,6 +187,10 @@ struct SvgWriter<'a> {
     defs: &'a mut Defs,
     /// draw only these nodes (by address); None = everything
     only: Option<&'a std::collections::HashSet<usize>>,
+    /// thinnest outline written: 1 pixel for pictures (Flash's hairline), none for art in its own units (editing)
+    min_stroke: f32,
+    /// finds the shapes others cover (pictures); None writes every shape as it is (art for editing)
+    hidden: Option<Hidden>,
 }
 
 fn num(out: &mut String, v: f32) {
@@ -119,6 +208,29 @@ fn matrix(m: &Affine) -> String {
     }
     s.push(')');
     s
+}
+
+/// Shapes of a clip: their path elements and the box around them.
+struct Clip {
+    paths: String,
+    lines: Vec<Lines>,
+    bounds: [f32; 4],
+}
+
+impl Clip {
+    fn new() -> Clip {
+        Clip { paths: String::new(), lines: Vec::new(), bounds: [f32::MAX, f32::MAX, f32::MIN, f32::MIN] }
+    }
+
+    fn add(&mut self, p: &Path, m: &Affine) {
+        for q in p.points.chunks_exact(2) {
+            let (x, y) = m.apply(q[0], q[1]);
+            let b = self.bounds;
+            self.bounds = [b[0].min(x), b[1].min(y), b[2].max(x), b[3].max(y)];
+        }
+        self.lines.push(flatten(p, m));
+        let _ = write!(self.paths, "<path clip-rule=\"evenodd\" d=\"{}\"/>", path_d(p, m));
+    }
 }
 
 /// Path data with every point put through `m`.
@@ -188,24 +300,70 @@ impl SvgWriter<'_> {
         format!("{prefix}{}", self.defs.next_id)
     }
 
-    /// A clip path holding the fill geometry of a node (as `add_geometry`); None when it holds nothing.
-    fn clip_of_node(&mut self, n: &RigNode, m: &Affine) -> Option<String> {
-        let mut paths = String::new();
-        self.node_geometry(&mut paths, n, m, true);
-        if paths.is_empty() {
-            return None;
+    /// From here to `restore`, shapes are inside this clip and / or a blended group. Gives the state before and the
+    /// text to put before the group.
+    fn enter(&mut self, clip: Option<&Clip>, blended: bool) -> ((Option<usize>, bool), String) {
+        let Some(h) = &mut self.hidden else { return Default::default() };
+        let before = (h.clip, h.blended);
+        let mut mark = String::new();
+        if let Some(c) = clip {
+            h.push_clip(c.lines.clone());
+            mark = h.mark_clip();
         }
-        let id = self.id("c");
-        let _ = write!(self.defs.text, "<clipPath id=\"{id}\" clipPathUnits=\"userSpaceOnUse\">{paths}</clipPath>\n");
-        Some(id)
+        h.blended |= blended;
+        (before, mark)
     }
 
-    fn node_geometry(&self, out: &mut String, n: &RigNode, m: &Affine, is_root: bool) {
+    fn restore(&mut self, before: (Option<usize>, bool)) {
+        if let Some(h) = &mut self.hidden {
+            (h.clip, h.blended) = before;
+        }
+    }
+
+    /// Marks a shape about to be written (see `Hidden`).
+    fn mark(&mut self, p: &Path, m: &Affine, stroke: Option<f32>, solid: bool, fill: &str) -> String {
+        self.hidden.as_mut().map(|h| h.mark(flatten(p, m), stroke, solid, fill)).unwrap_or_default()
+    }
+
+    /// Writes a clip to the defs and gives the attribute that uses it. In a picture it is a mask reaching 0.4
+    /// pixels past the shapes, however far the picture is enlarged: browsers smooth every clipped piece on its own, so two pieces cut along one line let what
+    /// is below shine through between them (at half a pixel, see-through tights count twice at the knee). Art for editing
+    /// gets a plain clip path.
+    fn clip_attr(&mut self, clip: &Clip) -> String {
+        let id = self.id("c");
+        if self.min_stroke <= 0.0 || clip.paths.is_empty() {
+            let _ = write!(self.defs.text, "<clipPath id=\"{id}\" clipPathUnits=\"userSpaceOnUse\">{}</clipPath>\n", clip.paths);
+            return format!(" clip-path=\"url(#{id})\"");
+        }
+        let [x0, y0, x1, y1] = clip.bounds;
+        let (x, y) = ((x0 - 1.0).floor(), (y0 - 1.0).floor());
+        let (w, h) = ((x1 + 1.0).ceil() - x, (y1 + 1.0).ceil() - y);
+        let paths = clip.paths.replace(" clip-rule=\"evenodd\"", " vector-effect=\"non-scaling-stroke\"");
+        let _ = write!(
+            self.defs.text,
+            "<mask id=\"{id}\" maskUnits=\"userSpaceOnUse\" x=\"{x}\" y=\"{y}\" width=\"{w}\" height=\"{h}\"><g fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"#fff\" stroke-width=\"0.8\" stroke-linejoin=\"round\">{paths}</g></mask>\n"
+        );
+        format!(" mask=\"url(#{id})\"")
+    }
+
+    /// The clip and its attribute for the fill geometry of a node (as `add_geometry`); None when it holds nothing.
+    fn clip_of_node(&mut self, n: &RigNode, m: &Affine) -> Option<(Clip, String)> {
+        let mut clip = Clip::new();
+        self.node_geometry(&mut clip, n, m, true);
+        if clip.paths.is_empty() {
+            return None;
+        }
+        let attr = self.clip_attr(&clip);
+        Some((clip, attr))
+    }
+
+    fn node_geometry(&self, out: &mut Clip, n: &RigNode, m: &Affine, is_root: bool) {
         if !n.props.visible && !is_root {
             return;
         }
         if let NodeKind::Shape(s) = n.kind {
-            if let Some(art) = self.engine.pack.shapes.get(s as usize) {
+            if let Some(sr) = self.engine.shape(s) {
+                let art = sr.art();
                 art_geometry(out, art, &art.root, m);
             }
         }
@@ -235,34 +393,39 @@ impl SvgWriter<'_> {
             let _ = write!(attrs, " data-node=\"{}\"", esc(path));
         }
         attrs.push_str(blend_style(n.props.blend));
+        let mut masked = None;
         // script mask: clip to another node's geometry
         if let Some(mask_path) = &n.props.mask {
             if let (Some(mnode), Some(mw)) = (self.root.find(mask_path), self.world.get(mask_path)) {
                 match self.clip_of_node(mnode, mw) {
-                    Some(id) => {
-                        let _ = write!(attrs, " clip-path=\"url(#{id})\"");
+                    Some((clip, attr)) => {
+                        attrs.push_str(&attr);
+                        masked = Some(clip);
                     }
                     None => return, // empty mask: nothing shows (the drawer's empty region)
                 }
             }
         }
+        let (before, mark) = self.enter(masked.as_ref(), n.props.blend != Blend::Normal);
         let mut inner = String::new();
         match n.kind {
             NodeKind::Shape(s) => {
-                if let Some(art) = self.engine.pack.shapes.get(s as usize) {
+                if let Some(sr) = self.engine.shape(s) {
+                let art = sr.art();
                     self.art_group(&mut inner, s as usize, art, &art.root, &m, None, &tint, 1.0);
                 }
             }
             NodeKind::Group => self.children(&mut inner, &n.children, path, &m, &tint),
             NodeKind::Empty => {}
         }
+        self.restore(before);
         if inner.is_empty() {
             return;
         }
         if attrs.is_empty() {
             out.push_str(&inner);
         } else {
-            let _ = write!(out, "<g{attrs}>\n{inner}</g>\n");
+            let _ = write!(out, "{mark}<g{attrs}>\n{inner}</g>\n");
         }
     }
 
@@ -282,13 +445,15 @@ impl SvgWriter<'_> {
             let clip = self.clip_of_node(c, &cm);
             let mut inner = String::new();
             // (the clipped range can hold clip layers of its own)
+            let (before, mark) = self.enter(clip.as_ref().map(|c| &c.0), false);
             self.children(&mut inner, &kids[i + 1..end], path, m, tint);
+            self.restore(before);
             if !inner.is_empty() {
                 match clip {
                     // an empty clip layer clips nothing (as the drawer)
                     None => out.push_str(&inner),
-                    Some(id) => {
-                        let _ = write!(out, "<g clip-path=\"url(#{id})\">\n{inner}</g>\n");
+                    Some((_, clip)) => {
+                        let _ = write!(out, "{mark}<g{clip}>\n{inner}</g>\n");
                     }
                 }
             }
@@ -305,16 +470,16 @@ impl SvgWriter<'_> {
             return;
         }
         let mut attrs = String::new();
+        let mut clipped = None;
         if !g.clip.is_empty() {
-            let mut paths = String::new();
+            let mut clip = Clip::new();
             for &p in &g.clip {
                 if let Some(path) = art.paths.get(p as usize) {
-                    let _ = write!(paths, "<path clip-rule=\"evenodd\" d=\"{}\"/>", path_d(path, &m));
+                    clip.add(path, &m);
                 }
             }
-            let id = self.id("c");
-            let _ = write!(self.defs.text, "<clipPath id=\"{id}\" clipPathUnits=\"userSpaceOnUse\">{paths}</clipPath>\n");
-            let _ = write!(attrs, " clip-path=\"url(#{id})\"");
+            attrs.push_str(&self.clip_attr(&clip));
+            clipped = Some(clip);
         }
         // a blended group is its own layer with the opacity applied once (as the drawer)
         let child_alpha = if g.blend != Blend::Normal {
@@ -326,13 +491,14 @@ impl SvgWriter<'_> {
         } else {
             alpha
         };
+        let (before, mark) = self.enter(clipped.as_ref(), g.blend != Blend::Normal);
         let mut inner = String::new();
         for c in &g.children {
             match c {
                 Node::Group(cg) => self.art_group(&mut inner, shape, art, cg, &m, recolor, tint, child_alpha),
                 Node::Shape { path, paint, stroke } => {
                     let Some(p) = art.paths.get(*path as usize) else { continue };
-                    let fill = match paint {
+                    let (fill, solid) = match paint {
                         Paint::Image { image, transform, smooth, .. } => {
                             self.image(&mut inner, shape, art, *image, &transform.then(&m), p, &m, *smooth, child_alpha);
                             continue;
@@ -345,37 +511,39 @@ impl SvgWriter<'_> {
                     let d = path_d(p, &m);
                     match stroke {
                         None => {
-                            let _ = write!(inner, "<path fill-rule=\"evenodd\" {fill} d=\"{d}\"/>\n");
+                            let hide = self.mark(p, &m, None, solid, &fill);
+                            let _ = write!(inner, "{hide}<path fill-rule=\"evenodd\" {fill} d=\"{d}\"/>\n");
                         }
                         Some(s) => {
-                            // Flash: one device-space width from the matrix's average scale, at least a hairline
-                            let [a, b, c, dd, ..] = m.0;
-                            let width = (s.width * ((a * a + b * b + c * c + dd * dd) / 2.0).sqrt()).max(1.0);
-                            let fill = fill.replacen("fill", "stroke", 2);
+                            // Flash: one device-space width for the whole matrix (`stroke_scale`), at least a hairline
+                            let width = (s.width * m.stroke_scale()).max(self.min_stroke);
                             let (cap, join) = if s.round { ("round", "round") } else { ("butt", "miter") };
                             let mut wtxt = String::new();
                             num(&mut wtxt, width);
-                            let _ = write!(inner, "<path fill=\"none\" {fill} stroke-width=\"{wtxt}\" stroke-linecap=\"{cap}\" stroke-linejoin=\"{join}\" d=\"{d}\"/>\n");
+                            let hide = self.mark(p, &m, Some(width), solid && s.round, &fill);
+                            let fill = fill.replacen("fill", "stroke", 2);
+                            let _ = write!(inner, "{hide}<path fill=\"none\" {fill} stroke-width=\"{wtxt}\" stroke-linecap=\"{cap}\" stroke-linejoin=\"{join}\" d=\"{d}\"/>\n");
                         }
                     }
                 }
             }
         }
+        self.restore(before);
         if inner.is_empty() {
             return;
         }
         if attrs.is_empty() {
             out.push_str(&inner);
         } else {
-            let _ = write!(out, "<g{attrs}>\n{inner}</g>\n");
+            let _ = write!(out, "{mark}<g{attrs}>\n{inner}</g>\n");
         }
     }
 
-    /// Fill attributes (`fill="..." fill-opacity="..."`), with gradients added to the defs.
-    fn paint(&mut self, p: &Paint, m: &Affine, recolor: Option<Rgba>, tint: &Tint, alpha: f32) -> Option<String> {
+    /// Fill attributes (`fill="..." fill-opacity="..."`), with gradients added to the defs, and whether it is opaque.
+    fn paint(&mut self, p: &Paint, m: &Affine, recolor: Option<Rgba>, tint: &Tint, alpha: f32) -> Option<(String, bool)> {
         let solid = |c: Rgba| {
             let (c, a) = paint_color(c, recolor, tint, alpha);
-            (a > 0.0).then(|| if a < 1.0 { format!("fill=\"{}\" fill-opacity=\"{}\"", hex(c), (a * 1000.0).round() / 1000.0) } else { format!("fill=\"{}\"", hex(c)) })
+            (a > 0.0).then(|| if a < 1.0 { (format!("fill=\"{}\" fill-opacity=\"{}\"", hex(c), (a * 1000.0).round() / 1000.0), false) } else { (format!("fill=\"{}\"", hex(c)), true) })
         };
         let (transform, stops, spread, radial) = match p {
             Paint::Solid(c) => return solid(*c),
@@ -397,16 +565,18 @@ impl SvgWriter<'_> {
             None => write!(self.defs.text, "<linearGradient id=\"{id}\" gradientUnits=\"userSpaceOnUse\" x1=\"-1\" y1=\"0\" x2=\"1\" y2=\"0\" spreadMethod=\"{spread}\" gradientTransform=\"{gt}\">"),
             Some(f) => write!(self.defs.text, "<radialGradient id=\"{id}\" gradientUnits=\"userSpaceOnUse\" cx=\"0\" cy=\"0\" r=\"1\" fx=\"{f}\" fy=\"0\" spreadMethod=\"{spread}\" gradientTransform=\"{gt}\">"),
         };
+        let mut opaque = true;
         for (t, c) in stops {
             let (c, a) = paint_color(*c, recolor, tint, alpha);
             let _ = write!(self.defs.text, "<stop offset=\"{t}\" stop-color=\"{}\"", hex(c));
             if a < 1.0 {
+                opaque = false;
                 let _ = write!(self.defs.text, " stop-opacity=\"{}\"", (a * 1000.0).round() / 1000.0);
             }
             self.defs.text.push_str("/>");
         }
         self.defs.text.push_str(if radial.is_some() { "</radialGradient>\n" } else { "</linearGradient>\n" });
-        Some(format!("fill=\"url(#{id})\""))
+        Some((format!("fill=\"url(#{id})\""), opaque))
     }
 
     /// A bitmap fill: the image placed by its matrix, clipped to the shape's outline.
@@ -430,22 +600,24 @@ impl SvgWriter<'_> {
                 d
             }
         };
-        let clip = self.id("c");
-        let _ = write!(self.defs.text, "<clipPath id=\"{clip}\" clipPathUnits=\"userSpaceOnUse\"><path clip-rule=\"evenodd\" d=\"{}\"/></clipPath>\n", path_d(outline, m));
+        let mut clip = Clip::new();
+        clip.add(outline, m);
+        let clip = self.clip_attr(&clip);
+        let hide = self.mark(outline, m, None, false, "");
         let op = if alpha < 1.0 { format!(" opacity=\"{alpha}\"") } else { String::new() };
-        let _ = write!(out, "<g clip-path=\"url(#{clip})\"{op}><use xlink:href=\"#{def}\" transform=\"{}\"/></g>\n", matrix(im));
+        let _ = write!(out, "{hide}<g{clip}{op}><use xlink:href=\"#{def}\" transform=\"{}\"/></g>\n", matrix(im));
     }
 }
 
 /// Fill geometry of an artwork for a clip path (as `Canvas::add_to_mask`: unstroked shapes, group clips ignored).
-fn art_geometry(out: &mut String, art: &Art, g: &Group, parent: &Affine) {
+fn art_geometry(out: &mut Clip, art: &Art, g: &Group, parent: &Affine) {
     let m = g.transform.then(parent);
     for c in &g.children {
         match c {
             Node::Group(cg) => art_geometry(out, art, cg, &m),
             Node::Shape { path, stroke: None, .. } => {
                 if let Some(p) = art.paths.get(*path as usize) {
-                    let _ = write!(out, "<path clip-rule=\"evenodd\" d=\"{}\"/>", path_d(p, &m));
+                    out.add(p, &m);
                 }
             }
             _ => {}

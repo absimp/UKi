@@ -9,14 +9,21 @@ impl Engine {
     /// Returns the slider values rules of the stage set (field `slider:NAME`), in order.
     pub(crate) fn general_rules(&self, tree: &mut RigNode, ch: &Character, stage: &str) -> Vec<(&str, f64)> {
         let mut sliders_set = Vec::new();
-        let tab = |n: &str| self.tab_named(&*n);
-        let opt = |n: &str| ch.options.get(n).copied().or_else(|| tab(n).map(|t| t.default)).unwrap_or(0) as usize;
+        let opt = |n: &str| self.rule_option(ch, n).unwrap_or(0) as usize;
         // named values rules set for later rules (field var:NAME sets a whole number, num:NAME the exact value,
         // var+:NAME adds; the last match wins)
         let mut vars: std::collections::HashMap<&str, f64> = Default::default();
+        if ch.overlay.is_some() {
+            vars.insert("overlay", 1.0);
+        }
+        let outfit = self.outfit_rules(ch);
         for &ri in self.stage_rules(stage) {
             let (r, (value, when)) = (&self.pack.option_sets[ri], &self.formulas[ri]);
-            if !r.when.iter().all(|c| self.cond_in(c, ch, Some(&*tree))) {
+            let holds = match &outfit {
+                Some(bits) => bits[ri] && self.rule_split.live[ri].iter().all(|&i| self.cond_in(&r.when[i], ch, Some(&*tree))),
+                None => r.when.iter().all(|c| self.cond_in(c, ch, Some(&*tree))),
+            };
+            if !holds {
                 continue;
             }
             // formulas: the condition must hold (not 0), and a formula without a value leaves the piece alone
@@ -171,6 +178,28 @@ impl Engine {
                 }
                 continue;
             }
+            // lift: the children of the piece names[0] whose names hold the word names[1] are drawn in this piece, over
+            // everything in it, in a group of that name (they stay where they are, hidden, for whoever reads the drawing)
+            if r.field == "lift" {
+                let [from, word, ..] = r.names.as_slice() else { continue };
+                let to_here = crate::util::world_of(tree, from).then(&crate::util::world_of(tree, path).inverse());
+                if v == 0.0 || tree.find(path).is_none() {
+                    continue;
+                }
+                let Some(src) = tree.find_mut(from) else { continue };
+                let mut up = Vec::new();
+                for c in src.children.iter_mut().filter(|c| c.props.visible && !c.props.is_mask && uki_format::has_word(&c.id, word)) {
+                    up.push(c.clone());
+                    c.props.visible = false;
+                }
+                let tint = src.props.tint;
+                if let (false, Some(n)) = (up.is_empty(), tree.find_mut(path)) {
+                    let depth = n.children.iter().map(|c| c.depth.max(c.props.clip_depth as i32)).max().unwrap_or(0) + 1;
+                    let props = uki_format::Props { transform: to_here, tint, ..Default::default() };
+                    n.children.push(RigNode { id: word.clone(), kind: NodeKind::Group, depth, props, children: up, sprite: None });
+                }
+                continue;
+            }
             // matrix_at: the piece takes the whole matrix its holder's timeline gives it on that frame (the holder stays
             // on its own frame)
             if r.field == "matrix_at" {
@@ -205,15 +234,36 @@ impl Engine {
                 for op in t.options.get(v as usize).into_iter().flatten() {
                     uki_format::apply_op_in(tree, op, &self.pack.sprites);
                 }
+                // a worn item's own drawing of this part for that option goes back on (a glove's hand)
+                for p in self.pack.stack.shared_parts.iter().filter(|p| p.path == *path && p.by == t.name) {
+                    // (a held item can show another option than the chosen one: the node says which, for the colours)
+                    if let Some(n) = tree.find_mut(path) {
+                        n.props.frame = v as u16 + 1;
+                    }
+                    let Some(owner) = self.tab_named(&p.tab) else { continue };
+                    let o = ch.options.get(&owner.name).copied().unwrap_or(owner.default);
+                    if !ch.worn.get(&owner.name).copied().unwrap_or(o != owner.default || owner.worn) {
+                        continue;
+                    }
+                    let drawn = owner.variants.iter().filter(|x| x.when_tab == p.by && x.when_option == v as u32).find_map(|x| x.options.iter().find(|(n, _)| *n == o));
+                    for op in drawn.into_iter().flat_map(|(_, ops)| ops).filter(|op| matches!(op, uki_format::Op::Children { path: q, .. } if q == path)) {
+                        uki_format::apply_op_in(tree, op, &self.pack.sprites);
+                    }
+                }
                 continue;
             }
             let Some(n) = tree.find_mut(path) else { continue };
             // dress: the clip goes to that frame and its children keep what was set on them (colours, masks, shown
-            // state, inner frames); jump: a plain timeline goto
-            if r.field == "dress" || r.field == "jump" {
+            // state, inner frames); jump: a plain timeline goto; play: a goto on a clip that plays (gotoAndPlay), so
+            // the clips inside it have played on since they came on stage (a fading puff part-way through its fade)
+            if r.field == "dress" || r.field == "jump" || r.field == "play" {
                 if v >= 1.0 {
                     let old = (r.field == "dress").then(|| n.clone());
-                    uki_format::goto(n, v as u16, &self.pack.sprites);
+                    if r.field == "play" {
+                        uki_format::play(n, v as u16, &self.pack.sprites);
+                    } else {
+                        uki_format::goto(n, v as u16, &self.pack.sprites);
+                    }
                     if let Some(old) = old {
                         crate::util::carry_dress(n, &old);
                     }
@@ -340,13 +390,38 @@ impl Engine {
                 if let Some(m) = tree.find(path) {
                     slot_tints(m, &mut refs);
                 }
-                let custom = ch.colors.get(&r.tab).copied().unwrap_or_default();
+                let custom = ch.colors.get(&r.tab).cloned().unwrap_or_default();
                 let own = self.tab_named(&*r.tab).and_then(|t| {
-                    t.bindings.get(opt(&t.name)).and_then(|b| b.iter().find(|b| b.path.rsplit('/').next().is_some_and(|n| n.starts_with("kage"))).and_then(|b| b.shade))
+                    t.bindings.get(opt(&t.name)).and_then(|b| b.iter().find(|b| b.path.rsplit('/').next().is_some_and(|n| self.pack.piece_roles.is_shade(n))).and_then(|b| b.shade))
                 });
                 let shade = own.map(|s| s as usize).or((v >= 0.0).then_some(v as usize)).and_then(|s| self.pack.shades.get(s));
                 if let Some(n) = tree.find_mut(path) {
-                    paint_new(n, &refs, &custom, shade);
+                    paint_new(n, &refs, &custom, shade, &self.pack.piece_roles);
+                }
+                continue;
+            }
+            // slot_color: the piece takes the colour of the rule's tab's slot `value`: the character's own, else the one that
+            // slot shows on the first of `names` that has one. The piece keeps its alpha
+            if r.field == "slot_color" {
+                if v < 0.0 {
+                    continue;
+                }
+                let slot = v as u8;
+                let mut refs: HashMap<u8, Tint> = HashMap::new();
+                for p in &r.names {
+                    if let Some(m) = tree.find(p) {
+                        slot_tints(m, &mut refs);
+                    }
+                }
+                let own = ch.colors.get(&r.tab).and_then(|c| c.get(slot as usize).copied().flatten()).map(|c| [c.0 as f32, c.1 as f32, c.2 as f32]);
+                let col = own.or_else(|| refs.get(&slot).map(|t| [t.add[0], t.add[1], t.add[2]]));
+                if let (Some(c), Some(n)) = (col, tree.find_mut(path)) {
+                    let mut t = n.props.tint.unwrap_or(Tint::IDENTITY);
+                    for i in 0..3 {
+                        t.mult[i] = 0.0;
+                        t.add[i] = c[i];
+                    }
+                    n.props.tint = Some(t);
                 }
                 continue;
             }
@@ -367,13 +442,13 @@ impl Engine {
                     }
                     // pieces the new frame brought take the rule's item colours by name (the recordings never saw them):
                     // KKL's colour class runs over the whole clip after the frame change
-                    let custom = ch.colors.get(&r.tab).copied().unwrap_or_default();
+                    let custom = ch.colors.get(&r.tab).cloned().unwrap_or_default();
                     let shade = self.tab_named(&*r.tab).and_then(|t| {
-                        t.bindings.get(opt(&t.name) as usize).and_then(|b| b.iter().find(|b| b.path.rsplit('/').next().is_some_and(|n| n.starts_with("kage"))).and_then(|b| b.shade))
+                        t.bindings.get(opt(&t.name) as usize).and_then(|b| b.iter().find(|b| b.path.rsplit('/').next().is_some_and(|n| self.pack.piece_roles.is_shade(n))).and_then(|b| b.shade))
                     }).and_then(|s| self.pack.shades.get(s as usize));
                     let mut refs: HashMap<u8, Tint> = HashMap::new();
                     slot_tints(n, &mut refs);
-                    paint_new(n, &refs, &custom, shade);
+                    paint_new(n, &refs, &custom, shade, &self.pack.piece_roles);
                 }
                 continue;
             }
@@ -495,15 +570,19 @@ impl Engine {
         sliders_set
     }
 
-    /// The general rules with the draw-order rules: the plain stage, the chest pieces again, table frames, then draw order.
-    pub(crate) fn order_rules(&self, tree: &mut RigNode, ch: &Character) {
-        self.general_rules(tree, ch, "");
-        // option sets that entered other chest frames brought fresh pieces: breast frame and shoulder masks again
-        self.general_rules(tree, ch, "chest");
-        // frames looked up in tables or computed from sliders (table_frames.json)
-        self.general_rules(tree, ch, "frames");
-        // draw order, shown state and masks by the first case that holds (order_rules.json)
-        self.general_rules(tree, ch, "order");
+    /// Where the rules draw a part's lifted pieces (field `lift`): the groups they go into.
+    pub(crate) fn lifted_to<'a>(&'a self, part: &'a str) -> impl Iterator<Item = String> + 'a {
+        self.pack.stages.get("drawn").into_iter().flatten().flat_map(|s| self.stage_rules(s)).map(|&i| &self.pack.option_sets[i])
+            .filter(move |r| r.field == "lift" && r.names.len() > 1 && r.names[0] == part).map(|r| format!("{}/{}", r.path, r.names[1]))
+    }
+
+    /// Every stage the pack runs at build point `point`, in order; the sliders they set.
+    pub(crate) fn run_stages(&self, tree: &mut RigNode, ch: &Character, point: &str) -> Vec<(&str, f64)> {
+        let mut set = Vec::new();
+        for st in self.pack.stages.get(point).into_iter().flatten() {
+            set.extend(self.general_rules(tree, ch, st));
+        }
+        set
     }
 }
 

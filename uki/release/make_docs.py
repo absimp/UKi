@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 REL = os.path.join(ROOT, "release")
 pack = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REL, "kkl.ukpack")
-lib = os.path.join(REL, "uki-0.1.0-beta2")
+lib = os.path.join(REL, "uki-1.0.0")
 dll = sys.argv[2] if len(sys.argv) > 2 else os.path.join(lib, "python", "uki.dll")
 OUT = os.path.join(REL, "UKi-Docs")
 if os.path.isdir(OUT):
@@ -29,7 +29,7 @@ def fix_refs(text):
     return text.replace("`README.md`", "`SETUP.md`").replace('README "', 'SETUP "').replace("README,", "SETUP,")
 
 
-for name in ("GUIDE.md", "API.md", "DEMOS.md"):
+for name in ("GUIDE.md", "API.md", "DEMOS.md", "godot.md"):
     with open(os.path.join(HERE, "docs", name), encoding="utf-8") as f:
         text = fix_refs(f.read())
     with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
@@ -56,7 +56,7 @@ shared on their own so you can read them before (or without) downloading the lib
 | Read | For |
 |---|---|
 | `GUIDE.md` | **start here**: how a character is described, a worked outfit-and-skin example, colours, sliders, pictures |
-| `REFERENCE.md` | every tab, slider and accessory with range, default and readable name (122 tabs, 164 sliders) |
+| `REFERENCE.md` | every tab, slider and accessory with range, default and readable name (122 tabs, 166 sliders) |
 | `API.md` | every function, character field and render option, in C#, Python and JavaScript |
 | `DEMOS.md` | how the Mall Day demos (Godot, Ren'Py, Twine) use UKi: loading, layers, see-through, photos, animation |
 | `SETUP.md` | installing in Godot, Unity, Ren'Py, Python and web games; layers, SVG, Kisekae codes, known problems |
@@ -66,7 +66,7 @@ Where a feature or value is not understood well enough to explain, the docs say 
 
 The docs mention files from the library package (`gallery.py`, `uki.py`, `Uki.cs`...) and the art pack
 `kkl.ukpack`, which each user builds from their own Kisekae Local install with the UKi Pack Maker. Neither is in this
-folder. This is a beta: expect visual bugs, and tell the authors about them.
+folder. Found a wrong picture? Please tell us, with a screenshot and the character JSON.
 """)
 os.makedirs(os.path.join(REL, "zips"), exist_ok=True)
 zp = os.path.join(REL, "zips", "UKi-Docs.zip")

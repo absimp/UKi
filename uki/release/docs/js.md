@@ -8,9 +8,14 @@ const png = engine.renderPng(character, { scale: 1.45, canvas: { width: 520, hei
 img.src = UKI.pngUrl(png);
 const girl = engine.importCode(code);       // a Kisekae code -> character object
 const text = engine.exportCode(girl);       // -> Kisekae code
+const outfit = engine.outfit(girl);         // what she wears; engine.wear(other, outfit, add) puts it on
+const file = engine.save(girl);             // PNG bytes that engine.open(bytes) reads back (README "Saving characters...")
 ```
 
 **SVG** (README, "SVG"): `engine.renderSvg(character, options)` returns SVG text; options as `renderPng`.
+
+**Draw lists** (README, "Draw lists"): `engine.drawList(character, options)` returns the drawing commands (object);
+`engine.pathMesh(shape, path, strokeWidth)` a pack path as triangles (for WebGL / WebGPU).
 
 **Layers** (README, "Layers"): `engine.renderLayers(character, { canvas })` returns `{ width, height, origin,
 layers: [{ z, owner, under, blend, x, y, width, height, png }] }`, bottom first; `png` is a Uint8Array. Use each

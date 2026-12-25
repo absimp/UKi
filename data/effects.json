@@ -1,0 +1,18 @@
+[
+ {"id": "kk:eye-shine", "label": "Eye shine", "nodes": ["chara/head/eye0/eyeball/eyeLight", "chara/head/eye1/eyeball/eyeLight"], "option": "EyeOption", "bit": 0, "input": "EyeOption0Frame", "frames": 13, "frame": 13},
+ {"id": "kk:tears", "label": "Tears", "nodes": ["chara/head/eye0/namida", "chara/head/eye1/namida"], "option": "EyeOption", "bit": 1, "input": "EyeOption1Frame", "frames": 13, "frame": 13},
+ {"id": "kk:swirl-eyes", "label": "Swirl eyes", "nodes": ["chara/head/eye0/eyeball/sennou0", "chara/head/eye1/eyeball/sennou0"], "option": "EyeOption", "bit": 2},
+ {"id": "kk:heart-eyes", "label": "Heart eyes", "nodes": ["chara/head/eye0/eyeball/sennou1", "chara/head/eye1/eyeball/sennou1"], "option": "EyeOption", "bit": 3},
+ {"id": "kk:breath", "label": "Breath", "nodes": ["chara/Emotion/iki"], "option": "EyeOption", "bit": 4, "input": "EyeOption4Frame", "frames": 48, "frame": 23, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:star-eyes", "label": "Star eyes", "nodes": ["chara/head/eye0/eyeball/kira", "chara/head/eye1/eyeball/kira"], "option": "EyeOption", "bit": 5},
+ {"id": "kk:sweat-drop", "label": "Sweat drop", "nodes": ["chara/Emotion/ase"], "option": "EmotionOption", "bit": 0, "input": "EmotionOption0Frame", "frames": 7, "frame": 7, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:anger-mark", "label": "Anger mark", "nodes": ["chara/Emotion/ikari"], "option": "EmotionOption", "bit": 1, "input": "EmotionOption1Frame", "frames": 7, "frame": 7, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:surprise", "label": "Surprise", "nodes": ["chara/Emotion/bikkuri"], "option": "EmotionOption", "bit": 2, "input": "EmotionOption2Frame", "frames": 4, "frame": 4, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:notice", "label": "Notice", "nodes": ["chara/Emotion/kizuku"], "option": "EmotionOption", "bit": 3, "input": "EmotionOption3Frame", "frames": 4, "frame": 4, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:excited", "label": "Excited", "nodes": ["chara/Emotion/warai"], "option": "EmotionOption", "bit": 4, "input": "EmotionOption4Frame", "frames": 11, "frame": 11, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:nervous-sweat", "label": "Nervous sweat", "nodes": ["chara/Emotion/ase2"], "option": "EmotionOption", "bit": 5, "input": "EmotionOption5Frame", "frames": 7, "frame": 7, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:gloom-lines", "label": "Gloom lines", "nodes": ["chara/Emotion/shock"], "option": "EmotionOption", "bit": 6, "input": "EmotionOption6Frame", "frames": 7, "frame": 7, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:bubbles", "label": "Bubbles", "nodes": ["chara/Emotion/ase3"], "option": "EmotionOption", "bit": 7, "input": "EmotionOption7Frame", "frames": 17, "frame": 17, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:sparkles", "label": "Sparkles", "nodes": ["chara/Emotion/kirari"], "option": "EmotionOption", "bit": 8, "input": "EmotionOption8Frame", "frames": 14, "frame": 14, "flip": ["EmotionOption", "reversal"]},
+ {"id": "kk:soft-glow", "label": "Soft glow", "nodes": ["chara/Emotion/howa"], "option": "EmotionOption", "bit": 9, "input": "EmotionOption9Frame", "frames": 15, "frame": 15, "flip": ["EmotionOption", "reversal"]}
+]

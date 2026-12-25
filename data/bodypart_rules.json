@@ -1,0 +1,434 @@
+[
+ {
+  "path": "chara/handm0_0/hand/arm2/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftUpperArmVisible, visible) && set(LeftUpperArmVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm1_0/hand/arm1/arm1/arm1/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftArmVisible, visible) && set(LeftArmVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm1_0/hand/arm0/hand/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftHandVisible, visible) && set(LeftHandVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm1_0/hand/item/hand/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftHandVisible, visible) && set(LeftHandVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm0_0/shoulder",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftShoulderVisible, visible) && set(LeftShoulderVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm0_0/shoulder_back",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftShoulderVisible, visible) && set(LeftShoulderVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi0/thigh/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftThighVisible, visible) && set(LeftThighVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi0/shiri/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftShiriVisible, visible) && set(LeftShiriVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi0/leg/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftLegVisible, visible) && set(LeftLegVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi0/leg_huku/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftLegVisible, visible) && set(LeftLegVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi0/foot/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LeftFootVisible, visible) && set(LeftFootVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm1_0/hand/arm1/arm1/arm1/actual",
+  "field": "x",
+  "when": [],
+  "stage": "late",
+  "when_expr": "slider(LeftArmFrame) >= 220",
+  "expr": "-x('chara/handm1_0/hand/arm1/arm1/arm1/actual')"
+ },
+ {
+  "path": "chara/handm1_0/hand/arm1/arm1/arm1/actual",
+  "field": "x",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(LeftArmFlip, check) == 1",
+  "expr": "x('chara/handm1_0/hand/arm1/arm1/arm1/actual') + (slider(LeftArmFrame) >= 220 ? 37.6 : -37.6) * sx('chara/handm1_0/hand/arm1/arm1/arm1/actual')"
+ },
+ {
+  "path": "chara/handm1_0/hand/arm1/arm1/arm1/actual",
+  "field": "sx",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(LeftArmFlip, check) == 1",
+  "expr": "-sx('chara/handm1_0/hand/arm1/arm1/arm1/actual')"
+ },
+ {
+  "path": "chara/handm1_0/hand/arm0/hand/actual",
+  "field": "y",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(LeftHandFlip, check) == 1",
+  "expr": "y('chara/handm1_0/hand/arm0/hand/actual') + 16 * sy('chara/handm1_0/hand/arm0/hand/actual')"
+ },
+ {
+  "path": "chara/handm1_0/hand/arm0/hand/actual",
+  "field": "sy",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(LeftHandFlip, check) == 1",
+  "expr": "-sy('chara/handm1_0/hand/arm0/hand/actual')"
+ },
+ {
+  "path": "chara/handm1_0/hand/item/hand/actual",
+  "field": "y",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(LeftHandFlip, check) == 1",
+  "expr": "y('chara/handm1_0/hand/item/hand/actual') + 16 * sy('chara/handm1_0/hand/item/hand/actual')"
+ },
+ {
+  "path": "chara/handm1_0/hand/item/hand/actual",
+  "field": "sy",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(LeftHandFlip, check) == 1",
+  "expr": "-sy('chara/handm1_0/hand/item/hand/actual')"
+ },
+ {
+  "path": "chara",
+  "field": "slider:LeftArmFrame",
+  "when": [],
+  "stage": "sliders",
+  "expr": "round(slider(LeftArm2)) % 360",
+  "when_expr": "set(LeftArmFreeRotation, check) == 1"
+ },
+ {
+  "path": "chara/handm0_1/hand/arm2/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightUpperArmVisible, visible) && set(RightUpperArmVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm1_1/hand/arm1/arm1/arm1/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightArmVisible, visible) && set(RightArmVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm1_1/hand/arm0/hand/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightHandVisible, visible) && set(RightHandVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm1_1/hand/item/hand/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightHandVisible, visible) && set(RightHandVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm0_1/shoulder",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightShoulderVisible, visible) && set(RightShoulderVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm0_1/shoulder_back",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightShoulderVisible, visible) && set(RightShoulderVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi1/thigh/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightThighVisible, visible) && set(RightThighVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi1/shiri/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightShiriVisible, visible) && set(RightShiriVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi1/leg/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightLegVisible, visible) && set(RightLegVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi1/leg_huku/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightLegVisible, visible) && set(RightLegVisible, visible) == 0"
+ },
+ {
+  "path": "chara/ashi1/foot/actual",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(RightFootVisible, visible) && set(RightFootVisible, visible) == 0"
+ },
+ {
+  "path": "chara/handm1_1/hand/arm1/arm1/arm1/actual",
+  "field": "x",
+  "when": [],
+  "stage": "late",
+  "when_expr": "slider(RightArmFrame) >= 220",
+  "expr": "-x('chara/handm1_1/hand/arm1/arm1/arm1/actual')"
+ },
+ {
+  "path": "chara/handm1_1/hand/arm1/arm1/arm1/actual",
+  "field": "x",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(RightArmFlip, check) == 1",
+  "expr": "x('chara/handm1_1/hand/arm1/arm1/arm1/actual') + (slider(RightArmFrame) >= 220 ? 37.6 : -37.6) * sx('chara/handm1_1/hand/arm1/arm1/arm1/actual')"
+ },
+ {
+  "path": "chara/handm1_1/hand/arm1/arm1/arm1/actual",
+  "field": "sx",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(RightArmFlip, check) == 1",
+  "expr": "-sx('chara/handm1_1/hand/arm1/arm1/arm1/actual')"
+ },
+ {
+  "path": "chara/handm1_1/hand/arm0/hand/actual",
+  "field": "y",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(RightHandFlip, check) == 1",
+  "expr": "y('chara/handm1_1/hand/arm0/hand/actual') + 16 * sy('chara/handm1_1/hand/arm0/hand/actual')"
+ },
+ {
+  "path": "chara/handm1_1/hand/arm0/hand/actual",
+  "field": "sy",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(RightHandFlip, check) == 1",
+  "expr": "-sy('chara/handm1_1/hand/arm0/hand/actual')"
+ },
+ {
+  "path": "chara/handm1_1/hand/item/hand/actual",
+  "field": "y",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(RightHandFlip, check) == 1",
+  "expr": "y('chara/handm1_1/hand/item/hand/actual') + 16 * sy('chara/handm1_1/hand/item/hand/actual')"
+ },
+ {
+  "path": "chara/handm1_1/hand/item/hand/actual",
+  "field": "sy",
+  "when": [],
+  "stage": "late",
+  "when_expr": "set(RightHandFlip, check) == 1",
+  "expr": "-sy('chara/handm1_1/hand/item/hand/actual')"
+ },
+ {
+  "path": "chara",
+  "field": "slider:RightArmFrame",
+  "when": [],
+  "stage": "sliders",
+  "expr": "round(slider(RightArm2)) % 360",
+  "when_expr": "set(RightArmFreeRotation, check) == 1"
+ },
+ {
+  "path": "chara/head",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(HeadVisible, visible) && set(HeadVisible, visible) == 0"
+ },
+ {
+  "path": "chara/SideBurnMiddle",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(HeadVisible, visible) && set(HeadVisible, visible) == 0"
+ },
+ {
+  "path": "chara/HairBack",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(HeadVisible, visible) && set(HeadVisible, visible) == 0"
+ },
+ {
+  "path": "chara/HairUshiro",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(HeadVisible, visible) && set(HeadVisible, visible) == 0"
+ },
+ {
+  "path": "chara/HatBack",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(HeadVisible, visible) && set(HeadVisible, visible) == 0"
+ },
+ {
+  "path": "chara/mune/senNeck0",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(NeckVisible, visible) && set(NeckVisible, visible) == 0"
+ },
+ {
+  "path": "chara/mune/senNeck1",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(NeckVisible, visible) && set(NeckVisible, visible) == 0"
+ },
+ {
+  "path": "chara/mune/ue/kage0",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(NeckVisible, visible) && set(NeckVisible, visible) == 0"
+ },
+ {
+  "path": "chara/mune/ue/color0",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(NeckVisible, visible) && set(NeckVisible, visible) == 0"
+ },
+ {
+  "path": "chara/mune/ue/color1",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(NeckVisible, visible) && set(NeckVisible, visible) == 0"
+ },
+ {
+  "path": "chara/mune",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(UpperBodyVisible, visible) && set(UpperBodyVisible, visible) == 0"
+ },
+ {
+  "path": "chara/dou",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "has(LowerBodyVisible, visible) && set(LowerBodyVisible, visible) == 0"
+ },
+ {
+  "path": "chara/head/Megane/megane0/blend_color0_0",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "overlay == 1"
+ },
+ {
+  "path": "chara/head/Megane/megane0/blend_color0_1",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "overlay == 1"
+ },
+ {
+  "path": "chara/head/Megane/megane1/blend_color0_0",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "overlay == 1"
+ },
+ {
+  "path": "chara/head/Megane/megane1/blend_color0_1",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "late",
+  "when_expr": "overlay == 1"
+ }
+]

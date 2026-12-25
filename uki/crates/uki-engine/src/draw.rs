@@ -133,7 +133,7 @@ impl Engine {
         }
         let m = n.props.transform.then(parent);
         if let NodeKind::Shape(s) = n.kind {
-            if let Some(Some(sb)) = self.shape_bounds.get(s as usize) {
+            if let Some(Some(sb)) = self.shape(s).map(|x| x.bounds()).as_ref() {
                 for (x, y) in [(sb[0], sb[1]), (sb[2], sb[1]), (sb[0], sb[3]), (sb[2], sb[3])] {
                     let (px, py) = m.apply(x, y);
                     b[0] = b[0].min(px);
@@ -154,7 +154,7 @@ impl Engine {
         }
         let m = n.props.transform.then(parent);
         if let NodeKind::Shape(s) = n.kind {
-            if let Some(Some(sb)) = self.shape_bounds.get(s as usize) {
+            if let Some(Some(sb)) = self.shape(s).map(|x| x.bounds()).as_ref() {
                 for (x, y) in [(sb[0], sb[1]), (sb[2], sb[1]), (sb[0], sb[3]), (sb[2], sb[3])] {
                     let (px, py) = m.apply(x, y);
                     b[0] = b[0].min(px);
@@ -289,7 +289,7 @@ impl DrawCtx<'_> {
 
     /// Corners of a shape's bounds under `m`.
     fn grow_shape(&self, s: u32, m: &Affine, b: &mut Option<[f32; 4]>) {
-        if let Some(Some(sb)) = self.engine.shape_bounds.get(s as usize) {
+        if let Some(Some(sb)) = self.engine.shape(s).map(|x| x.bounds()).as_ref() {
             for (x, y) in [(sb[0], sb[1]), (sb[2], sb[1]), (sb[0], sb[3]), (sb[2], sb[3])] {
                 let (px, py) = m.apply(x, y);
                 grow(b, px, py);
@@ -353,7 +353,8 @@ impl DrawCtx<'_> {
                     return;
                 }
                 let i = s as usize;
-                if let (Some(art), Some(prep)) = (self.engine.pack.shapes.get(i), self.engine.prepared.get(i)) {
+                if let Some(sr) = self.engine.shape(i as u32) {
+                let (art, prep) = (sr.art(), sr.prep());
                     canvas.draw_prepared(art, prep, m, &NoColors, Some(tint), clip);
                 }
             }
@@ -442,7 +443,8 @@ impl DrawCtx<'_> {
         }
         if let NodeKind::Shape(s) = n.kind {
             let i = s as usize;
-            if let (Some(art), Some(prep)) = (self.engine.pack.shapes.get(i), self.engine.prepared.get(i)) {
+            if let Some(sr) = self.engine.shape(i as u32) {
+                let (art, prep) = (sr.art(), sr.prep());
                 canvas.add_to_mask(mask, art, prep, m);
             }
         }

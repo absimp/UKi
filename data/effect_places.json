@@ -1,0 +1,22 @@
+[
+ {"name": "Head", "label": "Head", "parent": "chara/head", "x": 0, "y": -625},
+ {"name": "BesideHead", "label": "Beside the head", "parent": "chara/Emotion", "x": -55, "y": -690},
+ {"name": "AboveHead", "label": "Above the head", "parent": "chara/Emotion", "x": 0, "y": -735},
+ {"name": "Eye", "label": "Eye", "parent": "chara/head/eye0", "other": "chara/head/eye1", "x": -22, "y": -606},
+ {"name": "Pupil", "label": "Pupil (moves with the look)", "parent": "chara/head/eye0/eyeball", "other": "chara/head/eye1/eyeball", "x": -22, "y": -606},
+ {"name": "UnderEye", "label": "Under the eye", "parent": "chara/head/eye0", "other": "chara/head/eye1", "x": -27, "y": -594},
+ {"name": "Brow", "label": "Eyebrow", "parent": "chara/head/eyebrow0", "other": "chara/head/eyebrow1", "x": -22, "y": -624},
+ {"name": "Mouth", "label": "Mouth", "parent": "chara/head/mouth", "x": 0, "y": -577},
+ {"name": "Bangs", "label": "Bangs", "parent": "chara/head/Bangs", "x": 0, "y": -640},
+ {"name": "BackHair", "label": "Back hair", "parent": "chara/HairBack/hairBack", "x": -50, "y": -570},
+ {"name": "SideLock", "label": "Side lock", "parent": "chara/head/SideBurnRight/SideBurn", "other": "chara/head/SideBurnLeft/SideBurn", "x": -38, "y": -575},
+ {"name": "Chest", "label": "Chest", "parent": "chara/mune", "x": 0, "y": -480},
+ {"name": "Torso", "label": "Torso", "parent": "chara/dou", "x": 0, "y": -410},
+ {"name": "UpperArm", "label": "Upper arm", "parent": "chara/handm0_0/hand", "other": "chara/handm0_1/hand", "x": -68, "y": -480},
+ {"name": "Forearm", "label": "Forearm", "parent": "chara/handm1_0/hand/arm1/arm1/arm1/actual", "other": "chara/handm1_1/hand/arm1/arm1/arm1/actual", "x": -76, "y": -390},
+ {"name": "Hand", "label": "Hand", "parent": "chara/handm1_0/hand/arm0/hand/actual", "other": "chara/handm1_1/hand/arm0/hand/actual", "x": -80, "y": -325},
+ {"name": "Thigh", "label": "Thigh", "parent": "chara/ashi0/thigh/actual", "other": "chara/ashi1/thigh/actual", "x": -30, "y": -290},
+ {"name": "LowerLeg", "label": "Lower leg", "parent": "chara/ashi0/leg/actual", "other": "chara/ashi1/leg/actual", "x": -25, "y": -150},
+ {"name": "Foot", "label": "Foot", "parent": "chara/ashi0/foot/actual", "other": "chara/ashi1/foot/actual", "x": -22, "y": -20},
+ {"name": "Figure", "label": "Whole figure", "parent": "chara", "x": 0, "y": -350}
+]

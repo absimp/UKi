@@ -23,9 +23,16 @@ animation frames with `threading.Thread`). See `example.py`.
 ```python
 engine.render_png(character, scale=0.5, focus=None, hide=None, padding=4, hide_nodes=None, canvas=None, alpha=None)
 engine.render_layers(character, scale=0.5, canvas=None, focus=None, layers=None)   # README "Layers"; png as bytes
-engine.render_svg(character, scale=0.5, canvas=None, focus=None)   # README "SVG"; text
+engine.render_svg(character, scale=0.5, canvas=None, focus=None, layers=None, seam_fix=None)   # README "SVG"; text
+engine.draw_list(character, scale=0.5)          # README "Draw lists"; dict of drawing commands
+engine.path_mesh(shape, path, stroke_width=0)   # a pack path as triangles
 engine.import_code(code)        # a Kisekae code -> Character
 engine.export_code(character)   # -> Kisekae code
+engine.outfit(character)        # what she wears; engine.wear(other, outfit, add=False) puts it on
+engine.save(character)          # PNG bytes that engine.open(path or bytes) reads back; README "Saving characters..."
 engine.info          # tabs, sliders, accessory families
+gpu = uki.Gpu.open(engine)                   # graphics card (desktop); None without one
+gpu.render_rgba(character, scale=0.5)        # as engine.render_rgba, drawn on the card
+layers = gpu.layers(character); layers.mix({"Jacket": 0.3})   # keep layers, redraw with item opacities
 engine.tab("Hair")   # one tab's description
 ```

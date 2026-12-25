@@ -1,0 +1,22 @@
+[
+ {"name": "EyeOption", "bits": [
+  {"label": "Eye shine", "frame": ["EyeOption0Frame", 12, 12]},
+  {"label": "Tears", "frame": ["EyeOption1Frame", 12, 12]},
+  {"label": "Swirl eyes"},
+  {"label": "Heart eyes"},
+  {"label": "Breath", "frame": ["EyeOption4Frame", 47, 22]},
+  {"label": "Star eyes"}
+ ]},
+ {"name": "EmotionOption", "flip": true, "bits": [
+  {"label": "Sweat drop", "frame": ["EmotionOption0Frame", 6, 6]},
+  {"label": "Anger mark", "frame": ["EmotionOption1Frame", 6, 6]},
+  {"label": "Surprise", "frame": ["EmotionOption2Frame", 3, 3]},
+  {"label": "Notice", "frame": ["EmotionOption3Frame", 3, 3]},
+  {"label": "Excited", "frame": ["EmotionOption4Frame", 10, 10]},
+  {"label": "Nervous sweat", "frame": ["EmotionOption5Frame", 6, 6]},
+  {"label": "Gloom lines", "frame": ["EmotionOption6Frame", 6, 6]},
+  {"label": "Bubbles", "frame": ["EmotionOption7Frame", 16, 16]},
+  {"label": "Sparkles", "frame": ["EmotionOption8Frame", 13, 13]},
+  {"label": "Soft glow", "frame": ["EmotionOption9Frame", 14, 14]}
+ ]}
+]

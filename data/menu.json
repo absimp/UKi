@@ -26,28 +26,28 @@
   ],
   "labels": [
    [
-    "Right Shoulder",
-    "Right Elbow",
-    "Right Hand Shape",
-    "Right Hand Rotation",
-    "Link"
+    "Right shoulder",
+    "Right elbow",
+    "Right hand shape",
+    "Right hand rotation",
+    "Left arm follows right"
    ],
    [
-    "Left Shoulder",
-    "Left Elbow",
-    "Left Hand Shape",
-    "Left Hand Rotation"
+    "Left shoulder",
+    "Left elbow",
+    "Left hand shape",
+    "Left hand rotation"
    ],
    [
-    "Right Prop",
-    "Link",
-    "Left Prop"
+    "Right hand item",
+    "Left follows right",
+    "Left hand item"
    ]
   ],
   "links": [
    {
     "name": "LinkHand",
-    "label": "Link",
+    "label": "Left arm follows right",
     "pairs": [
      [
       "LeftArm",
@@ -69,13 +69,24 @@
    },
    {
     "name": "LinkItem",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "Item0",
       "Item1"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Right arm"
+   },
+   {
+    "title": "Left arm"
+   },
+   {
+    "title": "Held items"
    }
   ]
  },
@@ -88,42 +99,57 @@
    [
     "Ashi",
     "LinkAshi",
-    "Ashi2",
-    "Head",
-    "Rmove"
+    "Ashi2"
    ],
    [
-    "Xmove",
+    "Head"
+   ],
+   [
+    "Rmove",
     "Ymove",
+    "Xmove",
     "BodyYMove",
     "Jump"
    ]
   ],
   "labels": [
    [
-    "Right Leg",
-    "Link",
-    "Left Leg",
-    "Rotation",
-    "Rotation"
+    "Right leg pose",
+    "Left leg follows right",
+    "Left leg pose"
    ],
    [
-    "X",
-    "Y",
-    "Body Y",
-    "Height"
+    "Head rotation"
+   ],
+   [
+    "Body rotation",
+    "Character size (near / far)",
+    "Character X",
+    "Character Y",
+    "Jump height"
    ]
   ],
   "links": [
    {
     "name": "LinkAshi",
-    "label": "Link",
+    "label": "Left leg follows right",
     "pairs": [
      [
       "Ashi",
       "Ashi2"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Leg pose"
+   },
+   {
+    "title": "Head"
+   },
+   {
+    "title": "Whole body"
    }
   ]
  },
@@ -137,47 +163,47 @@
     "BodySize",
     "BodyHeight",
     "LinkBodyHeight",
-    "AshiHeight"
+    "AshiHeight",
+    "douHeight"
    ],
    [
-    "AshiWidth",
-    "HandWidth",
     "BodyWidth",
     "ShoulderWidth",
-    "HipWidth"
+    "HipWidth",
+    "HandWidth",
+    "AshiWidth"
    ],
    [
-    "Heso",
     "Waist",
     "WaistAlpha",
-    "douHeight"
+    "Heso"
    ]
   ],
   "labels": [
    [
-    "Scale",
-    "Height",
-    "Link",
-    "Leg Length"
+    "Body scale",
+    "Body height",
+    "Leg length follows height",
+    "Leg length",
+    "Torso height"
    ],
    [
-    "Leg Width",
-    "Arm Width",
-    "Torso Width",
-    "Shoulder Width",
-    "Hip Width"
+    "Torso width",
+    "Shoulder width",
+    "Hip width",
+    "Arm width",
+    "Leg width"
    ],
    [
-    "Belly Button",
-    "Body Shape",
-    "Muscle Definition",
-    "Torso Height"
+    "Belly shape",
+    "Muscle definition",
+    "Belly button"
    ]
   ],
   "links": [
    {
     "name": "LinkBodyHeight",
-    "label": "Link",
+    "label": "Leg length follows height",
     "pairs": [
      [
       "BodyHeight",
@@ -185,190 +211,227 @@
      ]
     ]
    }
+  ],
+  "sections": [
+   {
+    "title": "Height and size"
+   },
+   {
+    "title": "Widths"
+   },
+   {
+    "title": "Belly"
+   }
   ]
  },
  {
   "name": "ArmHeight",
-  "label": "Arms",
+  "label": "Arm shape",
   "color": "EC2F5E",
   "row": 1,
   "rows": [
    [
     "LeftUpperArmScaleX",
-    "LeftUpperArmOffsetX",
     "LeftUpperArmScaleY",
+    "LeftUpperArmOffsetX",
     "LeftUpperArmOffsetY"
    ],
    [
     "RightUpperArmScaleX",
-    "RightUpperArmOffsetX",
     "RightUpperArmScaleY",
+    "RightUpperArmOffsetX",
     "RightUpperArmOffsetY"
    ],
    [
     "LeftArmScaleX",
-    "LeftArmOffsetX",
     "LeftArmScaleY",
+    "LeftArmOffsetX",
     "LeftArmOffsetY"
    ],
    [
     "RightArmScaleX",
-    "RightArmOffsetX",
     "RightArmScaleY",
+    "RightArmOffsetX",
     "RightArmOffsetY"
    ],
    [
     "LeftHandScaleX",
-    "LeftHandOffsetX",
     "LeftHandScaleY",
+    "LeftHandOffsetX",
     "LeftHandOffsetY"
    ],
    [
     "RightHandScaleX",
-    "RightHandOffsetX",
     "RightHandScaleY",
+    "RightHandOffsetX",
     "RightHandOffsetY"
    ]
   ],
   "labels": [
    [
-    "Left Upper Arm Scale X",
-    "Left Upper Arm Offset X",
-    "Left Upper Arm Scale Y",
-    "Left Upper Arm Offset Y"
+    "Right upper arm scale X",
+    "Right upper arm scale Y",
+    "Right upper arm offset X",
+    "Right upper arm offset Y"
    ],
    [
-    "Right Upper Arm Scale X",
-    "Right Upper Arm Offset X",
-    "Right Upper Arm Scale Y",
-    "Right Upper Arm Offset Y"
+    "Left upper arm scale X",
+    "Left upper arm scale Y",
+    "Left upper arm offset X",
+    "Left upper arm offset Y"
    ],
    [
-    "Left Arm Scale X",
-    "Left Arm Offset X",
-    "Left Arm Scale Y",
-    "Left Arm Offset Y"
+    "Right forearm scale X",
+    "Right forearm scale Y",
+    "Right forearm offset X",
+    "Right forearm offset Y"
    ],
    [
-    "Right Arm Scale X",
-    "Right Arm Offset X",
-    "Right Arm Scale Y",
-    "Right Arm Offset Y"
+    "Left forearm scale X",
+    "Left forearm scale Y",
+    "Left forearm offset X",
+    "Left forearm offset Y"
    ],
    [
-    "Left Hand Scale X",
-    "Left Hand Offset X",
-    "Left Hand Scale Y",
-    "Left Hand Offset Y"
+    "Right hand scale X",
+    "Right hand scale Y",
+    "Right hand offset X",
+    "Right hand offset Y"
    ],
    [
-    "Right Hand Scale X",
-    "Right Hand Offset X",
-    "Right Hand Scale Y",
-    "Right Hand Offset Y"
+    "Left hand scale X",
+    "Left hand scale Y",
+    "Left hand offset X",
+    "Left hand offset Y"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Right upper arm",
+    "tab": "Upper arms"
+   },
+   {
+    "title": "Left upper arm",
+    "tab": "Upper arms"
+   },
+   {
+    "title": "Right forearm",
+    "tab": "Forearms"
+   },
+   {
+    "title": "Left forearm",
+    "tab": "Forearms"
+   },
+   {
+    "title": "Right hand",
+    "tab": "Hands"
+   },
+   {
+    "title": "Left hand",
+    "tab": "Hands"
+   }
+  ]
  },
  {
   "name": "LegHeight",
-  "label": "Legs",
+  "label": "Leg shape",
   "color": "EC2F5E",
   "row": 1,
   "rows": [
    [
     "LeftThighRotation",
     "LeftThighScaleX",
-    "LeftThighOffsetX",
     "LeftThighScaleY",
-    "LeftThighOffsetY"
+    "LeftThighOffsetX",
+    "LeftThighOffsetY",
+    "LinkThighSettings"
    ],
    [
     "RightThighRotation",
     "RightThighScaleX",
-    "RightThighOffsetX",
     "RightThighScaleY",
+    "RightThighOffsetX",
     "RightThighOffsetY"
    ],
    [
     "LeftLegRotation",
     "LeftLegScaleX",
-    "LeftLegOffsetX",
     "LeftLegScaleY",
-    "LeftLegOffsetY",
-    "LinkThighSettings"
+    "LeftLegOffsetX",
+    "LeftLegOffsetY"
    ],
    [
     "RightLegRotation",
     "RightLegScaleX",
-    "RightLegOffsetX",
     "RightLegScaleY",
+    "RightLegOffsetX",
     "RightLegOffsetY"
    ],
    [
     "LeftFootRotation",
     "LeftFootScaleX",
-    "LeftFootOffsetX",
     "LeftFootScaleY",
+    "LeftFootOffsetX",
     "LeftFootOffsetY"
    ],
    [
     "RightFootRotation",
     "RightFootScaleX",
-    "RightFootOffsetX",
     "RightFootScaleY",
+    "RightFootOffsetX",
     "RightFootOffsetY"
    ]
   ],
   "labels": [
    [
-    "Left Thigh Rotation",
-    "Left Thigh Scale X",
-    "Left Thigh Offset X",
-    "Left Thigh Scale Y",
-    "Left Thigh Offset Y"
+    "Right thigh rotation",
+    "Right thigh scale X",
+    "Right thigh scale Y",
+    "Right thigh offset X",
+    "Right thigh offset Y",
+    "Left thigh follows right"
    ],
    [
-    "Right Thigh Rotation",
-    "Right Thigh Scale X",
-    "Right Thigh Offset X",
-    "Right Thigh Scale Y",
-    "Right Thigh Offset Y"
+    "Left thigh rotation",
+    "Left thigh scale X",
+    "Left thigh scale Y",
+    "Left thigh offset X",
+    "Left thigh offset Y"
    ],
    [
-    "Left Leg Rotation",
-    "Left Leg Scale X",
-    "Left Leg Offset X",
-    "Left Leg Scale Y",
-    "Left Leg Offset Y",
-    "Link"
+    "Right lower leg rotation",
+    "Right lower leg scale X",
+    "Right lower leg scale Y",
+    "Right lower leg offset X",
+    "Right lower leg offset Y"
    ],
    [
-    "Right Leg Rotation",
-    "Right Leg Scale X",
-    "Right Leg Offset X",
-    "Right Leg Scale Y",
-    "Right Leg Offset Y"
+    "Left lower leg rotation",
+    "Left lower leg scale X",
+    "Left lower leg scale Y",
+    "Left lower leg offset X",
+    "Left lower leg offset Y"
    ],
    [
-    "Left Foot Rotation",
-    "Left Foot Scale X",
-    "Left Foot Offset X",
-    "Left Foot Scale Y",
-    "Left Foot Offset Y"
+    "Right foot rotation",
+    "Right foot scale X",
+    "Right foot scale Y",
+    "Right foot offset X",
+    "Right foot offset Y"
    ],
    [
-    "Right Foot Rotation",
-    "Right Foot Scale X",
-    "Right Foot Offset X",
-    "Right Foot Scale Y",
-    "Right Foot Offset Y"
+    "Left foot rotation",
+    "Left foot scale X",
+    "Left foot scale Y",
+    "Left foot offset X",
+    "Left foot offset Y"
    ]
   ],
   "links": [
    {
     "name": "LinkThighSettings",
-    "label": "Link",
+    "label": "Left thigh follows right",
     "pairs": [
      [
       "LeftThighRotation",
@@ -392,6 +455,32 @@
      ]
     ]
    }
+  ],
+  "sections": [
+   {
+    "title": "Right thigh",
+    "tab": "Thighs"
+   },
+   {
+    "title": "Left thigh",
+    "tab": "Thighs"
+   },
+   {
+    "title": "Right lower leg",
+    "tab": "Lower legs"
+   },
+   {
+    "title": "Left lower leg",
+    "tab": "Lower legs"
+   },
+   {
+    "title": "Right foot",
+    "tab": "Feet"
+   },
+   {
+    "title": "Left foot",
+    "tab": "Feet"
+   }
   ]
  },
  {
@@ -401,11 +490,10 @@
   "row": 1,
   "rows": [
    [
-    "Body",
-    "Hiyake",
-    "Hoho",
-    "HeadScale",
-    "NeckHeight"
+    "Body"
+   ],
+   [
+    "Hiyake"
    ],
    [
     "Contour",
@@ -413,35 +501,100 @@
     "ContourHeight"
    ],
    [
-    "Breast",
+    "Hoho"
+   ],
+   [
+    "HeadScale",
+    "NeckHeight"
+   ],
+   [
+    "Breast"
+   ],
+   [
     "Nipple",
     "NippleSize",
     "NippleHeight",
     "NippleWidth"
+   ],
+   [
+    "BreastLeft",
+    "BreastRight",
+    "NippleLeft",
+    "NippleRight",
+    "BreastSway"
    ]
   ],
   "labels": [
    [
-    "Skin",
-    "Tan",
-    "Cheeks",
-    "Head Scale",
-    "Neck Length"
+    "Skin"
    ],
    [
-    "Face Shape",
-    "Face Width",
-    "Face Length"
+    "Tan"
    ],
    [
-    "Breasts",
+    "Face shape",
+    "Face width",
+    "Face length"
+   ],
+   [
+    "Cheeks"
+   ],
+   [
+    "Head scale",
+    "Neck length"
+   ],
+   [
+    "Breast size"
+   ],
+   [
     "Nipples",
-    "Size",
-    "X Offset",
-    "Y Offset"
+    "Nipple size",
+    "Nipple offset Y",
+    "Nipple offset X"
+   ],
+   [
+    "Right breast position",
+    "Left breast position",
+    "Right nipple position",
+    "Left nipple position",
+    "Sway step (automatic pose)"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Skin",
+    "tab": "Skin"
+   },
+   {
+    "title": "Tan",
+    "tab": "Skin"
+   },
+   {
+    "title": "Face shape",
+    "tab": "Face & head"
+   },
+   {
+    "title": "Cheeks",
+    "tab": "Face & head"
+   },
+   {
+    "title": "Head and neck",
+    "tab": "Face & head"
+   },
+   {
+    "title": "Breasts",
+    "tab": "Chest"
+   },
+   {
+    "title": "Nipples",
+    "tab": "Chest"
+   },
+   {
+    "title": "Chest pose",
+    "tab": "Chest"
+   }
+  ]
  },
  {
   "name": "Tin",
@@ -451,9 +604,12 @@
   "rows": [
    [
     "Tin",
-    "TinEx",
     "TinKawa",
     "TinSize"
+   ],
+   [
+    "TinSwing",
+    "TinEx"
    ],
    [
     "TinScaleX",
@@ -462,12 +618,13 @@
     "TinOffsetY"
    ],
    [
-    "TinSwing",
     "Tama",
     "TamaSize"
    ],
    [
-    "s",
+    "s"
+   ],
+   [
     "UnderHair",
     "UnderHairAlpha"
    ]
@@ -475,28 +632,60 @@
   "labels": [
    [
     "Penis",
-    "Erection Size",
     "Foreskin",
-    "Scale"
+    "Penis scale"
    ],
    [
-    "Penis Scale X",
-    "Penis Scale Y",
-    "Penis Offset X",
-    "Penis Offset Y"
+    "Penis angle",
+    "Erection size"
    ],
    [
-    "Angle",
+    "Penis scale X",
+    "Penis scale Y",
+    "Penis offset X",
+    "Penis offset Y"
+   ],
+   [
     "Balls",
-    "Scale"
+    "Balls scale"
    ],
    [
-    "Vagina",
-    "Pubic Hair",
-    "Opacity"
+    "Vagina"
+   ],
+   [
+    "Pubic hair",
+    "Pubic hair opacity"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Penis",
+    "tab": "Penis & balls"
+   },
+   {
+    "title": "Penis angle and erection",
+    "tab": "Penis & balls",
+    "item": "Tin"
+   },
+   {
+    "title": "Penis size and place",
+    "tab": "Penis & balls",
+    "item": "Tin"
+   },
+   {
+    "title": "Balls",
+    "tab": "Penis & balls"
+   },
+   {
+    "title": "Vagina",
+    "tab": "Vagina & hair"
+   },
+   {
+    "title": "Pubic hair",
+    "tab": "Vagina & hair"
+   }
+  ]
  },
  {
   "name": "Hair",
@@ -505,7 +694,9 @@
   "row": 2,
   "rows": [
    [
-    "Hair",
+    "Hair"
+   ],
+   [
     "Bangs",
     "Bangs_Height"
    ],
@@ -529,32 +720,34 @@
   ],
   "labels": [
    [
-    "Main Hair",
+    "Main hair"
+   ],
+   [
     "Bangs",
-    "Height"
+    "Bangs length"
    ],
    [
-    "Back Hair",
-    "Length",
-    "X Scale",
-    "Y Scale"
+    "Back hair",
+    "Back hair length",
+    "Back hair width",
+    "Back hair height"
    ],
    [
-    "Right Side",
-    "Length",
-    "X Offset",
-    "Link"
+    "Right side lock",
+    "Right side lock length",
+    "Right side lock offset X",
+    "Left side lock follows right"
    ],
    [
-    "Left Side",
-    "Length",
-    "X Offset"
+    "Left side lock",
+    "Left side lock length",
+    "Left side lock offset X"
    ]
   ],
   "links": [
    {
     "name": "LinkSideBurn",
-    "label": "Link",
+    "label": "Left side lock follows right",
     "pairs": [
      [
       "SideBurnLeft",
@@ -570,6 +763,23 @@
      ]
     ]
    }
+  ],
+  "sections": [
+   {
+    "title": "Main hair"
+   },
+   {
+    "title": "Bangs"
+   },
+   {
+    "title": "Back hair"
+   },
+   {
+    "title": "Right side lock"
+   },
+   {
+    "title": "Left side lock"
+   }
   ]
  },
  {
@@ -579,43 +789,68 @@
   "row": 2,
   "rows": [
    [
-    "HairEx",
-    "HairExAlpha"
+    "HairEx"
    ],
    [
     "HairExScaleX",
-    "HairExScaleY",
-    "HairExX",
-    "HairExY"
+    "HairExScaleY"
    ],
    [
-    "HairExScaleB",
     "HairExRotation",
     "HairExRotationPlus",
+    "HairExScaleB"
+   ],
+   [
+    "HairExX",
+    "HairExY",
     "HairExFineX",
     "HairExFineY"
+   ],
+   [
+    "HairExAlpha"
    ]
   ],
   "labels": [
    [
-    "Hairpiece",
-    "Alpha"
+    "Hairpiece"
    ],
    [
-    "Scale X",
-    "Scale Y",
-    "X",
-    "Y"
+    "Hairpiece scale X",
+    "Hairpiece scale Y"
    ],
    [
-    "Scale B",
-    "Rotation",
-    "Rotation Plus",
-    "Fine X",
-    "Fine Y"
+    "Hairpiece rotation",
+    "Hairpiece rotation before scaling",
+    "Hairpiece skew"
+   ],
+   [
+    "Hairpiece X",
+    "Hairpiece Y",
+    "Hairpiece fine X",
+    "Hairpiece fine Y"
+   ],
+   [
+    "Hairpiece opacity"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Hairpieces"
+   },
+   {
+    "title": "Hairpiece size"
+   },
+   {
+    "title": "Hairpiece turn and skew"
+   },
+   {
+    "title": "Hairpiece place"
+   },
+   {
+    "title": "Hairpiece opacity"
+   }
+  ]
  },
  {
   "name": "Eye",
@@ -625,13 +860,15 @@
   "rows": [
    [
     "Eye",
-    "EyeX",
-    "EyeY",
-    "EyeScaleX",
-    "EyeScaleY"
+    "EyeRotation"
    ],
    [
-    "EyeRotation",
+    "EyeScaleX",
+    "EyeScaleY",
+    "EyeX",
+    "EyeY"
+   ],
+   [
     "Eyelib",
     "Eyelash",
     "Lowerlash"
@@ -639,51 +876,57 @@
    [
     "EyeballLeft",
     "LinkEyeball",
-    "EyeballRight",
-    "EyeballScale",
-    "LinkEyeballScale",
-    "EyeballScaleY"
+    "EyeballRight"
    ],
    [
+    "EyeballScale",
+    "LinkEyeballScale",
+    "EyeballScaleY",
     "EyeballX",
-    "EyeballY",
+    "EyeballY"
+   ],
+   [
     "EyeballLight",
     "EyeballLightRotation"
    ]
   ],
   "labels": [
    [
-    "Eyes",
-    "X Offset",
-    "Y Offset",
-    "Width",
-    "Height"
+    "Eye shape",
+    "Eye rotation"
    ],
    [
-    "Rotation",
+    "Eye width",
+    "Eye height",
+    "Eye offset X",
+    "Eye offset Y"
+   ],
+   [
     "Eyelids",
-    "Eyelash",
-    "Eyelid Bottom"
+    "Eyelashes",
+    "Lower lashes"
    ],
    [
-    "Iris",
-    "Link",
-    "Left Shape",
-    "Width",
-    "Link",
-    "Height"
+    "Right iris",
+    "Left iris follows right",
+    "Left iris"
    ],
    [
-    "X Offset",
-    "Y Offset",
-    "Pupil",
-    "Rotation"
+    "Iris width",
+    "Iris height follows width",
+    "Iris height",
+    "Iris offset X",
+    "Iris offset Y"
+   ],
+   [
+    "Eye highlight",
+    "Eye highlight rotation"
    ]
   ],
   "links": [
    {
     "name": "LinkEyeball",
-    "label": "Link",
+    "label": "Left iris follows right",
     "pairs": [
      [
       "EyeballLeft",
@@ -693,7 +936,7 @@
    },
    {
     "name": "LinkEyeballScale",
-    "label": "Link",
+    "label": "Iris height follows width",
     "pairs": [
      [
       "EyeballScale",
@@ -701,11 +944,37 @@
      ]
     ]
    }
+  ],
+  "sections": [
+   {
+    "title": "Eyes",
+    "tab": "Eyes"
+   },
+   {
+    "title": "Eye size and place",
+    "tab": "Eyes"
+   },
+   {
+    "title": "Eyelids and lashes",
+    "tab": "Eyes"
+   },
+   {
+    "title": "Irises",
+    "tab": "Irises"
+   },
+   {
+    "title": "Iris size and place",
+    "tab": "Irises"
+   },
+   {
+    "title": "Eye highlight",
+    "tab": "Irises"
+   }
   ]
  },
  {
   "name": "Eyebrow",
-  "label": "Eyebrows & mouth",
+  "label": "Brows, nose & ears",
   "color": "339900",
   "row": 2,
   "rows": [
@@ -714,10 +983,6 @@
     "EyebrowRotation",
     "EyebrowY",
     "EyebrowX"
-   ],
-   [
-    "MouthScale",
-    "MouthY"
    ],
    [
     "Nose",
@@ -745,41 +1010,37 @@
   "labels": [
    [
     "Eyebrows",
-    "Eyebrow Rotation",
-    "Height",
-    "Eyebrow X"
-   ],
-   [
-    "Width",
-    "Height"
+    "Eyebrow rotation",
+    "Eyebrow height",
+    "Eyebrow offset X"
    ],
    [
     "Nose",
-    "X Scale",
-    "Link",
-    "Y Scale",
-    "Height"
+    "Nose scale X",
+    "Nose scale Y follows X",
+    "Nose scale Y",
+    "Nose height"
    ],
    [
-    "Nose Hilite",
-    "Opacity",
-    "X Scale",
-    "Link",
-    "Y Scale",
-    "Height"
+    "Nose highlight",
+    "Nose highlight opacity",
+    "Nose highlight scale X",
+    "Highlight scale Y follows X",
+    "Nose highlight scale Y",
+    "Nose highlight height"
    ],
    [
-    "Ear",
-    "Scale X",
-    "Rotation",
-    "Offset X",
-    "Offset Y"
+    "Ears",
+    "Ear scale",
+    "Ear rotation",
+    "Ear offset X",
+    "Ear offset Y"
    ]
   ],
   "links": [
    {
     "name": "LinkNoseScale",
-    "label": "Link",
+    "label": "Nose scale Y follows X",
     "pairs": [
      [
       "NoseScaleX",
@@ -789,13 +1050,27 @@
    },
    {
     "name": "LinkNoseShadowScale",
-    "label": "Link",
+    "label": "Highlight scale Y follows X",
     "pairs": [
      [
       "NoseShadowScaleX",
       "NoseShadowScaleY"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Eyebrows"
+   },
+   {
+    "title": "Nose"
+   },
+   {
+    "title": "Nose highlight"
+   },
+   {
+    "title": "Ears"
    }
   ]
  },
@@ -806,41 +1081,66 @@
   "row": 2,
   "rows": [
    [
-    "Mark",
-    "MarkAlpha"
+    "Mark"
    ],
    [
     "MarkScaleX",
-    "MarkScaleY",
-    "MarkScaleB",
-    "MarkRotation"
+    "MarkScaleY"
+   ],
+   [
+    "MarkRotation",
+    "MarkScaleB"
    ],
    [
     "MarkX",
     "MarkY",
     "MarkFineX",
     "MarkFineY"
+   ],
+   [
+    "MarkAlpha"
    ]
   ],
   "labels": [
    [
-    "Mark",
-    "Alpha"
+    "Mark"
    ],
    [
-    "Scale X",
-    "Scale Y",
-    "Scale B",
-    "Rotation"
+    "Mark scale X",
+    "Mark scale Y"
    ],
    [
-    "X",
-    "Y",
-    "Fine X",
-    "Fine Y"
+    "Mark rotation",
+    "Mark skew"
+   ],
+   [
+    "Mark X",
+    "Mark Y",
+    "Mark fine X",
+    "Mark fine Y"
+   ],
+   [
+    "Mark opacity"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Marks"
+   },
+   {
+    "title": "Mark size"
+   },
+   {
+    "title": "Mark turn and skew"
+   },
+   {
+    "title": "Mark place"
+   },
+   {
+    "title": "Mark opacity"
+   }
+  ]
  },
  {
   "name": "Mimi",
@@ -849,7 +1149,9 @@
   "row": 2,
   "rows": [
    [
-    "Mimi",
+    "Mimi"
+   ],
+   [
     "Tail",
     "TailScale"
    ],
@@ -866,22 +1168,38 @@
   ],
   "labels": [
    [
-    "Animal Ears",
+    "Animal ears"
+   ],
+   [
     "Tail",
-    "Scale"
+    "Tail scale"
    ],
    [
     "Wings",
-    "Scale X",
-    "Offset Y"
+    "Wing scale",
+    "Wing offset Y"
    ],
    [
     "Horns",
-    "Scale",
-    "Offset X"
+    "Horn scale",
+    "Horn offset Y"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Animal ears"
+   },
+   {
+    "title": "Tail"
+   },
+   {
+    "title": "Wings"
+   },
+   {
+    "title": "Horns"
+   }
+  ]
  },
  {
   "name": "Heart",
@@ -914,39 +1232,75 @@
     "Breath"
    ],
    [
-    "Special Eyes",
-    "Scale X",
-    "Offset X",
-    "Offset Y"
+    "Special eyes",
+    "Special eyes scale",
+    "Special eyes offset X",
+    "Special eyes offset Y"
    ],
    [
     "Blush",
     "Anger"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Animation only"
+   },
+   {
+    "title": "Special eyes"
+   },
+   {
+    "title": "Blush and anger"
+   }
+  ]
+ },
+ {
+  "name": "AnimatedEffects",
+  "label": "Effects",
+  "color": "3399CC",
+  "row": 2,
+  "rows": [
+   [
+    "Effects"
+   ]
+  ],
+  "labels": [
+   [
+    ""
+   ]
+  ],
+  "sections": [
+   {
+    "title": "Effects"
+   }
+  ]
  },
  {
   "name": "Emotion",
-  "label": "Expression",
+  "label": "Expression (eyes & brows)",
   "color": "3399CC",
   "row": 2,
   "rows": [
    [
     "EmotionEyeLeft",
     "LinkEmotionEye",
-    "EmotionEyeRight",
-    "EyeballWidth",
-    "LinkEyeballWidth",
-    "EyeballWidthRight"
+    "EmotionEyeRight"
    ],
    [
     "EyeballXMove",
     "LinkEyeballXMove",
-    "EyeballXMoveRight",
+    "EyeballXMoveRight"
+   ],
+   [
     "EyeballYMove",
     "LinkEyeballYMove",
     "EyeballYMoveRight"
+   ],
+   [
+    "EyeballWidth",
+    "LinkEyeballWidth",
+    "EyeballWidthRight"
    ],
    [
     "EmotionEyebrowLeft",
@@ -961,68 +1315,48 @@
     "EyebrowMoveRight",
     "EyebrowMoveHorizontalRight",
     "ESituation"
-   ],
-   [
-    "EmotionMouth",
-    "MouthWidth",
-    "LinkMouthWidth",
-    "MouthHeight",
-    "MouthSen"
-   ],
-   [
-    "MouthRotation",
-    "MouthXMove",
-    "MouthYMove"
    ]
   ],
   "labels": [
    [
-    "Right Eye",
-    "Link",
-    "Left Eye",
-    "Left Pupil Size",
-    "Link",
-    "Right Pupil Size"
+    "Right eye expression",
+    "Left eye follows right",
+    "Left eye expression"
    ],
    [
-    "Left Horizontal",
-    "Link",
-    "Right Horizontal",
-    "Left Vertical",
-    "Link",
-    "Right Vertical"
+    "Right eye look X",
+    "Left eye follows right",
+    "Left eye look X"
    ],
    [
-    "Expression Brow",
-    "Right Angle",
-    "Right Height",
-    "Eyebrow Move Horizontal Left",
-    "Link"
+    "Right eye look Y",
+    "Left eye follows right",
+    "Left eye look Y"
    ],
    [
-    "Left Shape",
-    "Left Angle",
-    "Left Height",
-    "Eyebrow Move Horizontal Right",
+    "Right pupil size",
+    "Left pupil follows right",
+    "Left pupil size"
+   ],
+   [
+    "Right brow expression",
+    "Right brow angle",
+    "Right brow height",
+    "Right brow offset X",
+    "Left brow follows right"
+   ],
+   [
+    "Left brow expression",
+    "Left brow angle",
+    "Left brow height",
+    "Left brow offset X",
     "Situation"
-   ],
-   [
-    "Expression Mouth",
-    "Width",
-    "Link",
-    "Height",
-    "Outline"
-   ],
-   [
-    "Rotation",
-    "Offset Y",
-    "Offset X"
    ]
   ],
   "links": [
    {
     "name": "LinkEmotionEye",
-    "label": "Link",
+    "label": "Left eye follows right",
     "pairs": [
      [
       "EmotionEyeLeft",
@@ -1032,7 +1366,7 @@
    },
    {
     "name": "LinkEyeballWidth",
-    "label": "Link",
+    "label": "Left pupil follows right",
     "pairs": [
      [
       "EyeballWidth",
@@ -1042,7 +1376,7 @@
    },
    {
     "name": "LinkEyeballXMove",
-    "label": "Link",
+    "label": "Left eye follows right",
     "pairs": [
      [
       "EyeballXMove",
@@ -1052,7 +1386,7 @@
    },
    {
     "name": "LinkEyeballYMove",
-    "label": "Link",
+    "label": "Left eye follows right",
     "pairs": [
      [
       "EyeballYMove",
@@ -1062,7 +1396,7 @@
    },
    {
     "name": "LinkEmotionEyebrow",
-    "label": "Link",
+    "label": "Left brow follows right",
     "pairs": [
      [
       "EmotionEyebrowLeft",
@@ -1081,10 +1415,80 @@
       "EyebrowMoveHorizontalRight"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Eye opening",
+    "tab": "Eyes"
    },
    {
+    "title": "Look left / right",
+    "tab": "Eyes"
+   },
+   {
+    "title": "Look up / down",
+    "tab": "Eyes"
+   },
+   {
+    "title": "Pupil size",
+    "tab": "Eyes"
+   },
+   {
+    "title": "Right eyebrow",
+    "tab": "Eyebrows"
+   },
+   {
+    "title": "Left eyebrow",
+    "tab": "Eyebrows"
+   }
+  ]
+ },
+ {
+  "name": "Mouth",
+  "label": "Mouth",
+  "color": "3399CC",
+  "row": 2,
+  "rows": [
+   [
+    "EmotionMouth",
+    "MouthSen"
+   ],
+   [
+    "MouthScale",
+    "MouthY"
+   ],
+   [
+    "MouthWidth",
+    "LinkMouthWidth",
+    "MouthHeight",
+    "MouthRotation",
+    "MouthXMove",
+    "MouthYMove"
+   ]
+  ],
+  "labels": [
+   [
+    "Mouth shape",
+    "Mouth line"
+   ],
+   [
+    "Mouth size",
+    "Mouth height"
+   ],
+   [
+    "Mouth open width",
+    "Open height follows width",
+    "Mouth open height",
+    "Mouth turn",
+    "Mouth move X",
+    "Mouth move Y"
+   ]
+  ],
+  "links": [
+   {
     "name": "LinkMouthWidth",
-    "label": "Link",
+    "label": "Open height follows width",
     "pairs": [
      [
       "MouthWidth",
@@ -1092,30 +1496,18 @@
      ]
     ]
    }
+  ],
+  "sections": [
+   {
+    "title": "Mouth shape"
+   },
+   {
+    "title": "Mouth size and place"
+   },
+   {
+    "title": "Mouth opening"
+   }
   ]
- },
- {
-  "name": "Hand",
-  "label": "Hands",
-  "color": "3399CC",
-  "row": 2,
-  "rows": [
-   [
-    "BreastLeft",
-    "BreastRight",
-    "NippleLeft",
-    "NippleRight"
-   ]
-  ],
-  "labels": [
-   [
-    "Breast Position",
-    "Left Breast",
-    "Right Nipple",
-    "Left Nipple"
-   ]
-  ],
-  "links": []
  },
  {
   "name": "Seihuku",
@@ -1124,56 +1516,72 @@
   "row": 3,
   "rows": [
    [
-    "Seihuku",
+    "Seihuku"
+   ],
+   [
     "SeihukuLeftArm",
     "LinkSeihukuArm",
     "SeihukuRightArm"
    ],
    [
-    "SeihukuBreastOption",
+    "SeihukuBreastOption"
+   ],
+   [
     "SeihukuDouOption"
    ],
    [
     "Vest",
+    "VestDou",
+    "VestSkirt"
+   ],
+   [
     "VestLeftArm",
     "LinkVestArm",
     "VestRightArm"
    ],
    [
-    "VestDou",
-    "VestSkirt",
-    "VestBreastOption",
+    "VestBreastOption"
+   ],
+   [
     "VestDouOption"
    ]
   ],
   "labels": [
    [
-    "Jacket",
-    "Right Sleeve",
-    "Link",
-    "Left Sleeve"
+    "Jacket"
    ],
    [
-    "Pocket",
-    "Lower Pocket"
+    "Jacket right sleeve",
+    "Left sleeve follows right",
+    "Jacket left sleeve"
+   ],
+   [
+    "Jacket chest pocket"
+   ],
+   [
+    "Jacket lower pocket"
    ],
    [
     "Sweater",
-    "Right Sleeve",
-    "Link",
-    "Left Sleeve"
+    "Sweater chest",
+    "Sweater length"
    ],
    [
-    "Chest",
-    "Length",
-    "Pocket",
-    "Lower Pocket"
+    "Sweater right sleeve",
+    "Left sleeve follows right",
+    "Sweater left sleeve"
+   ],
+   [
+    "Sweater chest pocket"
+   ],
+   [
+    "Sweater lower pocket"
    ]
   ],
   "links": [
    {
     "name": "LinkSeihukuArm",
-    "label": "Link",
+    "label": "Left sleeve follows right",
     "pairs": [
      [
       "SeihukuLeftArm",
@@ -1183,13 +1591,53 @@
    },
    {
     "name": "LinkVestArm",
-    "label": "Link",
+    "label": "Left sleeve follows right",
     "pairs": [
      [
       "VestLeftArm",
       "VestRightArm"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Jacket",
+    "tab": "Jacket"
+   },
+   {
+    "title": "Jacket sleeves",
+    "tab": "Jacket",
+    "item": "Seihuku"
+   },
+   {
+    "title": "Jacket chest pocket",
+    "tab": "Jacket",
+    "item": "Seihuku"
+   },
+   {
+    "title": "Jacket lower pocket",
+    "tab": "Jacket",
+    "item": "Seihuku"
+   },
+   {
+    "title": "Sweater",
+    "tab": "Sweater"
+   },
+   {
+    "title": "Sweater sleeves",
+    "tab": "Sweater",
+    "item": "Vest"
+   },
+   {
+    "title": "Sweater chest pocket",
+    "tab": "Sweater",
+    "item": "Vest"
+   },
+   {
+    "title": "Sweater lower pocket",
+    "tab": "Sweater",
+    "item": "Vest"
    }
   ]
  },
@@ -1202,60 +1650,76 @@
    [
     "Ysyatu",
     "YsyatuOption",
+    "YsyatuDou",
+    "YsyatuSkirt"
+   ],
+   [
     "YsyatuLeftArm",
     "LinkYsyatuArm",
     "YsyatuRightArm"
    ],
    [
-    "YsyatuDou",
-    "YsyatuSkirt",
-    "YsyatuBreastOption",
+    "YsyatuBreastOption"
+   ],
+   [
     "YsyatuDouOption"
    ],
    [
     "Tsyatu",
+    "TsyatuDou",
+    "TsyatuSkirt"
+   ],
+   [
     "TsyatuLeftArm",
     "LinkTsyatuArm",
     "TsyatuRightArm"
    ],
    [
-    "TsyatuDou",
-    "TsyatuSkirt",
-    "TsyatuBreastOption",
+    "TsyatuBreastOption"
+   ],
+   [
     "TsyatuDouOption"
    ]
   ],
   "labels": [
    [
     "Shirt",
-    "Collar Style",
-    "Right Sleeve",
-    "Link",
-    "Left Sleeve"
+    "Shirt collar",
+    "Shirt chest",
+    "Shirt length"
    ],
    [
-    "Chest",
-    "Length",
-    "Pocket",
-    "Lower Pocket"
+    "Shirt right sleeve",
+    "Left sleeve follows right",
+    "Shirt left sleeve"
+   ],
+   [
+    "Shirt chest pocket"
+   ],
+   [
+    "Shirt lower pocket"
    ],
    [
     "Undershirt",
-    "Right Sleeve",
-    "Link",
-    "Left Sleeve"
+    "Undershirt chest",
+    "Undershirt length"
    ],
    [
-    "Chest",
-    "Length",
-    "Pocket",
-    "Lower Pocket"
+    "Undershirt right sleeve",
+    "Left sleeve follows right",
+    "Undershirt left sleeve"
+   ],
+   [
+    "Undershirt chest pocket"
+   ],
+   [
+    "Undershirt lower pocket"
    ]
   ],
   "links": [
    {
     "name": "LinkYsyatuArm",
-    "label": "Link",
+    "label": "Left sleeve follows right",
     "pairs": [
      [
       "YsyatuLeftArm",
@@ -1265,13 +1729,53 @@
    },
    {
     "name": "LinkTsyatuArm",
-    "label": "Link",
+    "label": "Left sleeve follows right",
     "pairs": [
      [
       "TsyatuLeftArm",
       "TsyatuRightArm"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Shirt",
+    "tab": "Shirt"
+   },
+   {
+    "title": "Shirt sleeves",
+    "tab": "Shirt",
+    "item": "Ysyatu"
+   },
+   {
+    "title": "Shirt chest pocket",
+    "tab": "Shirt",
+    "item": "Ysyatu"
+   },
+   {
+    "title": "Shirt lower pocket",
+    "tab": "Shirt",
+    "item": "Ysyatu"
+   },
+   {
+    "title": "Undershirt",
+    "tab": "Undershirt"
+   },
+   {
+    "title": "Undershirt sleeves",
+    "tab": "Undershirt",
+    "item": "Tsyatu"
+   },
+   {
+    "title": "Undershirt chest pocket",
+    "tab": "Undershirt",
+    "item": "Tsyatu"
+   },
+   {
+    "title": "Undershirt lower pocket",
+    "tab": "Undershirt",
+    "item": "Tsyatu"
    }
   ]
  },
@@ -1282,38 +1786,53 @@
   "row": 3,
   "rows": [
    [
-    "Skirt",
-    "Tights"
+    "Skirt"
    ],
    [
     "Zubon",
     "ZubonAshi0",
     "LinkZubon",
     "ZubonAshi1"
+   ],
+   [
+    "Tights"
    ]
   ],
   "labels": [
    [
-    "Skirt",
-    "Pantyhose"
+    "Skirt"
    ],
    [
     "Pants",
-    "Right Leg Length",
-    "Link",
-    "Left Leg Length"
+    "Pants right leg length",
+    "Left leg follows right",
+    "Pants left leg length"
+   ],
+   [
+    "Pantyhose"
    ]
   ],
   "links": [
    {
     "name": "LinkZubon",
-    "label": "Link",
+    "label": "Left leg follows right",
     "pairs": [
      [
       "ZubonAshi0",
       "ZubonAshi1"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Skirt"
+   },
+   {
+    "title": "Pants"
+   },
+   {
+    "title": "Pantyhose"
    }
   ]
  },
@@ -1336,20 +1855,20 @@
   ],
   "labels": [
    [
-    "Right Sock",
-    "Link",
-    "Left Sock"
+    "Right sock",
+    "Left follows right",
+    "Left sock"
    ],
    [
-    "Right Anklet",
-    "Link",
-    "Left Anklet"
+    "Right anklet",
+    "Left follows right",
+    "Left anklet"
    ]
   ],
   "links": [
    {
     "name": "LinkSocks",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "Socks0",
@@ -1359,13 +1878,21 @@
    },
    {
     "name": "LinkLegBand",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "LegBand0",
       "LegBand1"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Socks"
+   },
+   {
+    "title": "Anklets"
    }
   ]
  },
@@ -1387,19 +1914,19 @@
   ],
   "labels": [
    [
-    "Right Shoe",
-    "Top",
-    "Link"
+    "Right shoe",
+    "Right shoe top",
+    "Left shoe follows right"
    ],
    [
-    "Left Shoe",
-    "Top"
+    "Left shoe",
+    "Left shoe top"
    ]
   ],
   "links": [
    {
     "name": "LinkKutu",
-    "label": "Link",
+    "label": "Left shoe follows right",
     "pairs": [
      [
       "Kutu0",
@@ -1411,6 +1938,14 @@
      ]
     ]
    }
+  ],
+  "sections": [
+   {
+    "title": "Right shoe"
+   },
+   {
+    "title": "Left shoe"
+   }
   ]
  },
  {
@@ -1421,45 +1956,57 @@
   "rows": [
    [
     "Bura",
-    "LinkBura",
+    "LinkBura"
+   ],
+   [
     "Pantu"
    ],
    [
-    "Nawa",
+    "Nawa"
+   ],
+   [
     "SG",
     "SGSize"
    ],
    [
     "NippleGLeft",
     "NippleGLeftSize",
-    "LinkNippleG",
+    "LinkNippleG"
+   ],
+   [
     "NippleGRight",
     "NippleGRightSize"
    ]
   ],
   "labels": [
    [
-    "Swimsuit",
-    "Link",
+    "Bra",
+    "Panties follow the bra"
+   ],
+   [
     "Panties"
    ],
    [
-    "Bondage",
-    "Vag Pasty",
-    "Scale"
+    "Bondage"
    ],
    [
-    "Right Pasty",
-    "Scale",
-    "Link",
-    "Left Pasty",
-    "Scale"
+    "Crotch pasty",
+    "Crotch pasty scale"
+   ],
+   [
+    "Right nipple pasty",
+    "Right nipple pasty scale",
+    "Left pasty follows right"
+   ],
+   [
+    "Left nipple pasty",
+    "Left nipple pasty scale"
    ]
   ],
   "links": [
    {
     "name": "LinkBura",
-    "label": "Link",
+    "label": "Panties follow the bra",
     "pairs": [
      [
       "Bura",
@@ -1469,7 +2016,7 @@
    },
    {
     "name": "LinkNippleG",
-    "label": "Link",
+    "label": "Left pasty follows right",
     "pairs": [
      [
       "NippleGLeft",
@@ -1480,6 +2027,26 @@
       "NippleGRightSize"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Bra"
+   },
+   {
+    "title": "Panties"
+   },
+   {
+    "title": "Bondage"
+   },
+   {
+    "title": "Crotch pasty"
+   },
+   {
+    "title": "Right nipple pasty"
+   },
+   {
+    "title": "Left nipple pasty"
    }
   ]
  },
@@ -1492,25 +2059,36 @@
    [
     "Vibrator",
     "VibratorScale",
-    "VibratorMove",
-    "VibratorSpeed"
+    "VibratorAlpha"
    ],
    [
-    "VibratorAlpha"
+    "VibratorMove",
+    "VibratorSpeed",
+    "VibratorStep"
    ]
   ],
   "labels": [
    [
     "Toy",
-    "Scale",
-    "Mode",
-    "Speed"
+    "Toy scale",
+    "Toy opacity"
    ],
    [
-    "Opacity"
+    "Toy mode",
+    "Toy speed",
+    "Toy stroke step (while moving)"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Toy"
+   },
+   {
+    "title": "Toy movement",
+    "item": "Vibrator"
+   }
+  ]
  },
  {
   "name": "Hat",
@@ -1519,58 +2097,116 @@
   "row": 3,
   "rows": [
    [
-    "Hat",
+    "Hat"
+   ],
+   [
     "Headband"
    ],
    [
+    "Headphone"
+   ],
+   [
     "Megane",
-    "MeganeY",
+    "MeganeY"
+   ],
+   [
     "Gag"
    ],
    [
-    "Headphone",
     "Earring0",
     "LinkEarring",
     "Earring1"
    ],
    [
-    "Collar",
-    "Necklace",
+    "Collar"
+   ],
+   [
+    "Necklace"
+   ],
+   [
     "Necktie"
    ]
   ],
   "labels": [
    [
-    "Hat",
+    "Hat"
+   ],
+   [
     "Headband"
    ],
    [
+    "Headphones"
+   ],
+   [
     "Glasses",
-    "Height",
+    "Glasses height"
+   ],
+   [
     "Mask"
    ],
    [
-    "Headphones",
-    "Right Earring",
-    "Link",
-    "Left Earring"
+    "Right earring",
+    "Left follows right",
+    "Left earring"
    ],
    [
-    "Choker",
-    "Necklace",
+    "Choker"
+   ],
+   [
+    "Necklace"
+   ],
+   [
     "Tie"
    ]
   ],
   "links": [
    {
     "name": "LinkEarring",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "Earring0",
       "Earring1"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Hat",
+    "tab": "Head"
+   },
+   {
+    "title": "Headband",
+    "tab": "Head"
+   },
+   {
+    "title": "Headphones",
+    "tab": "Head"
+   },
+   {
+    "title": "Glasses",
+    "tab": "Face & ears"
+   },
+   {
+    "title": "Mask",
+    "tab": "Face & ears"
+   },
+   {
+    "title": "Earrings",
+    "tab": "Face & ears"
+   },
+   {
+    "title": "Choker",
+    "tab": "Neck"
+   },
+   {
+    "title": "Necklace",
+    "tab": "Neck"
+   },
+   {
+    "title": "Tie",
+    "tab": "Neck"
    }
   ]
  },
@@ -1588,15 +2224,17 @@
     "RibonScaleY"
    ],
    [
-    "RibonScaleB",
     "RibonRotation",
-    "RibonX",
-    "RibonY"
+    "RibonScaleB"
    ],
    [
-    "RibonAlpha",
+    "RibonX",
+    "RibonY",
     "RibonFineX",
     "RibonFineY"
+   ],
+   [
+    "RibonAlpha"
    ]
   ],
   "labels": [
@@ -1604,22 +2242,41 @@
     "Ribbon"
    ],
    [
-    "Scale",
-    "Scale Y"
+    "Ribbon scale X",
+    "Ribbon scale Y"
    ],
    [
-    "Scale B",
-    "Rotation",
-    "X",
-    "Y"
+    "Ribbon rotation",
+    "Ribbon skew"
    ],
    [
-    "Alpha",
-    "Fine X",
-    "Fine Y"
+    "Ribbon X",
+    "Ribbon Y",
+    "Ribbon fine X",
+    "Ribbon fine Y"
+   ],
+   [
+    "Ribbon opacity"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Ribbons"
+   },
+   {
+    "title": "Ribbon size"
+   },
+   {
+    "title": "Ribbon turn and skew"
+   },
+   {
+    "title": "Ribbon place"
+   },
+   {
+    "title": "Ribbon opacity"
+   }
+  ]
  },
  {
   "name": "Belt",
@@ -1635,15 +2292,17 @@
     "BeltScaleY"
    ],
    [
-    "BeltScaleB",
     "BeltRotation",
-    "BeltX",
-    "BeltY"
+    "BeltScaleB"
    ],
    [
-    "BeltAlpha",
+    "BeltX",
+    "BeltY",
     "BeltFineX",
     "BeltFineY"
+   ],
+   [
+    "BeltAlpha"
    ]
   ],
   "labels": [
@@ -1651,26 +2310,45 @@
     "Belt"
    ],
    [
-    "Scale",
-    "Scale Y"
+    "Belt scale X",
+    "Belt scale Y"
    ],
    [
-    "Scale B",
-    "Rotation",
-    "X",
-    "Y"
+    "Belt rotation",
+    "Belt skew"
    ],
    [
-    "Alpha",
-    "Fine X",
-    "Fine Y"
+    "Belt X",
+    "Belt Y",
+    "Belt fine X",
+    "Belt fine Y"
+   ],
+   [
+    "Belt opacity"
    ]
   ],
-  "links": []
+  "links": [],
+  "sections": [
+   {
+    "title": "Belts"
+   },
+   {
+    "title": "Belt size"
+   },
+   {
+    "title": "Belt turn and skew"
+   },
+   {
+    "title": "Belt place"
+   },
+   {
+    "title": "Belt opacity"
+   }
+  ]
  },
  {
   "name": "Wristband0",
-  "label": "Wrists & neck",
+  "label": "Wrists",
   "color": "FF6600",
   "row": 3,
   "rows": [
@@ -1692,25 +2370,25 @@
   ],
   "labels": [
    [
-    "Right Bracelet",
-    "Link",
-    "Left Bracelet"
+    "Right bracelet",
+    "Left follows right",
+    "Left bracelet"
    ],
    [
-    "Right Armlet",
-    "Link",
-    "Left Armlet"
+    "Right armlet",
+    "Left follows right",
+    "Left armlet"
    ],
    [
-    "Right Armband",
-    "Link",
-    "Left Armband"
+    "Right armband",
+    "Left follows right",
+    "Left armband"
    ]
   ],
   "links": [
    {
     "name": "LinkWristband",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "Wristband0",
@@ -1720,7 +2398,7 @@
    },
    {
     "name": "LinkArmband",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "Armband0",
@@ -1730,7 +2408,7 @@
    },
    {
     "name": "LinkBracelet",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "Bracelet0",
@@ -1738,11 +2416,22 @@
      ]
     ]
    }
+  ],
+  "sections": [
+   {
+    "title": "Bracelets"
+   },
+   {
+    "title": "Armlets"
+   },
+   {
+    "title": "Armbands"
+   }
   ]
  },
  {
   "name": "ArmBracelet0",
-  "label": "Arms & items",
+  "label": "Arms & gloves",
   "color": "FF6600",
   "row": 3,
   "rows": [
@@ -1759,34 +2448,38 @@
    [
     "Glove0",
     "GloveLength0",
-    "LinkGlove",
+    "LinkGlove"
+   ],
+   [
     "Glove1",
     "GloveLength1"
    ]
   ],
   "labels": [
    [
-    "Right Bicep",
-    "Link",
-    "Left Bicep"
+    "Right bicep band",
+    "Left follows right",
+    "Left bicep band"
    ],
    [
-    "Right Elbow",
-    "Link",
-    "Left Elbow"
+    "Right elbow pad",
+    "Left follows right",
+    "Left elbow pad"
    ],
    [
-    "Right Glove",
-    "Length",
-    "Link",
-    "Left Glove",
-    "Length"
+    "Right glove",
+    "Right glove length",
+    "Left glove follows right"
+   ],
+   [
+    "Left glove",
+    "Left glove length"
    ]
   ],
   "links": [
    {
     "name": "LinkArmBracelet",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "ArmBracelet0",
@@ -1796,7 +2489,7 @@
    },
    {
     "name": "LinkElbowpad",
-    "label": "Link",
+    "label": "Left follows right",
     "pairs": [
      [
       "Elbowpad0",
@@ -1806,7 +2499,7 @@
    },
    {
     "name": "LinkGlove",
-    "label": "Link",
+    "label": "Left glove follows right",
     "pairs": [
      [
       "Glove0",
@@ -1817,6 +2510,20 @@
       "GloveLength1"
      ]
     ]
+   }
+  ],
+  "sections": [
+   {
+    "title": "Bicep bands"
+   },
+   {
+    "title": "Elbow pads"
+   },
+   {
+    "title": "Right glove"
+   },
+   {
+    "title": "Left glove"
    }
   ]
  }

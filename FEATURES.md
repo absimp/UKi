@@ -12,6 +12,7 @@ the whole character (place the picture yourself).
 | Feature | What |
 |---|---|
 | Layers | each clothing item, held item, belt and ribbon as its own picture, for damage, wet or dirty effects and fades |
+| Effects | tears, sparkles, emotion marks and a pack's own, any number at once, on 20 body parts, animated frame by frame by the game |
 | Raw pixels | layers or pictures as straight RGBA, no PNG packing, for per-frame use |
 | See-through colours | any colour slot as `RRGGBBAA` |
 | See-through items | whole items faded, showing what they cover |
@@ -21,6 +22,18 @@ the whole character (place the picture yourself).
 | Readable names | `Jacket`, `RightArmFrame` instead of Kisekae's internal names |
 | Same pixels everywhere | native and browser builds draw identical pictures on any machine |
 | Kisekae codes | import and export (code versions 105-108) |
+| Characters and outfits as files | a PNG that opens again as the character, or JSON; outfits as their own thing, put on another character (replace or add); warns about missing packs |
+| Add-on packs | packs stack on the base pack: add, change or replace items; stable item names in saves; packs folder, load order, conflict report; `uki-pack` packs, unpacks and merges |
+| Custom items | new options for existing tabs from SVG or PNG art |
+| Character editor | a web page to dress, pose, save and export characters and outfits |
+| Asset editor | a web page to draw, import and change items and pattern tiles, and save them as add-on packs |
+| Patterns | any number of tile layers on an item's colour areas, each with its own colour, scale, offset, turn and mirroring; 12 built-in tiles, your own SVG / PNG tiles |
+| Tan lines | tan in the shape of any item, worn or not, layered |
+| Hidden and flipped body parts | any body part taken away (clothes on limbs go with it), forearms and hands flipped, elbows at any angle; as in KKL |
+| Overlay | one colour over the whole character (silhouette, night, hit flash), four mixing modes |
+| Body part colours | an arm, leg, the head... in its own skin colour |
+| Graphics card | desktop libraries can draw on the card and re-mix layers with item opacities in a few ms; draw lists and path meshes for games' own renderers; the web editor draws with WebGL2 |
+| Godot without .NET | a GDExtension for GDScript projects |
 
 ## Differences from Kisekae
 UKi draws what KKL draws, with these exceptions.
@@ -32,15 +45,13 @@ UKi draws what KKL draws, with these exceptions.
   outline only after a code load. UKi always gives the result of setting the value in KKL's menu.
 - **Old codes:** codes from Kisekae versions 104 and older are read as the current format, without KKL's upgrade
   steps.
+- **Erection** (Genitals page): holds only while the penis angle is set by the slider, as in Kisekae, which
+  drops it again on every pass while the angle is Automatic.
 
 **Known limits:**
 - **Skirts:** about 2% of skirt frames come out one frame off KKL's in some leg poses. Flash's hit test has a
   rounding step that can't be reproduced exactly.
-- **A few rare pieces** in a handful of tested pictures: a small glass piece by the lower leg, a belt mask, and a
-  faint smear that only KKL draws.
-- **Hairpieces** added from scratch can sit oddly: they reuse another copy's position.
-- **Large breasts** show a faint extra outline. **Headphones** sit on the head where KKL puts them on the neck.
-- **`HeadRotation`** doesn't tilt the head.
-- **Some colours** don't reach every part of an item (a T-shirt colour paints the sleeves but not the body).
-- **Seams:** where clothing lies exactly on skin with the same edge (elbows, knees), a faint light seam can show.
-- **Layers:** the body under clothes keeps its dressed shape (a worn bra holds the breasts).
+- **SVG in browsers:** a barely visible trace can stay at some joints of see-through tights; the pixel pictures don't
+  have it.
+- **Layers:** the body under clothes keeps its dressed shape (a worn bra holds the breasts). For an item that is gone
+  for good, take it off the character and render again.

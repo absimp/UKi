@@ -1,0 +1,9 @@
+{
+  "id": "uki.addons",
+  "version": "0.1.0",
+  "needs": [
+    "kk"
+  ],
+  "label": "UKiAddons",
+  "author": "UKi"
+}

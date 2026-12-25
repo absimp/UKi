@@ -32,7 +32,7 @@ impl Character {
             for (i, h) in p.get(6).map_or("", |x| x).split(';').enumerate().take(4) {
                 if let Ok(n) = u32::from_str_radix(h, 16) {
                     let col = uki_format::Rgba((n >> 16) as u8, (n >> 8) as u8, n as u8, 255);
-                    if i < 3 { c.colors[i] = Some(col) } else { c.line_color = Some(col) }
+                    if i < 3 { uki_format::set_color(&mut c.colors, i, Some(col)) } else { c.line_color = Some(col) }
                 }
             }
             c.turn = p.get(7) == Some(&"turn");
@@ -52,7 +52,8 @@ impl Character {
         if let Some((tab, slot)) = k.split_once(':') {
             let n = u32::from_str_radix(v, 16).map_err(|e| format!("{kv}: {e:?}"))?;
             let col = uki_format::Rgba((n >> 16) as u8, (n >> 8) as u8, n as u8, 255);
-            ch.colors.entry(tab.to_string()).or_insert([None; 3])[slot.parse::<usize>().map_err(|e| format!("{kv}: {e:?}"))?] = Some(col);
+            let slot = slot.parse::<u8>().map_err(|e| format!("{kv}: {e:?}"))?;
+            uki_format::set_color(ch.colors.entry(tab.to_string()).or_default(), slot as usize, Some(col));
         } else if engine.is_slider(k) {
             // Slider=value
             ch.sliders.insert(k.to_string(), v.parse().map_err(|e| format!("{kv}: {e:?}"))?);

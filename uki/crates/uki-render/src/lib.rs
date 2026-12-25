@@ -27,10 +27,30 @@ impl Colors for NoColors {
 /// Supersampling factor for new canvases: above 1, shapes are drawn hard-edged at that many pixels per output pixel
 /// and the caller averages blocks down (Flash resolves coverage for the whole scene, so two shapes sharing an edge
 /// leave no seam; per-shape anti-aliasing lets the shape below bleed through).
-pub static SUPERSAMPLE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(1);
+/// Default 2 (2026-12-03: seams gone; pool solid 10,316 -> 9,420, preset sample 486 -> 343, same misses; 4 scored
+/// worse than 2 and cost ~5x the CPU of 1).
+pub static SUPERSAMPLE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(2);
 
 pub fn supersample() -> u32 {
+    let own = SUPERSAMPLE_HERE.with(|c| c.get());
+    if own > 0 {
+        return own;
+    }
     SUPERSAMPLE.load(std::sync::atomic::Ordering::Relaxed).max(1)
+}
+
+std::thread_local! {
+    /// this thread's supersampling while `with_supersample` runs (0 = the global one)
+    static SUPERSAMPLE_HERE: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+}
+
+/// Run `f` with renders started on this thread drawn at `ss` pixels per output pixel (1 = no supersampling: for
+/// checks that compare small pictures, not for pictures people see). Other threads keep the global setting.
+pub fn with_supersample<R>(ss: u32, f: impl FnOnce() -> R) -> R {
+    let old = SUPERSAMPLE_HERE.with(|c| c.replace(ss.max(1)));
+    let r = f();
+    SUPERSAMPLE_HERE.with(|c| c.set(old));
+    r
 }
 
 /// A target image (premultiplied RGBA) plus drawing helpers.
@@ -331,12 +351,10 @@ impl DrawCtx<'_> {
                 match stroke {
                     None => target.fill_path(p, &paint, ts::FillRule::EvenOdd, tr, clip),
                     Some(s) => {
-                        // Flash strokes in device space with ONE width for the whole matrix (Ruffle: the root mean
-                        // square of the four scale terms), not the local stroke squashed by the matrix: a shape
-                        // flattened by its matrix keeps lines as wide as its average scale. Never thinner than one
-                        // output pixel (0 = hairline)
-                        let [a, b, c, d, ..] = m.0;
-                        let device = s.width * ((a * a + b * b + c * c + d * d) / 2.0).sqrt();
+                        // Flash strokes in device space with ONE width for the whole matrix (`stroke_scale`), not the
+                        // local stroke squashed by the matrix: a shape flattened by its matrix keeps its lines. Never
+                        // thinner than one output pixel (0 = hairline)
+                        let device = s.width * m.stroke_scale();
                         let px = supersample() as f32;
                         let width = if device < px { if px > 1.0 { px } else { 0.0 } } else { device };
                         let cap = if s.round { ts::LineCap::Round } else { ts::LineCap::Butt };

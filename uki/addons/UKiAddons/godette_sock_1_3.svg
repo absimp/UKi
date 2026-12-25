@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="121" height="187" viewBox="-59 -32 121 187">
+<g id="color0_0">
+<g data-node="color0_0">
+<path fill-rule="evenodd" fill="#f5f5f5" d="{16365.0 20da612ead 0-5 *0.99798584,-0.06350708,0.06350708,0.99798584,-1.75,7.7}"/>
+</g>
+</g>
+<g id="color1_0">
+<g data-node="color1_0">
+<path fill-rule="evenodd" fill="#f5f5f5" d="{16370.0 231249d414 0-5 *1,0,0,1,-47.5,-10.05}"/>
+</g>
+</g>
+<g id="color2_0">
+<g data-node="color2_0">
+<path fill-rule="evenodd" fill="#f5f5f5" d="{16367.0 7f411dc02b 0-5 *1,0,0,1,-47.5,-2.85}"/>
+</g>
+</g>
+<defs><linearGradient id="fadegrad" gradientUnits="userSpaceOnUse" x1="0" y1="10.54" x2="0" y2="109.65"><stop offset="0" stop-color="#ffffff" stop-opacity="0.147"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+<path id="fade" fill="url(#fadegrad)" d="{16365.0 20da612ead 0-5 *0.99798584,-0.06350708,0.06350708,0.99798584,-1.75,7.7}"/>
+<g id="#0">
+<g data-node="#0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{1018.0 4a8a416381 0-1 *-0.9986572,0.051757813,-0.051757813,-0.9986572,-0.9,0}"/>
+</g>
+</g>
+</svg>

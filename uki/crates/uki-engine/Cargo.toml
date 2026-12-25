@@ -4,8 +4,8 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-uki-format = { version = "0.1.0", path = "../uki-format" }
-uki-render = { version = "0.1.0", path = "../uki-render" }
+uki-format = { version = "1.0.0", path = "../uki-format" }
+uki-render = { version = "1.0.0", path = "../uki-render" }
 
 [dev-dependencies]
 postcard = { version = "1.1.3", features = ["use-std"] }

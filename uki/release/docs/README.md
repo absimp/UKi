@@ -1,10 +1,10 @@
-# UKi (Universal Kisekae) 0.1.0 beta 2
+# UKi (Universal Kisekae) 1.0.0
 
 UKi draws Kisekae-style characters inside your own game. You describe a character (which hair, clothes, colours,
 pose...) as plain data, ask UKi for a picture, and show that picture however your engine shows images. UKi draws
 single frames only: animation is your game asking for a new frame with different values.
 
-This is a **beta**: expect visual bugs. Please report what you find (a screenshot plus the character JSON helps most).
+Found a wrong picture? Please report it (a screenshot plus the character JSON helps most).
 
 ## Beyond Kisekae
 
@@ -17,6 +17,11 @@ UKi draws what KKL draws. These are UKi's own additions, which KKL does not have
 | See-through items | whole items see-through, showing what they hide, without layers | "See-through items" below |
 | See-through colours | any colour slot as `RRGGBBAA`: just that part of an item becomes see-through | "The character" below |
 
+| Tan lines, paint, body part colours | skin coloured in the shape of any item, or part by part | "The character" below |
+| Patterns | tiles on an item's colour areas | "Patterns" below |
+| Characters and outfits as files | a picture that opens again as the character; outfits to put on others | "Saving characters and outfits" below |
+| Add-on packs and custom items | your own items on top of the pack | "Add-on packs" below |
+
 Kisekae codes cannot hold them: a written code drops colour alpha (layers are a way of drawing, not part of the
 character).
 
@@ -27,8 +32,9 @@ character).
 | `GUIDE.md` | start here: how a character works, a worked outfit-and-skin example, colours, sliders, framing |
 | `REFERENCE.md` | every tab, slider and accessory with its range, default and readable name |
 | `API.md` | every function and render option in C#, Python and JavaScript |
+| `godot.md` | UKi in plain Godot 4.7 (GDScript), no .NET |
 | `DEMOS.md` | how the Mall Day demos use UKi: loading, layers, see-through, photos, animation |
-| `python/gallery.py` | a picture page of every design of a tab, to choose option numbers by eye |
+| `python/gallery.py` | a picture page of every design of a tab, to choose option numbers by eye; also what each colour slot paints (`--slots`) and every setting value (`--settings`) |
 
 This file covers installing, layers, SVG, codes and known problems.
 
@@ -39,10 +45,12 @@ This file covers installing, layers, SVG, codes and known problems.
 | `csharp/` | `Uki.cs` + `runtimes/win-x64/uki.dll` | Godot (.NET), Unity, .NET 6+, .NET Framework 4.6.2+ |
 | `python/` | `uki.py` + `uki.dll` | Ren'Py 8, Python 3 |
 | `js/` | `uki.js` + `uki.wasm` | browsers (Twine/SugarCube, web games), Node |
+| `godot/` | `bin/uki_godot.dll` + `bin/uki.gdextension` | Godot 4.7 with GDScript (no .NET) |
 
-The **UKi Pack Maker** is a separate download: it builds the art pack the libraries draw with.
+Separate downloads: the **UKi Pack Maker** builds the art pack the libraries draw with, and **UKi Editors** are the character
+editor and the asset editor (web pages, with a few demo characters).
 
-All three libraries are thin wrappers over the same engine, so they draw the same pictures. Windows x64 builds only
+All the libraries are thin wrappers over the same engine, so they draw the same pictures. Windows x64 builds only
 for now (the C# and Python libraries load `uki.dll`; the JS one runs anywhere WebAssembly runs).
 
 ## 1. Make the art pack (once)
@@ -117,7 +125,11 @@ Anything left out keeps the pack's default (a girl in a school uniform).
   "sliders":  { "Height": 700, "RightShoulder": 60 },     // body shape, pose, expression
   "settings": { "Bangs": { "layer": 1 } },               // extra per-tab settings
   "copies":   [ { "family": "Hairpiece", "option": 48 } ],  // ribbons, hairpieces, belts, marks (several each)
-  "frames":   [ ["chara/mune/mune0/mune", 6] ]           // frame of a self-moving part at one moment
+  "frames":   [ ["chara/mune/mune0/mune", 6] ],          // frame of a self-moving part at one moment
+  "tan_lines": [ { "tab": "Bra", "option": 14, "amount": 60 } ],   // tan in an item's shape (0-100)
+  "part_colors": [ { "part": "RightArm", "color": "5A7FD0" } ],    // a body part in its own skin colour
+  "paint": [ { "tab": "RightGlove", "option": 3, "color": "301010", "amount": 100 } ],   // skin in an item's shape, in a colour
+  "patterns": [ { "tab": "Skirt", "slot": 0, "pattern": "me.prints:dots", "scale": 1, "angle": 0, "x": 0, "y": 0 } ]
 }
 ```
 Leave out `copies` to keep the default accessories (a ponytail and a bow). Useful tabs: `Hair`, `Bangs`,
@@ -127,8 +139,117 @@ Leave out `copies` to keep the default accessories (a ponytail and a bow). Usefu
 `RightElbow`, `LeftElbow`, `RightEyeOpen`, `LeftEyeOpen` (89 open, 40 closed: blinking).
 Left and right are the character's own sides: her right arm is on the viewer's left.
 
+`paint` colours the skin in the shape of an item (worn or not, its own art's fading included) towards `color` by
+`amount` (0-100), keeping the skin's shading and outlines. It is on the skin, so every item is drawn over it (a
+gradient glove as paint, a real glove on top); entries go on in order, after tan lines and body part colours.
+
+`part_colors` gives body parts their own skin colour, shaded like the skin; `info.body_parts` lists them (`Head`,
+`Neck`, `Torso`, `Chest`, `RightBreast`, `RightArm` (whole), `RightShoulder`, `RightUpperArm`, `RightForearm`,
+`RightHand`, `RightLeg` (whole), `RightThigh`, `RightLowerLeg`, `RightFoot`, and the Left ones). Later entries win
+where parts overlap: a blue `RightArm`, then a white `RightHand`. To leave a part out of the picture, see
+`hide_nodes` below.
+
 `engine.info` (Python `engine.info`, C# `engine.Info`, JS `engine.info`) lists every tab (option count, colour
 slots, worn switch), slider (range, default) and accessory family of your pack.
+
+### Colour slots and settings
+
+Kisekae's items have up to three colour slots (add-on items can have more, with names: `info.items[i].color_names`); what each one paints differs per item (a skirt's body, its pleat lines, its
+check pattern). `python gallery.py <pack> Skirt --slots` draws every option three times, slot 1 red, 2 green, 3
+blue, the others grey: a slot that changes nothing on an item stays grey.
+
+`settings` are small per-tab switches, `"settings": {"Shirt": {"style": 1, "top": 2}}`. `info.tabs[i].settings`
+lists each one's values and default; `python gallery.py <pack> Shirt --settings` draws every value on every option.
+The settings of the KKL pack:
+
+| Setting | Tabs | What it does |
+|---|---|---|
+| `layer` | Bangs, sidelocks, Eyes, Eyebrows, Skirt, Pants, Pantyhose, Panties, Headband, Choker, Necklace... | draw order step (in front of / behind neighbours) |
+| `flip` | Hair, Bangs, Nose, Mouth, EyeHighlight, EyeExpression, Tail, Wings, Hat, Glasses | mirrored |
+| `flip` | RightLegPose | which leg is in front when both feet are on the ground: 1 = left (default), 0 = right |
+| `flip` | RightLookX | 1 = both eyes look the same way (default), 0 = opposite ways |
+| `gravity` | BackHair, sidelocks | how the hair hangs when the head turns (KKL's turn switch) |
+| `open` | Jacket | closed to wide open |
+| `bottom`, `top` | Shirt, Sweater, Undershirt | variants of the hem (`bottom`) and of the neck opening (`top`) |
+| `style` | Shirt, Glasses, Headphones | a variant of the design |
+| `side` | pocket tabs | 0 both, 1 her left only, 2 her right only |
+| `turn`, `size`, `x`, `y` | pocket tabs | *UKi only.* The pocket's turn in degrees, its size in percent and its place (half pixels; `x` towards the middle, `y` down) |
+| `rotation` | lower pocket tabs | KKL's combined turn-and-size number (0-14); `turn` and `size` replace it |
+| `layer` 0-4 | Skirt, Pants | what is tucked in: 0 nothing, 1 the T-shirt, 2 and the shirt, 3 as 2 but loose, 4 (*UKi only*) and the sweater. A jacket is never tucked in |
+| `piece` | Bra | which pieces of the bra are drawn |
+| `length` | Tie | tie length |
+| `chain` | Choker | chain variant |
+| `pose`, `rightPose`, `leftPose` | Tail, Wings | one of two poses |
+| `overHat` | AnimalEars | ears over or under a hat |
+| `showBangs`, `showBackHair`... | Hat | which hair parts a hat leaves visible |
+
+### Hiding and flipping body parts
+
+These switches are settings too, each under its own name (`Right` = the character's own right; all have a `Left` twin):
+
+| Name | Setting | What it does |
+|---|---|---|
+| `HeadVisible`, `NeckVisible`, `UpperBodyVisible`, `LowerBodyVisible` | `visible` 0 | the part is not drawn |
+| `RightShoulderVisible`, `RightUpperArmVisible`, `RightForearmVisible`, `RightHandVisible` | `visible` 0 | the same, per arm part |
+| `RightThighVisible`, `RightButtockVisible`, `RightLowerLegVisible`, `RightFootVisible` | `visible` 0 | the same, per leg part |
+| `RightForearmFlip`, `RightHandFlip` | `check` 1 | mirrored |
+| `RightElbowFree` | `check` 1 | `RightElbow` is the angle as it is; without it the elbow takes the nearest angle the shoulder allows |
+
+```json
+"settings": {"RightForearmVisible": {"visible": 0}, "RightHandVisible": {"visible": 0}, "LeftElbowFree": {"check": 1}}
+```
+
+Clothes drawn on a hidden part (a sleeve, a sock) go with it, as in Kisekae.
+
+## Overlay (a colour over the whole character)
+
+```json
+"overlay": {"mode": "mix", "color": "203080", "amount": 60}
+```
+
+It covers everything she wears and her outlines. Per colour channel, with `c` hers, `o` the overlay's and `a` the
+amount (0-100 as 0-1):
+
+| `mode` | Result | For |
+|---|---|---|
+| `mix` | `c * (1 - a) + o * a` | a tint; at 100 a silhouette |
+| `dim` | `(c + o) * a` | coloured and darker |
+| `light` | `c * a + o` | a flash of light |
+| `invert` | `o - c * a` | a negative |
+
+Glasses lose their lens tint under an overlay, as in Kisekae. Kisekae's body opacity is not read: fade the finished
+picture instead.
+
+## Effects (tears, sparkles, emotion marks)
+
+A character can show any number of effects at once, each with its own place, size and frame:
+
+```json
+"effects": [
+  {"effect": "kk:tears", "frame": 4},
+  {"effect": "kk:anger-mark", "place": "Hand", "sides": 0, "scale": 0.8},
+  {"effect": "you.pack:puff", "x": 10, "y": -5, "opacity": 0.6, "colors": ["88CCFF"]}
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `effect` | its id; `info.effects` lists them all with label, number of `frames` and colours |
+| `frame` | the moment shown, 1 to `frames`. **UKi draws single pictures, so your game animates an effect by raising this number** and drawing again. Left out: the frame it rests at |
+| `place` | the body part it sits on and moves with (`info.effect_places`). Left out: where the effect belongs |
+| `sides` | at a part on both sides (`pair` in `info`): 1 her right, 2 her left, 0 both; elsewhere: 1 as drawn, 2 mirrored, 0 both |
+| `x`, `y`, `scale`, `angle` | shift in art pixels, size (1 = as drawn), turn in degrees |
+| `opacity` | 0 to 1 |
+| `behind` | `true`: under the body part instead of over it (at a place) |
+| `colors` | its colours, for effects that take any (add-on ones) |
+
+Only `effect` is needed. Kisekae's own: `kk:eye-shine`, `kk:tears`, `kk:swirl-eyes`, `kk:heart-eyes`, `kk:breath`, `kk:star-eyes`, `kk:sweat-drop`, `kk:anger-mark`, `kk:surprise`, `kk:notice`, `kk:excited`, `kk:nervous-sweat`, `kk:gloom-lines`, `kk:bubbles`, `kk:sparkles`, `kk:soft-glow`.
+
+Places: `Head`, `BesideHead`, `AboveHead`, `Eye`, `Pupil`, `UnderEye`, `Brow`, `Mouth`, `Bangs`, `BackHair`, `SideLock`, `Chest`, `Torso`, `UpperArm`, `Forearm`, `Hand`, `Thigh`, `LowerLeg`, `Foot`, `Figure`. An effect on a part she does not have (`BackHair` on a character without back hair) does not show.
+
+Kisekae codes carry Kisekae's own effects where Kisekae draws them; others, and moved ones, have no code form. Add-on
+packs bring new ones (`ITEM_FORMAT.md`, or draw them in the asset editor). Characters saved with the older
+`Tears` / `EmotionIcons` options still load.
 
 ## Render options
 
@@ -173,7 +294,8 @@ For clothing damage, wet or dirty effects your game draws itself: `RenderLayers`
 Drawing every layer without `under` in order gives the normal picture. One item can be several layers (a shirt
 under the arms and over the chest), so edit all layers with its `owner`. To fade an item evenly, mix the picture
 with it and without it (`a * with + (1 - a) * without`) rather than fading each of its layers, which shows lines
-where its own parts overlap. The body under the clothes keeps its dressed shape (a bra holds the breasts).
+where its own parts overlap. The body under the clothes keeps its dressed shape (a bra holds the breasts): when an item is
+gone for good, take it off the character (`worn`) and render the layers again, and the body settles.
 Which items get layers is the pack's list (`engine.info` `layer_items`: clothing, held items, belts, ribbons);
 the option `layers: ["Tab", "Family", ...]` picks others.
 
@@ -187,8 +309,210 @@ page as an `<img>` or inline, or open it in a vector editor. Groups carry `data-
 With the option `layers` (`true` or a list, as for layers) the SVG has one group per layer instead, bottom first:
 `<g data-layer="3" data-owner="Shirt">`; groups with `data-under` (pieces a worn item hides) are written with
 `display="none"`. Bitmap parts of
-the art (a few patterns) are embedded as PNG. Browsers anti-alias each shape on its own, so where two shapes share
-an edge (an elbow under a sleeve) a faint hairline can show that the PNG does not have.
+the art (a few patterns) are embedded as PNG.
+
+Browsers smooth the edge of each shape on its own, which would show as lines where clothes meet (an elbow under a
+sleeve). So shapes that others cover are switched off in the file (`display="none"`), partly covered ones are cut back
+(`clip-path`), and small patches lie under joints of one colour. In a vector editor, make the shapes visible or release the
+clip to get them back whole.
+
+The option `seam_fix` (C# `SeamFix`) turns this on or off. Left out, it is on, but off with `layers`: a layer keeps all its
+shapes there, and you can fade it yourself (`opacity` on its group). With `layers` and `seam_fix: true` the lines go and every
+layer can still be shown or hidden, but the patches show as small squares in a layer you fade. `seam_fix: false` is also the
+faster way, for redrawing in a game.
+
+## Draw lists (drawing on your own graphics card)
+
+*UKi only (not in KKL).*
+
+`DrawList` (C#), `draw_list` (Python), `drawList` (JS) give the picture as drawing commands instead of pixels, for
+a game that draws with its own graphics card (Godot, WebGL, your own engine). Same options, size and anchor as the
+PNG. JSON: `{"width", "height", "origin": [x, y], "cmds": [...]}`, in drawing order:
+
+- `{"fill": [shape, path], "transform": [a, b, c, d, e, f], "paint": ...}`: fill a pack path (even-odd rule);
+  `{"stroke": [shape, path], "transform", "width", "round", "paint"}`: its outline, `width` in output pixels
+  (0 = a hairline);
+- `{"clip": [[shape, path, transform], ...]}` ... `{"clip_end": true}`: draw only inside those paths;
+- `{"layer": "normal" | "multiply" | "screen", "alpha"}` ... `{"layer_end": true}`: draw into a new layer, then
+  blend it down.
+
+Paints: `{"solid": [r, g, b, a]}` (final colour, opacity in alpha), `{"linear": {"transform", "stops": [[offset, r,
+g, b, a], ...], "spread"}}` (runs from x = -1 to 1 in gradient space), `{"radial": {"transform", "focal", "stops",
+"spread"}}`, `{"image": {"shape", "image", "transform", "repeat", "smooth", "alpha"}}` (a pack bitmap: `Bitmap(shape, image)` /
+`bitmap(...)` give its straight RGBA pixels).
+Transforms map path space to output pixels: x' = a x + c y + e, y' = b x + d y + f.
+
+Paths come from the pack and never change, so turn each into triangles once: `PathMesh(shape, path, strokeWidth,
+round, tolerance)` / `path_mesh(...)` / `pathMesh(...)` gives `{"vertices": [x, y, ...], "indices": [...]}` in path
+space; its fill when `strokeWidth` is 0, else its stroke of that width in path units (for a stroke command, divide
+its pixel width by the transform's scale; under a strongly slanted transform, outline the transformed path instead, or
+the line gets flattened). A character is a few hundred to about 1,200 commands; the JSON takes about
+as long as one build (a few ms).
+
+**Layers and see-through on the card.** `LayerDrawLists` / `layer_draw_lists` / `layerDrawLists` give the layered
+picture (as the layer render) with one command list per layer: `{"width", "height", "origin", "layers": [{"owner",
+"under", "blend", "cmds"}]}`. An item at opacity a fades as a whole: draw the picture once with it and once without
+(leave out its layers, show the `under` layers it hides) and add the two up weighted a and 1 - a; with several
+see-through items, every with / without combination. Build the layers once and only redraw when an opacity changes.
+
+**Browsers.** `uki_webgl.js` (next to `uki.js`) draws all of this with WebGL2: `new UKI.WebGL(engine, canvas)`, then
+`draw(engine.drawList(...))` or `drawLayers(engine.layerDrawLists(...), {Jacket: 0.4})`. The web editor uses it.
+
+**Desktop: UKi draws on the card for you.** The library has the same pictures drawn on the graphics card (Vulkan,
+Direct3D 12 or Metal), no drawing code of your own needed:
+
+| | C# | Python | Godot (GDScript) |
+|---|---|---|---|
+| open the card (null / None / false when there is none) | `Uki.Gpu.TryOpen()` | `uki.Gpu.open(engine)` | `uki.use_gpu(true)` |
+| one picture (as `RenderRgba`, see-through included) | `gpu.RenderRgba(engine, character, options)` | `gpu.render_rgba(character, ...)` | `render_image` / `render_texture` |
+| keep a character's layers | `gpu.Layers(engine, character, options)` | `gpu.layers(character, ...)` | `keep_layers(character, options)` |
+| redraw them with item opacities | `layers.Mix({"Jacket": 0.3f})` | `layers.mix({"Jacket": 0.3})` | `mix({"Jacket": 0.3})` |
+
+Kept layers are built once (a few ms on the CPU); each `Mix` is then about 1.5-3 ms on the card, for fading,
+see-through or taking items off without building her again. `Owners` / `owners` / the `keep_layers` result list the
+item keys. `Mix` gives the layers' whole frame (as the layer render), not trimmed. Pictures match the CPU ones except
+for anti-aliased edges. Use a card handle from one thread at a time; build layers again after stacking add-on packs.
+
+## Custom items
+
+A folder with `items.json` and SVG art adds items to the loaded pack; each becomes a new option of an existing tab
+(a new hat, a new top). The folder's format, piece naming for colour slots and placement: `ITEM_FORMAT.md` section 2
+in the source repo.
+
+| | from a folder | from memory |
+|---|---|---|
+| C# | `engine.AddItemsFolder(folder)` | `engine.AddItems(bundleJson)` |
+| Python | `engine.add_items_folder(folder)` | `engine.add_items(bundle)` |
+| JS | (no files in the browser) | `engine.addItems({items, files})` |
+
+The bundle is `{"items": <items.json>, "files": {"<art file>": "<svg text>"}}`. Each call returns the added items
+(`id`, `label`, `tab`, `option`) and updates the engine's pack description; choose an item as any other option:
+`{"options": {"Hat": 65}}`. Option numbers follow load order, so add folders in the same order every run.
+
+## Add-on packs
+
+Packs stack: add-on packs go on top of the base pack (`PACKS.md` in the source repo). An add-on is a folder with
+`pack.json` (`{"id": "you.hats", "version": "1.0", "needs": ["kk"]}`), `items.json` and its art, or the same packed
+into one `.ukpack` file (the asset editor saves it; or `uki-pack pack <folder> <file>` from the source repo, `unpack` turns it back). `items.json` holds `add` (new
+items, as above), `change` (`{"item": "kk:Hat/12", "colors": ["FF0000"], "label": "..."}`) and `override`
+(`{"item": "<name>", "part", "art", ...}`: replaces that item).
+
+| | packs folder | from memory |
+|---|---|---|
+| C# | `engine.AddPacksFolder(folder)` | `engine.AddPacks(json)` |
+| Python | `engine.add_packs_folder(folder)` | `engine.add_packs(packs, order)` |
+| JS | (no files in the browser) | `engine.addPacks(packs, order)` |
+
+A packs folder holds packed add-ons and add-on folders; an optional `load-order.txt` lists pack ids in order,
+otherwise packs load alphabetically by id, each after the packs it needs. From memory, a pack is
+`{"pack": <pack.json>, "files": {"<name>": "<text or data URL>"}}` or `{"packed": "<base64>"}`. The call returns a
+report: `loaded`, `skipped` (with the reason: a needed pack missing or too old), `conflicts` (items changed by two
+packs; the later one wins), `errors`, `items`.
+
+Editors that change add-ons over and over (JS): `engine.restack(packs, order)` stacks the given add-ons in place of
+the ones the last `restack` stacked, the same as a fresh engine with `addPacks`, in a fraction of the time (only what
+the add-ons changed is put back; tens of milliseconds instead of reloading the base pack). The first call takes the
+engine's pack as it is then as the base, so call it on an engine with none of your add-ons yet and use `restack`, not
+`addPacks`, from then on. C ABI: `uki_restack`.
+
+Add-on items have stable names, `<pack id>:<item id>`: choose one as `{"options": {"Hat": "you.hats:cone"}}`, and a
+saved character keeps the name. If that pack is not loaded the tab keeps its default item. The base pack's own items
+stay plain numbers. In C#, `Character.Options` values are `ItemRef` (converts from and to `int`, or holds a name).
+
+## Patterns
+
+*UKi only (not in KKL).*
+
+A pattern layer is a tile repeated over one colour area of an item, clipped to it, under the item's shading and lines;
+it moves with the piece. Tiles are masks: their colours are multiplied by the layer's colour, so a white tile takes
+that colour and black stays black (a coloured tile is tinted the same way; white leaves it as drawn). Layers are part
+of the character, like tan lines, and every output draws them (pictures, layers, SVG, draw lists, the graphics card).
+
+```json
+"patterns": [
+  {"tab": "Skirt", "slot": 0, "pattern": "uki.addons:checkers", "color": "202020", "scale": 0.6},
+  {"tab": "Skirt", "slot": 0, "pattern": "uki.addons:checkers", "color": "D23C3C", "scale": 0.6, "x": 6},
+  {"tab": "Jacket", "slot": 0, "pattern": "uki.addons:stripes", "color": "3C6ED2", "scale": 0.4, "curve": true}
+]
+```
+
+- `tab`, `slot`: the item and its colour area (counted from 0). A pattern on an item also covers its parts in that colour (a
+  jacket's sleeves). Trousers have a colour per leg: put one entry on `PantsRightLeg` and one on `PantsLeftLeg`.
+- `pattern`: a tile id; `color`: `RRGGBB` or `RRGGBBAA` (see-through layer), default white.
+- `scale` (1 = as drawn), `angle` (degrees), `x`, `y` (shift in the item's units).
+- `curve`: bend the tiles over the breasts like cloth over a sphere.
+- `mirror_x`, `mirror_y`: the tile mirrored left to right / upside down, before it is turned.
+- An accessory copy has its own list, `"patterns"` in its entry under `copies` (the same fields without `tab`).
+- `group`: a number the editors write, to show entries with the same settings as one row. Nothing else reads it.
+- Layers draw in order, the last on top: the same tile twice in two colours, the second shifted by one square, makes
+  two-colour checks.
+
+**Preset tiles (UKiAddons).** Built into every library: `uki.addons:dots`, `small-dots`, `stripes`, `pinstripes`,
+`diagonal`, `checkers`, `gingham`, `grid`, `zigzag`, `hearts`, `stars`, `diamonds` (`info.patterns` lists them).
+They come with the library, no files needed; load a pack without them with `new Engine(pack, builtinAddons: false)` /
+`Engine(path, builtin_addons=False)` / `Engine.create(wasm, pack, {builtinAddons: false})` / C `uki_load_bare`.
+
+**Your own tiles** from a file (no add-on pack, no editor):
+
+| C# | Python | JS | Godot |
+|---|---|---|---|
+| `engine.AddPattern("game:dots", "dots.svg")`, or `(id, "dots.png", bytes)` | `engine.add_pattern("game:dots", path="dots.svg")`, or `data=bytes, file="dots.png"` | `engine.addPattern("game:dots", "dots.svg", svgTextOrBytes)` | `uki.add_pattern("game:dots", "res://dots.svg", 0, 0)` |
+
+Draw white where the layer's colour goes. The repeat cell defaults to the file's own size (SVG width/height or
+viewBox, PNG pixels); pass width and height to override. Use your own prefix in the id (`game:`); adding the same id
+again replaces the tile. Add-on packs can carry tiles too: `"patterns": [{"id": "dots", "label": "Dots", "art":
+"dots.svg"}]` in items.json (id becomes `<pack id>:dots`).
+
+The editor: the **Patterns** page. One row is one pattern on as many places as you tick in the list of what is worn (both
+legs, or one); tan lines, paint and body part colours work the same way.
+
+## Saving characters and outfits
+
+A character or an outfit saves as a **PNG** (a normal picture with the data inside) or as **JSON**; `open` reads both.
+
+An **outfit** is everything on the clothing pages (tops to arms & gloves), plus ears, horns, tail, wings and held
+items, with colours, settings, accessory copies and patterns. Body, hair, hairpieces, face and pose are not part of it. It
+is an object shaped like a character, with `"kind": "outfit"`. Its picture shows it on a gray mannequin.
+
+```python
+jacket = engine.outfit(anna)                      # what Anna wears
+bea = engine.wear(bea, jacket)                    # Bea wears exactly that, her own clothes come off
+bea = engine.wear(bea, jacket, add=True)          # or: it goes on, what she wears besides stays
+open("jacket.png", "wb").write(engine.save(jacket))
+f = engine.open("jacket.png")                     # {"kind": "outfit", "data": ..., "missing": {"packs": [], "items": []}}
+```
+
+| | C# | Python | JS | Godot |
+|---|---|---|---|---|
+| Take the outfit | `Outfit(character)` -> JSON | `outfit(character)` | `outfit(character)` | `outfit(character)` |
+| Put it on | `Wear(character, outfit, add)` | `wear(character, outfit, add=False)` | `wear(character, outfit, add)` | `wear(character, outfit, add)` |
+| Save | `SavePng(x, options)`, `SaveJson(x)` | `save(x, format="png", scale=0.5, ...)` | `save(x, { format, scale, ... })` | `save_bytes(x, {"format": "png"})` |
+| Your own picture | `TagPng(png, json)` | `tag_png(png, x)` | `tagPng(png, x)` | `tag_png(png, x)` |
+| Open | `Open(bytes)` -> `SavedFile` | `open(path_or_bytes)` | `open(bytes)` | `open_bytes(bytes)` |
+
+**In a running game**, no editor involved: ship outfits as files, or let players drop in their own (made in the character
+editor or by your game). For example every file in an `outfits` folder:
+
+```python
+wardrobe = {}
+for path in pathlib.Path("outfits").iterdir():
+    try:
+        f = engine.open(path)
+    except ValueError:
+        continue                                  # not a UKi file
+    if f["kind"] == "outfit":
+        wardrobe[path.stem] = f["data"]           # f["missing"]: what to tell the player
+girl = engine.wear(girl, wardrobe["jacket"])
+```
+
+- With `add`, an item of the outfit takes the place of the same kind of item (its shirt for the shirt worn); everything else
+  stays on.
+- **Missing packs.** Add-on items are saved by name. `open` lists the packs and items the engine does not have; the
+  character or outfit still works, those items are not drawn, and their names stay in the data.
+- Any other file is an error, an ordinary PNG too.
+- The data sits in a PNG text chunk (`iTXt`, keyword `UKi`). Websites and programs that save pictures again usually drop
+  it: share the file itself, or the JSON.
+- A mannequin needs a pack made with this version of the Pack Maker.
 
 ## Kisekae codes
 
@@ -227,13 +551,6 @@ one thread) expect about 2-4 times these numbers. PNG packing adds a few ms per 
 per-frame work. Pack load: 0.3 s. For animation, render frames ahead on a background thread / Web Worker and play
 them back; the engine is safe to call from several threads at once.
 
-## Known problems (beta)
-
-- Some accessories place oddly when added from scratch (hairpieces reuse another copy's position).
-- Large breasts show a faint extra outline; headphones sit on the head where Kisekae puts them on the neck.
-- The `HeadRotation` slider does not tilt the head.
-- Some colours do not reach every part of an item (a T-shirt colour paints the sleeves but not the body).
-
 ## Credits
 
 UKi stands on other people's work:
@@ -250,5 +567,5 @@ No AI-generated art, audio or other assets are used anywhere in UKi or its demos
 
 ## Licence and art
 
-The UKi code is MIT/Apache-2.0. The art comes from your Kisekae install and stays under Kisekae's terms: do not
+The UKi code is 0BSD: use it for anything, no credit needed. The art comes from your Kisekae install and stays under Kisekae's terms: do not
 redistribute a pack unless you are allowed to.

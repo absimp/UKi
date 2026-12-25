@@ -1,0 +1,1305 @@
+[
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(SeihukuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(SeihukuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(SeihukuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(SeihukuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(SeihukuBreastOption, turn)",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(SeihukuBreastOption, turn)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0') + set(SeihukuBreastOption, x) * 0.5",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(SeihukuBreastOption, x)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0') + set(SeihukuBreastOption, y) * 0.5",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(SeihukuBreastOption, y)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(SeihukuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(SeihukuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(SeihukuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(SeihukuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(SeihukuBreastOption, turn)",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(SeihukuBreastOption, turn)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1') + set(SeihukuBreastOption, x) * 0.5",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(SeihukuBreastOption, x)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1') + set(SeihukuBreastOption, y) * 0.5",
+  "when_expr": "exists('chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(SeihukuBreastOption, y)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption0",
+  "field": "hide",
+  "stage": "late",
+  "expr": "set(SeihukuDouOption, reversal2) == 1 ? 1 : 0",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption0') && has(SeihukuDouOption, reversal2)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(SeihukuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0') && has(SeihukuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(SeihukuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0') && has(SeihukuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(SeihukuDouOption, turn)",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0') && has(SeihukuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "set(SeihukuDouOption, turn) <= -10 ? -4 : (set(SeihukuDouOption, turn) <= 0 ? -3 + set(SeihukuDouOption, turn) * 0.1 : (set(SeihukuDouOption, turn) <= 10 ? -3 + set(SeihukuDouOption, turn) * 0.2 : (set(SeihukuDouOption, turn) <= 15 ? -1 + (set(SeihukuDouOption, turn) - 10) * 0.2 : 0)))",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0') && has(SeihukuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0') + set(SeihukuDouOption, x) * 0.5",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0') && has(SeihukuDouOption, x)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0') + set(SeihukuDouOption, y) * 0.5",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption0/douOption0') && has(SeihukuDouOption, y)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption1",
+  "field": "hide",
+  "stage": "late",
+  "expr": "set(SeihukuDouOption, reversal2) == 2 ? 1 : 0",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption1') && has(SeihukuDouOption, reversal2)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(SeihukuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1') && has(SeihukuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(SeihukuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1') && has(SeihukuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(SeihukuDouOption, turn)",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1') && has(SeihukuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "set(SeihukuDouOption, turn) <= -10 ? -4 : (set(SeihukuDouOption, turn) <= 0 ? -3 + set(SeihukuDouOption, turn) * 0.1 : (set(SeihukuDouOption, turn) <= 10 ? -3 + set(SeihukuDouOption, turn) * 0.2 : (set(SeihukuDouOption, turn) <= 15 ? -1 + (set(SeihukuDouOption, turn) - 10) * 0.2 : 0)))",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1') && has(SeihukuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1') + set(SeihukuDouOption, x) * 0.5",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1') && has(SeihukuDouOption, x)"
+ },
+ {
+  "path": "chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1') + set(SeihukuDouOption, y) * 0.5",
+  "when_expr": "exists('chara/dou/SeihukuDou/seihuku/seihuku/douOption1/douOption1') && has(SeihukuDouOption, y)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(VestBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(VestBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(VestBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(VestBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(VestBreastOption, turn)",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(VestBreastOption, turn)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0') + set(VestBreastOption, x) * 0.5",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(VestBreastOption, x)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0') + set(VestBreastOption, y) * 0.5",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(VestBreastOption, y)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(VestBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(VestBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(VestBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(VestBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(VestBreastOption, turn)",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(VestBreastOption, turn)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1') + set(VestBreastOption, x) * 0.5",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(VestBreastOption, x)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1') + set(VestBreastOption, y) * 0.5",
+  "when_expr": "exists('chara/mune/VestMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(VestBreastOption, y)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0",
+  "field": "hide",
+  "stage": "late",
+  "expr": "set(VestDouOption, reversal2) == 1 ? 1 : 0",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0') && has(VestDouOption, reversal2)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(VestDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(VestDouOption, size)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(VestDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(VestDouOption, size)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(VestDouOption, turn)",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(VestDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "set(VestDouOption, turn) <= -10 ? -4 : (set(VestDouOption, turn) <= 0 ? -3 + set(VestDouOption, turn) * 0.1 : (set(VestDouOption, turn) <= 10 ? -3 + set(VestDouOption, turn) * 0.2 : (set(VestDouOption, turn) <= 15 ? -1 + (set(VestDouOption, turn) - 10) * 0.2 : 0)))",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(VestDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') + set(VestDouOption, x) * 0.5",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(VestDouOption, x)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') + set(VestDouOption, y) * 0.5",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(VestDouOption, y)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1",
+  "field": "hide",
+  "stage": "late",
+  "expr": "set(VestDouOption, reversal2) == 2 ? 1 : 0",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1') && has(VestDouOption, reversal2)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(VestDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(VestDouOption, size)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(VestDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(VestDouOption, size)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(VestDouOption, turn)",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(VestDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "set(VestDouOption, turn) <= -10 ? -4 : (set(VestDouOption, turn) <= 0 ? -3 + set(VestDouOption, turn) * 0.1 : (set(VestDouOption, turn) <= 10 ? -3 + set(VestDouOption, turn) * 0.2 : (set(VestDouOption, turn) <= 15 ? -1 + (set(VestDouOption, turn) - 10) * 0.2 : 0)))",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(VestDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') + set(VestDouOption, x) * 0.5",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(VestDouOption, x)"
+ },
+ {
+  "path": "chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') + set(VestDouOption, y) * 0.5",
+  "when_expr": "exists('chara/dou/VestDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(VestDouOption, y)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(YsyatuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(YsyatuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(YsyatuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(YsyatuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(YsyatuBreastOption, turn)",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(YsyatuBreastOption, turn)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') + set(YsyatuBreastOption, x) * 0.5",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(YsyatuBreastOption, x)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') + set(YsyatuBreastOption, y) * 0.5",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(YsyatuBreastOption, y)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(YsyatuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(YsyatuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(YsyatuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(YsyatuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(YsyatuBreastOption, turn)",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(YsyatuBreastOption, turn)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') + set(YsyatuBreastOption, x) * 0.5",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(YsyatuBreastOption, x)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') + set(YsyatuBreastOption, y) * 0.5",
+  "when_expr": "exists('chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(YsyatuBreastOption, y)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0",
+  "field": "hide",
+  "stage": "late",
+  "expr": "set(YsyatuDouOption, reversal2) == 1 ? 1 : 0",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0') && has(YsyatuDouOption, reversal2)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(YsyatuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(YsyatuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(YsyatuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(YsyatuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(YsyatuDouOption, turn)",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(YsyatuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "set(YsyatuDouOption, turn) <= -10 ? -4 : (set(YsyatuDouOption, turn) <= 0 ? -3 + set(YsyatuDouOption, turn) * 0.1 : (set(YsyatuDouOption, turn) <= 10 ? -3 + set(YsyatuDouOption, turn) * 0.2 : (set(YsyatuDouOption, turn) <= 15 ? -1 + (set(YsyatuDouOption, turn) - 10) * 0.2 : 0)))",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(YsyatuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') + set(YsyatuDouOption, x) * 0.5",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(YsyatuDouOption, x)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') + set(YsyatuDouOption, y) * 0.5",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(YsyatuDouOption, y)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1",
+  "field": "hide",
+  "stage": "late",
+  "expr": "set(YsyatuDouOption, reversal2) == 2 ? 1 : 0",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1') && has(YsyatuDouOption, reversal2)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(YsyatuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(YsyatuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(YsyatuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(YsyatuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(YsyatuDouOption, turn)",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(YsyatuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "set(YsyatuDouOption, turn) <= -10 ? -4 : (set(YsyatuDouOption, turn) <= 0 ? -3 + set(YsyatuDouOption, turn) * 0.1 : (set(YsyatuDouOption, turn) <= 10 ? -3 + set(YsyatuDouOption, turn) * 0.2 : (set(YsyatuDouOption, turn) <= 15 ? -1 + (set(YsyatuDouOption, turn) - 10) * 0.2 : 0)))",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(YsyatuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') + set(YsyatuDouOption, x) * 0.5",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(YsyatuDouOption, x)"
+ },
+ {
+  "path": "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') + set(YsyatuDouOption, y) * 0.5",
+  "when_expr": "exists('chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(YsyatuDouOption, y)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(TsyatuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(TsyatuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(TsyatuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(TsyatuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(TsyatuBreastOption, turn)",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(TsyatuBreastOption, turn)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') + set(TsyatuBreastOption, x) * 0.5",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(TsyatuBreastOption, x)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') + set(TsyatuBreastOption, y) * 0.5",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption/breastOption0') && has(TsyatuBreastOption, y)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(TsyatuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(TsyatuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(TsyatuBreastOption, size) / 100)",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(TsyatuBreastOption, size)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(TsyatuBreastOption, turn)",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(TsyatuBreastOption, turn)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') + set(TsyatuBreastOption, x) * 0.5",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(TsyatuBreastOption, x)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') + set(TsyatuBreastOption, y) * 0.5",
+  "when_expr": "exists('chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption/breastOption1') && has(TsyatuBreastOption, y)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0",
+  "field": "hide",
+  "stage": "late",
+  "expr": "set(TsyatuDouOption, reversal2) == 1 ? 1 : 0",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0') && has(TsyatuDouOption, reversal2)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(TsyatuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(TsyatuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(TsyatuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(TsyatuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(TsyatuDouOption, turn)",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(TsyatuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "set(TsyatuDouOption, turn) <= -10 ? -4 : (set(TsyatuDouOption, turn) <= 0 ? -3 + set(TsyatuDouOption, turn) * 0.1 : (set(TsyatuDouOption, turn) <= 10 ? -3 + set(TsyatuDouOption, turn) * 0.2 : (set(TsyatuDouOption, turn) <= 15 ? -1 + (set(TsyatuDouOption, turn) - 10) * 0.2 : 0)))",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(TsyatuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') + set(TsyatuDouOption, x) * 0.5",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(TsyatuDouOption, x)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') + set(TsyatuDouOption, y) * 0.5",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption0/douOption0') && has(TsyatuDouOption, y)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1",
+  "field": "hide",
+  "stage": "late",
+  "expr": "set(TsyatuDouOption, reversal2) == 2 ? 1 : 0",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1') && has(TsyatuDouOption, reversal2)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "sx",
+  "stage": "late",
+  "expr": "max(0.05, set(TsyatuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(TsyatuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "sy",
+  "stage": "late",
+  "expr": "max(0.05, set(TsyatuDouOption, size) / 100)",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(TsyatuDouOption, size)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "rot",
+  "stage": "late",
+  "expr": "set(TsyatuDouOption, turn)",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(TsyatuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "set(TsyatuDouOption, turn) <= -10 ? -4 : (set(TsyatuDouOption, turn) <= 0 ? -3 + set(TsyatuDouOption, turn) * 0.1 : (set(TsyatuDouOption, turn) <= 10 ? -3 + set(TsyatuDouOption, turn) * 0.2 : (set(TsyatuDouOption, turn) <= 15 ? -1 + (set(TsyatuDouOption, turn) - 10) * 0.2 : 0)))",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(TsyatuDouOption, turn)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "x",
+  "stage": "late",
+  "expr": "x('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') + set(TsyatuDouOption, x) * 0.5",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(TsyatuDouOption, x)"
+ },
+ {
+  "path": "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1",
+  "field": "y",
+  "stage": "late",
+  "expr": "y('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') + set(TsyatuDouOption, y) * 0.5",
+  "when_expr": "exists('chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu/douOption1/douOption1') && has(TsyatuDouOption, y)"
+ },
+ {
+  "path": "chara/dou/dou_Skirt",
+  "field": "after",
+  "stage": "late",
+  "names": [
+   "VestOnePiece"
+  ],
+  "expr": "0",
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4)"
+ },
+ {
+  "path": "chara/dou/tsyatuMask/nakaMask",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ },
+ {
+  "path": "chara/dou/tsyatuNakaSen/Sen",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ },
+ {
+  "path": "chara/dou/tsyatuUeSenMask",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ },
+ {
+  "path": "chara/dou/ysyatuMask/nakaMask",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ },
+ {
+  "path": "chara/dou/ysyatuNakaSen/Sen",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ },
+ {
+  "path": "chara/dou/ysyatuUeSenMask",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ },
+ {
+  "path": "chara/dou/vestMask/nakaMask",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ },
+ {
+  "path": "chara/dou/vestNakaSen/Sen",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ },
+ {
+  "path": "chara/dou/vestUeSenMask",
+  "field": "jump",
+  "stage": "late",
+  "table": [
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3
+  ],
+  "expr": "table[opt(Waist)] + 6",
+  "table2": [
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    0,
+    0,
+    30,
+    31,
+    32
+   ]
+  ],
+  "when_expr": "(worn(Skirt) && set(Skirt, depth) == 4 || worn(Zubon) && set(Zubon, depth) == 4) && table[opt(Waist)] > 0 && !(worn(Tsyatu) && table2[0][opt(TsyatuSkirt)] != 0) && !(worn(Ysyatu) && table2[0][opt(YsyatuSkirt)] != 0) && !(worn(Vest) && table2[0][opt(VestSkirt)] != 0)"
+ }
+]

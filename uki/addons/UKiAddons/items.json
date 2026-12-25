@@ -1,0 +1,1174 @@
+{
+ "add": [
+  {
+   "id": "item1",
+   "label": "Noelle's Horns",
+   "based_on": "kk:Horns/25",
+   "slots": {
+    "chara/head/Horn/Horn0/Horn/Horn": {
+     "1": "item1_head_Horn_Horn0_Horn_Horn_1.svg"
+    },
+    "chara/head/Horn/Horn1/Horn/Horn": {
+     "1": "item1_head_Horn_Horn1_Horn_Horn_1.svg"
+    }
+   }
+  },
+  {
+   "id": "item2",
+   "label": "Noelle Mouth",
+   "based_on": "kk:Mouth/16",
+   "slots": {
+    "chara/head/mouth": {
+     "1": "item2_mouth_1.svg"
+    }
+   }
+  },
+  {
+   "id": "hoof_r",
+   "label": "Hoof, right",
+   "based_on": "kk:RightShoe/0",
+   "scratch": true,
+   "pair": "hoof_l",
+   "slots": {
+    "chara/ashi0/foot/actual/foot/Kutu": {
+     "2": "hoof_front.svg"
+    },
+    "chara/ashi0/foot/actual/foot/Kutu@ashi31_1:1152": {
+     "2": "hoof_side.svg"
+    },
+    "chara/ashi0/leg_huku/actual/leg/Kutu@ashi31_1:1346": {
+     "2": "empty.svg",
+     "3": "empty.svg",
+     "4": "empty.svg",
+     "5": "empty.svg",
+     "6": "empty.svg",
+     "7": "empty.svg",
+     "8": "empty.svg",
+     "9": "empty.svg",
+     "10": "empty.svg",
+     "11": "empty.svg",
+     "12": "empty.svg",
+     "13": "empty.svg",
+     "14": "empty.svg",
+     "15": "empty.svg"
+    },
+    "chara/ashi0/leg/actual/leg/Kutu@ashi31_1:917": {
+     "2": "empty.svg",
+     "3": "empty.svg",
+     "4": "empty.svg",
+     "5": "empty.svg",
+     "6": "empty.svg",
+     "7": "empty.svg",
+     "8": "empty.svg",
+     "9": "empty.svg",
+     "10": "empty.svg",
+     "11": "empty.svg",
+     "12": "empty.svg",
+     "13": "empty.svg"
+    }
+   }
+  },
+  {
+   "id": "hoof_l",
+   "label": "Hoof, left",
+   "based_on": "kk:LeftShoe/0",
+   "scratch": true,
+   "pair": "hoof_r",
+   "slots": {
+    "chara/ashi1/foot/actual/foot/Kutu": {
+     "2": "hoof_front.svg"
+    },
+    "chara/ashi1/foot/actual/foot/Kutu@ashi31_1:1152": {
+     "2": "hoof_side.svg"
+    },
+    "chara/ashi1/leg_huku/actual/leg/Kutu@ashi31_1:1346": {
+     "2": "empty.svg",
+     "3": "empty.svg",
+     "4": "empty.svg",
+     "5": "empty.svg",
+     "6": "empty.svg",
+     "7": "empty.svg",
+     "8": "empty.svg",
+     "9": "empty.svg",
+     "10": "empty.svg",
+     "11": "empty.svg",
+     "12": "empty.svg",
+     "13": "empty.svg",
+     "14": "empty.svg",
+     "15": "empty.svg"
+    },
+    "chara/ashi1/leg/actual/leg/Kutu@ashi31_1:917": {
+     "2": "empty.svg",
+     "3": "empty.svg",
+     "4": "empty.svg",
+     "5": "empty.svg",
+     "6": "empty.svg",
+     "7": "empty.svg",
+     "8": "empty.svg",
+     "9": "empty.svg",
+     "10": "empty.svg",
+     "11": "empty.svg",
+     "12": "empty.svg",
+     "13": "empty.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_bangs",
+   "label": "Godette bangs (streak)",
+   "based_on": "kk:Bangs/48",
+   "slots": {
+    "chara/head/Bangs/bangs": {
+     "1": "godette_bangs.svg"
+    },
+    "chara/head/Bangs/bangs/color2_0/#2": {
+     "1": "godette_bangs_strand.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_hair",
+   "label": "Godette hair (streak)",
+   "based_on": "kk:Hair/2",
+   "slots": {
+    "chara/head/hair": {
+     "1": "godette_hair.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_lashes",
+   "label": "Godette lashes",
+   "based_on": "kk:Eyelashes/0",
+   "slots": {
+    "chara/head/eye0/eye0/eyelash": {
+     "1": "godette_lash.svg"
+    },
+    "chara/head/eye1/eye0/eyelash": {
+     "1": "godette_lash.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_iris_r",
+   "label": "Godette iris, right",
+   "based_on": "kk:RightIris/38",
+   "pair": "godette_iris_l",
+   "slots": {
+    "chara/head/eye0/eyeball/hitomi": {
+     "1": "godette_iris.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_iris_l",
+   "label": "Godette iris, left",
+   "based_on": "kk:LeftIris/38",
+   "pair": "godette_iris_r",
+   "slots": {
+    "chara/head/eye1/eyeball/hitomi": {
+     "1": "godette_iris.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_tie",
+   "label": "Godette ribbon tie",
+   "based_on": "kk:Tie/8",
+   "slots": {
+    "chara/mune/Necktie0": {
+     "1": "godette_brooch.svg"
+    },
+    "chara/mune/Necktie0/necktie": {
+     "1": "godette_tie.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_shirt",
+   "label": "Godette shirt (yoke)",
+   "based_on": "kk:Shirt/0",
+   "slots": {
+    "chara/mune/YsyatuMune/ysyatu0/ysyatu": {
+     "1": "godette_shirt_0_1.svg",
+     "2": "godette_shirt_0_2.svg",
+     "3": "godette_shirt_0_3.svg",
+     "4": "godette_shirt_0_4.svg",
+     "5": "godette_shirt_0_5.svg",
+     "6": "godette_shirt_0_6.svg",
+     "7": "godette_shirt_0_7.svg",
+     "8": "godette_shirt_0_8.svg",
+     "9": "godette_shirt_0_9.svg",
+     "10": "godette_shirt_0_10.svg",
+     "11": "godette_shirt_0_11.svg",
+     "12": "godette_shirt_0_12.svg",
+     "13": "godette_shirt_0_13.svg",
+     "14": "godette_shirt_0_14.svg",
+     "15": "godette_shirt_0_15.svg"
+    },
+    "chara/mune/YsyatuMune/ysyatu1/ysyatu": {
+     "1": "godette_shirt_1_1.svg",
+     "2": "godette_shirt_1_2.svg",
+     "3": "godette_shirt_1_3.svg",
+     "4": "godette_shirt_1_4.svg",
+     "5": "godette_shirt_1_5.svg",
+     "6": "godette_shirt_1_6.svg",
+     "7": "godette_shirt_1_7.svg",
+     "8": "godette_shirt_1_8.svg",
+     "9": "godette_shirt_1_9.svg",
+     "10": "godette_shirt_1_10.svg",
+     "11": "godette_shirt_1_11.svg",
+     "12": "godette_shirt_1_12.svg",
+     "13": "godette_shirt_1_13.svg",
+     "14": "godette_shirt_1_14.svg",
+     "15": "godette_shirt_1_15.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "godette_shirt_dou.svg"
+    },
+    "chara/mune/YsyatuMune/ysyatu0/ysyatu/right0": {
+     "1": "godette_none.svg"
+    },
+    "chara/mune/YsyatuMune/ysyatu0/ysyatu/right1": {
+     "1": "godette_none.svg"
+    },
+    "chara/mune/YsyatuMune/ysyatu1/ysyatu/right0": {
+     "1": "godette_none.svg"
+    },
+    "chara/mune/YsyatuMune/ysyatu1/ysyatu/right1": {
+     "1": "godette_none.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:22": {
+     "1": "godette_shirt_dou_34.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:34": {
+     "1": "godette_shirt_dou_1.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:30": {
+     "1": "godette_shirt_dou_2.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:41": {
+     "1": "godette_shirt_dou_3.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:48": {
+     "1": "godette_shirt_dou_4.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_collar",
+   "label": "Godette collar (colour 2)",
+   "based_on": "kk:ShirtCollar/1",
+   "slots": {
+    "chara/mune/YsyatuMune2/ysyatu/ysyatu0/option/option": {
+     "1": "godette_collar_0_1.svg",
+     "2": "godette_collar_0_2.svg",
+     "3": "godette_collar_0_3.svg",
+     "4": "godette_collar_0_4.svg",
+     "5": "godette_collar_0_5.svg",
+     "6": "godette_collar_0_6.svg"
+    },
+    "chara/mune/YsyatuMune2/ysyatu/ysyatu1/option/option": {
+     "1": "godette_collar_1_1.svg",
+     "2": "godette_collar_1_2.svg",
+     "3": "godette_collar_1_3.svg",
+     "4": "godette_collar_1_4.svg",
+     "5": "godette_collar_1_5.svg",
+     "6": "godette_collar_1_6.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_shorts",
+   "label": "Godette shorts (buttons)",
+   "based_on": "kk:Pants/4",
+   "slots": {
+    "chara/dou/dou_Skirt/Zubon/Zubon0": {
+     "1": "godette_shorts_hips_0_3.svg",
+     "2": "godette_shorts_hips_0_2.svg",
+     "3": "godette_shorts_hips1.svg",
+     "4": "godette_shorts_hips_0_4.svg",
+     "5": "godette_shorts_hips_0_5.svg"
+    },
+    "chara/dou/dou_Skirt/Zubon/Zubon1": {
+     "1": "godette_shorts_hips_1_3.svg",
+     "2": "godette_shorts_hips_1_2.svg",
+     "3": "godette_shorts_hips1.svg",
+     "4": "godette_shorts_hips_1_4.svg",
+     "5": "godette_shorts_hips_1_5.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_shorts_r",
+   "label": "Godette shorts leg, right",
+   "based_on": "kk:PantsRightLeg/12",
+   "pair": "godette_shorts_l",
+   "slots": {
+    "chara/ashi0/thigh/actual/thigh/Zubon": {
+     "1": "godette_shorts_leg.svg",
+     "2": "godette_shorts_leg.svg",
+     "3": "godette_shorts_leg.svg",
+     "4": "godette_shorts_leg.svg",
+     "5": "godette_shorts_leg.svg",
+     "6": "godette_shorts_leg.svg",
+     "7": "godette_shorts_leg.svg",
+     "8": "godette_shorts_leg.svg",
+     "9": "godette_shorts_leg.svg",
+     "10": "godette_shorts_leg.svg",
+     "11": "godette_shorts_leg.svg",
+     "12": "godette_shorts_leg.svg",
+     "13": "godette_shorts_leg.svg",
+     "14": "godette_shorts_leg.svg",
+     "15": "godette_shorts_leg.svg",
+     "16": "godette_shorts_leg.svg",
+     "17": "godette_shorts_leg.svg",
+     "18": "godette_shorts_leg.svg",
+     "19": "godette_shorts_leg.svg",
+     "20": "godette_shorts_leg.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Zubon@ashi31_1:1463": {
+     "5": "godette_shorts_leg.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Zubon@ashi31_1:1502": {
+     "5": "godette_shorts_leg.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Zubon@ashi31_1:1696": {
+     "5": "godette_shorts_leg_0_1696.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Zubon@ashi31_1:1831": {
+     "5": "godette_shorts_leg_0_1831.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Zubon@ashi31_1:1895": {
+     "5": "godette_shorts_leg_0_1895.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Zubon@ashi31_1:2137": {
+     "5": "godette_shorts_leg_0_2137.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_shorts_l",
+   "label": "Godette shorts leg, left",
+   "based_on": "kk:PantsLeftLeg/12",
+   "pair": "godette_shorts_r",
+   "slots": {
+    "chara/ashi1/thigh/actual/thigh/Zubon": {
+     "1": "godette_shorts_leg.svg",
+     "2": "godette_shorts_leg.svg",
+     "3": "godette_shorts_leg.svg",
+     "4": "godette_shorts_leg.svg",
+     "5": "godette_shorts_leg.svg",
+     "6": "godette_shorts_leg.svg",
+     "7": "godette_shorts_leg.svg",
+     "8": "godette_shorts_leg.svg",
+     "9": "godette_shorts_leg.svg",
+     "10": "godette_shorts_leg.svg",
+     "11": "godette_shorts_leg.svg",
+     "12": "godette_shorts_leg.svg",
+     "13": "godette_shorts_leg.svg",
+     "14": "godette_shorts_leg.svg",
+     "15": "godette_shorts_leg.svg",
+     "16": "godette_shorts_leg.svg",
+     "17": "godette_shorts_leg.svg",
+     "18": "godette_shorts_leg.svg",
+     "19": "godette_shorts_leg.svg",
+     "20": "godette_shorts_leg.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Zubon@ashi31_1:1463": {
+     "5": "godette_shorts_leg.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Zubon@ashi31_1:1502": {
+     "5": "godette_shorts_leg.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Zubon@ashi31_1:1696": {
+     "5": "godette_shorts_leg_1_1696.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Zubon@ashi31_1:1831": {
+     "5": "godette_shorts_leg_1_1831.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Zubon@ashi31_1:1895": {
+     "5": "godette_shorts_leg_1_1895.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Zubon@ashi31_1:2137": {
+     "5": "godette_shorts_leg_1_2137.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_sock_r",
+   "label": "Godette thigh-high, right",
+   "based_on": "kk:RightSock/51",
+   "pair": "godette_sock_l",
+   "slots": {
+    "chara/ashi0/thigh/actual/thigh/Socks": {
+     "27": "godette_sock_0_0.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Socks@ashi31_1:1423": {
+     "27": "godette_sock_0_1.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Socks@ashi31_1:1474": {
+     "27": "godette_sock_0_2.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Socks@ashi31_1:1623": {
+     "27": "godette_sock_0_3.svg"
+    },
+    "chara/ashi0/thigh/actual/thigh/Socks@ashi31_1:2051": {
+     "27": "godette_sock_0_4.svg"
+    },
+    "chara/ashi0/leg/actual/leg/Socks": {
+     "4": "godette_sockleg_0_0.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_sock_l",
+   "label": "Godette thigh-high, left",
+   "based_on": "kk:LeftSock/51",
+   "pair": "godette_sock_r",
+   "slots": {
+    "chara/ashi1/thigh/actual/thigh/Socks": {
+     "27": "godette_sock_1_0.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Socks@ashi31_1:1423": {
+     "27": "godette_sock_1_1.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Socks@ashi31_1:1474": {
+     "27": "godette_sock_1_2.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Socks@ashi31_1:1623": {
+     "27": "godette_sock_1_3.svg"
+    },
+    "chara/ashi1/thigh/actual/thigh/Socks@ashi31_1:2051": {
+     "27": "godette_sock_1_4.svg"
+    },
+    "chara/ashi1/leg/actual/leg/Socks": {
+     "4": "godette_sockleg_1_0.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_sleeve_r",
+   "label": "Godette sleeve, right",
+   "based_on": "kk:ShirtRightSleeve/26",
+   "pair": "godette_sleeve_l",
+   "slots": {
+    "chara/handm0_0/hand/arm2/actual/arm2/Ysyatu": {
+     "4": "godette_sleeve_r.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_sleeve_l",
+   "label": "Godette sleeve, left",
+   "based_on": "kk:ShirtLeftSleeve/26",
+   "pair": "godette_sleeve_r",
+   "slots": {
+    "chara/handm0_1/hand/arm2/actual/arm2/Ysyatu": {
+     "4": "godette_sleeve_l.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_glove_r",
+   "label": "Godette glove (fingerless, nails), right",
+   "based_on": "kk:RightGlove/7",
+   "pair": "godette_glove_l",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Glove": {
+     "17": "godette_glove_cuff.svg"
+    },
+    "chara/handm1_0/hand/arm0/hand/actual": {
+     "1": "godette_glove_1.svg",
+     "2": "godette_glove_2.svg",
+     "3": "godette_glove_3.svg",
+     "4": "godette_glove_4.svg",
+     "5": "godette_glove_5.svg",
+     "6": "godette_glove_6.svg",
+     "7": "godette_glove_7.svg",
+     "8": "godette_glove_8.svg",
+     "9": "godette_glove_9.svg",
+     "10": "godette_glove_10.svg",
+     "11": "godette_glove_11.svg",
+     "12": "godette_glove_12.svg",
+     "13": "godette_glove_13.svg",
+     "14": "godette_glove_14.svg",
+     "15": "godette_glove_15.svg",
+     "16": "godette_glove_16.svg",
+     "17": "godette_glove_17.svg",
+     "18": "godette_glove_18.svg",
+     "19": "godette_glove_19.svg",
+     "20": "godette_glove_20.svg",
+     "21": "godette_glove_21.svg",
+     "22": "godette_glove_22.svg",
+     "23": "godette_glove_23.svg",
+     "24": "godette_glove_24.svg",
+     "25": "godette_glove_25.svg",
+     "26": "godette_glove_26.svg",
+     "27": "godette_glove_27.svg",
+     "28": "godette_glove_28.svg",
+     "29": "godette_glove_29.svg",
+     "30": "godette_glove_30.svg",
+     "31": "godette_glove_31.svg",
+     "32": "godette_glove_32.svg",
+     "33": "godette_glove_33.svg",
+     "34": "godette_glove_34.svg",
+     "35": "godette_glove_35.svg",
+     "36": "godette_glove_36.svg",
+     "37": "godette_glove_37.svg",
+     "38": "godette_glove_38.svg",
+     "39": "godette_glove_39.svg",
+     "40": "godette_glove_40.svg",
+     "41": "godette_glove_41.svg",
+     "42": "godette_glove_42.svg",
+     "43": "godette_glove_43.svg",
+     "44": "godette_glove_44.svg",
+     "45": "godette_glove_45.svg",
+     "46": "godette_glove_46.svg",
+     "47": "godette_glove_47.svg",
+     "48": "godette_glove_48.svg",
+     "49": "godette_glove_49.svg",
+     "50": "godette_glove_50.svg",
+     "51": "godette_glove_51.svg",
+     "52": "godette_glove_52.svg",
+     "53": "godette_glove_53.svg",
+     "54": "godette_glove_54.svg",
+     "55": "godette_glove_55.svg",
+     "56": "godette_glove_56.svg",
+     "57": "godette_glove_57.svg",
+     "59": "godette_glove_59.svg",
+     "60": "godette_glove_60.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_glove_l",
+   "label": "Godette glove (fingerless, nails), left",
+   "based_on": "kk:LeftGlove/7",
+   "pair": "godette_glove_r",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Glove": {
+     "17": "godette_glove_cuff.svg"
+    },
+    "chara/handm1_1/hand/arm0/hand/actual": {
+     "1": "godette_glove_1.svg",
+     "2": "godette_glove_2.svg",
+     "3": "godette_glove_3.svg",
+     "4": "godette_glove_4.svg",
+     "5": "godette_glove_5.svg",
+     "6": "godette_glove_6.svg",
+     "7": "godette_glove_7.svg",
+     "8": "godette_glove_8.svg",
+     "9": "godette_glove_9.svg",
+     "10": "godette_glove_10.svg",
+     "11": "godette_glove_11.svg",
+     "12": "godette_glove_12.svg",
+     "13": "godette_glove_13.svg",
+     "14": "godette_glove_14.svg",
+     "15": "godette_glove_15.svg",
+     "16": "godette_glove_16.svg",
+     "17": "godette_glove_17.svg",
+     "18": "godette_glove_18.svg",
+     "19": "godette_glove_19.svg",
+     "20": "godette_glove_20.svg",
+     "21": "godette_glove_21.svg",
+     "22": "godette_glove_22.svg",
+     "23": "godette_glove_23.svg",
+     "24": "godette_glove_24.svg",
+     "25": "godette_glove_25.svg",
+     "26": "godette_glove_26.svg",
+     "27": "godette_glove_27.svg",
+     "28": "godette_glove_28.svg",
+     "29": "godette_glove_29.svg",
+     "30": "godette_glove_30.svg",
+     "31": "godette_glove_31.svg",
+     "32": "godette_glove_32.svg",
+     "33": "godette_glove_33.svg",
+     "34": "godette_glove_34.svg",
+     "35": "godette_glove_35.svg",
+     "36": "godette_glove_36.svg",
+     "37": "godette_glove_37.svg",
+     "38": "godette_glove_38.svg",
+     "39": "godette_glove_39.svg",
+     "40": "godette_glove_40.svg",
+     "41": "godette_glove_41.svg",
+     "42": "godette_glove_42.svg",
+     "43": "godette_glove_43.svg",
+     "44": "godette_glove_44.svg",
+     "45": "godette_glove_45.svg",
+     "46": "godette_glove_46.svg",
+     "47": "godette_glove_47.svg",
+     "48": "godette_glove_48.svg",
+     "49": "godette_glove_49.svg",
+     "50": "godette_glove_50.svg",
+     "51": "godette_glove_51.svg",
+     "52": "godette_glove_52.svg",
+     "53": "godette_glove_53.svg",
+     "54": "godette_glove_54.svg",
+     "55": "godette_glove_55.svg",
+     "56": "godette_glove_56.svg",
+     "57": "godette_glove_57.svg",
+     "59": "godette_glove_59.svg",
+     "60": "godette_glove_60.svg"
+    }
+   }
+  },
+  {
+   "id": "glove16_nails_r",
+   "label": "Glove 16 with painted nails, right",
+   "based_on": "kk:RightGlove/15",
+   "pair": "glove16_nails_l",
+   "slots": {
+    "chara/handm1_0/hand/arm0/hand/actual": {
+     "1": "glove16_nails_1.svg",
+     "2": "glove16_nails_2.svg",
+     "3": "glove16_nails_3.svg",
+     "4": "glove16_nails_4.svg",
+     "5": "glove16_nails_5.svg",
+     "6": "glove16_nails_6.svg",
+     "7": "glove16_nails_7.svg",
+     "8": "glove16_nails_8.svg",
+     "9": "glove16_nails_9.svg",
+     "10": "glove16_nails_10.svg",
+     "11": "glove16_nails_11.svg",
+     "12": "glove16_nails_12.svg",
+     "13": "glove16_nails_13.svg",
+     "14": "glove16_nails_14.svg",
+     "15": "glove16_nails_15.svg",
+     "16": "glove16_nails_16.svg",
+     "17": "glove16_nails_17.svg",
+     "18": "glove16_nails_18.svg",
+     "19": "glove16_nails_19.svg",
+     "20": "glove16_nails_20.svg",
+     "21": "glove16_nails_21.svg",
+     "22": "glove16_nails_22.svg",
+     "23": "glove16_nails_23.svg",
+     "24": "glove16_nails_24.svg",
+     "25": "glove16_nails_25.svg",
+     "26": "glove16_nails_26.svg",
+     "27": "glove16_nails_27.svg",
+     "28": "glove16_nails_28.svg",
+     "29": "glove16_nails_29.svg",
+     "30": "glove16_nails_30.svg",
+     "31": "glove16_nails_31.svg",
+     "32": "glove16_nails_32.svg",
+     "33": "glove16_nails_33.svg",
+     "34": "glove16_nails_34.svg",
+     "35": "glove16_nails_35.svg",
+     "36": "glove16_nails_36.svg",
+     "37": "glove16_nails_37.svg",
+     "38": "glove16_nails_38.svg",
+     "39": "glove16_nails_39.svg",
+     "40": "glove16_nails_40.svg",
+     "41": "glove16_nails_41.svg",
+     "42": "glove16_nails_42.svg",
+     "43": "glove16_nails_43.svg",
+     "44": "glove16_nails_44.svg",
+     "45": "glove16_nails_45.svg",
+     "46": "glove16_nails_46.svg",
+     "47": "glove16_nails_47.svg",
+     "48": "glove16_nails_48.svg",
+     "49": "glove16_nails_49.svg",
+     "50": "glove16_nails_50.svg",
+     "51": "glove16_nails_51.svg",
+     "52": "glove16_nails_52.svg",
+     "53": "glove16_nails_53.svg",
+     "54": "glove16_nails_54.svg",
+     "55": "glove16_nails_55.svg",
+     "56": "glove16_nails_56.svg",
+     "57": "glove16_nails_57.svg",
+     "59": "glove16_nails_59.svg",
+     "60": "glove16_nails_60.svg"
+    }
+   }
+  },
+  {
+   "id": "glove16_nails_l",
+   "label": "Glove 16 with painted nails, left",
+   "based_on": "kk:LeftGlove/15",
+   "pair": "glove16_nails_r",
+   "slots": {
+    "chara/handm1_1/hand/arm0/hand/actual": {
+     "1": "glove16_nails_1.svg",
+     "2": "glove16_nails_2.svg",
+     "3": "glove16_nails_3.svg",
+     "4": "glove16_nails_4.svg",
+     "5": "glove16_nails_5.svg",
+     "6": "glove16_nails_6.svg",
+     "7": "glove16_nails_7.svg",
+     "8": "glove16_nails_8.svg",
+     "9": "glove16_nails_9.svg",
+     "10": "glove16_nails_10.svg",
+     "11": "glove16_nails_11.svg",
+     "12": "glove16_nails_12.svg",
+     "13": "glove16_nails_13.svg",
+     "14": "glove16_nails_14.svg",
+     "15": "glove16_nails_15.svg",
+     "16": "glove16_nails_16.svg",
+     "17": "glove16_nails_17.svg",
+     "18": "glove16_nails_18.svg",
+     "19": "glove16_nails_19.svg",
+     "20": "glove16_nails_20.svg",
+     "21": "glove16_nails_21.svg",
+     "22": "glove16_nails_22.svg",
+     "23": "glove16_nails_23.svg",
+     "24": "glove16_nails_24.svg",
+     "25": "glove16_nails_25.svg",
+     "26": "glove16_nails_26.svg",
+     "27": "glove16_nails_27.svg",
+     "28": "glove16_nails_28.svg",
+     "29": "glove16_nails_29.svg",
+     "30": "glove16_nails_30.svg",
+     "31": "glove16_nails_31.svg",
+     "32": "glove16_nails_32.svg",
+     "33": "glove16_nails_33.svg",
+     "34": "glove16_nails_34.svg",
+     "35": "glove16_nails_35.svg",
+     "36": "glove16_nails_36.svg",
+     "37": "glove16_nails_37.svg",
+     "38": "glove16_nails_38.svg",
+     "39": "glove16_nails_39.svg",
+     "40": "glove16_nails_40.svg",
+     "41": "glove16_nails_41.svg",
+     "42": "glove16_nails_42.svg",
+     "43": "glove16_nails_43.svg",
+     "44": "glove16_nails_44.svg",
+     "45": "glove16_nails_45.svg",
+     "46": "glove16_nails_46.svg",
+     "47": "glove16_nails_47.svg",
+     "48": "glove16_nails_48.svg",
+     "49": "glove16_nails_49.svg",
+     "50": "glove16_nails_50.svg",
+     "51": "glove16_nails_51.svg",
+     "52": "glove16_nails_52.svg",
+     "53": "glove16_nails_53.svg",
+     "54": "glove16_nails_54.svg",
+     "55": "glove16_nails_55.svg",
+     "56": "glove16_nails_56.svg",
+     "57": "glove16_nails_57.svg",
+     "59": "glove16_nails_59.svg",
+     "60": "glove16_nails_60.svg"
+    }
+   }
+  },
+  {
+   "id": "fingerless_nails_r",
+   "label": "Fingerless glove, painted nails, right",
+   "based_on": "kk:RightGlove/16",
+   "pair": "fingerless_nails_l",
+   "slots": {
+    "chara/handm1_0/hand/arm0/hand/actual": {
+     "1": "fingerless_nails_1.svg",
+     "2": "fingerless_nails_2.svg",
+     "3": "fingerless_nails_3.svg",
+     "4": "fingerless_nails_4.svg",
+     "5": "fingerless_nails_5.svg",
+     "6": "fingerless_nails_6.svg",
+     "7": "fingerless_nails_7.svg",
+     "8": "fingerless_nails_8.svg",
+     "9": "fingerless_nails_9.svg",
+     "10": "fingerless_nails_10.svg",
+     "11": "fingerless_nails_11.svg",
+     "12": "fingerless_nails_12.svg",
+     "13": "fingerless_nails_13.svg",
+     "14": "fingerless_nails_14.svg",
+     "15": "fingerless_nails_15.svg",
+     "16": "fingerless_nails_16.svg",
+     "17": "fingerless_nails_17.svg",
+     "18": "fingerless_nails_18.svg",
+     "19": "fingerless_nails_19.svg",
+     "20": "fingerless_nails_20.svg",
+     "21": "fingerless_nails_21.svg",
+     "22": "fingerless_nails_22.svg",
+     "23": "fingerless_nails_23.svg",
+     "24": "fingerless_nails_24.svg",
+     "25": "fingerless_nails_25.svg",
+     "26": "fingerless_nails_26.svg",
+     "27": "fingerless_nails_27.svg",
+     "28": "fingerless_nails_28.svg",
+     "29": "fingerless_nails_29.svg",
+     "30": "fingerless_nails_30.svg",
+     "31": "fingerless_nails_31.svg",
+     "32": "fingerless_nails_32.svg",
+     "33": "fingerless_nails_33.svg",
+     "34": "fingerless_nails_34.svg",
+     "35": "fingerless_nails_35.svg",
+     "36": "fingerless_nails_36.svg",
+     "37": "fingerless_nails_37.svg",
+     "38": "fingerless_nails_38.svg",
+     "39": "fingerless_nails_39.svg",
+     "40": "fingerless_nails_40.svg",
+     "41": "fingerless_nails_41.svg",
+     "42": "fingerless_nails_42.svg",
+     "43": "fingerless_nails_43.svg",
+     "44": "fingerless_nails_30.svg",
+     "45": "fingerless_nails_45.svg",
+     "46": "fingerless_nails_46.svg",
+     "47": "fingerless_nails_47.svg",
+     "48": "fingerless_nails_48.svg",
+     "49": "fingerless_nails_49.svg",
+     "50": "fingerless_nails_50.svg",
+     "51": "fingerless_nails_51.svg",
+     "52": "fingerless_nails_52.svg",
+     "53": "fingerless_nails_53.svg",
+     "54": "fingerless_nails_54.svg",
+     "55": "fingerless_nails_55.svg",
+     "56": "fingerless_nails_56.svg",
+     "57": "fingerless_nails_57.svg",
+     "59": "fingerless_nails_59.svg",
+     "60": "fingerless_nails_60.svg"
+    }
+   }
+  },
+  {
+   "id": "fingerless_nails_l",
+   "label": "Fingerless glove, painted nails, left",
+   "based_on": "kk:LeftGlove/16",
+   "pair": "fingerless_nails_r",
+   "slots": {
+    "chara/handm1_1/hand/arm0/hand/actual": {
+     "1": "fingerless_nails_1.svg",
+     "2": "fingerless_nails_2.svg",
+     "3": "fingerless_nails_3.svg",
+     "4": "fingerless_nails_4.svg",
+     "5": "fingerless_nails_5.svg",
+     "6": "fingerless_nails_6.svg",
+     "7": "fingerless_nails_7.svg",
+     "8": "fingerless_nails_8.svg",
+     "9": "fingerless_nails_9.svg",
+     "10": "fingerless_nails_10.svg",
+     "11": "fingerless_nails_11.svg",
+     "12": "fingerless_nails_12.svg",
+     "13": "fingerless_nails_13.svg",
+     "14": "fingerless_nails_14.svg",
+     "15": "fingerless_nails_15.svg",
+     "16": "fingerless_nails_16.svg",
+     "17": "fingerless_nails_17.svg",
+     "18": "fingerless_nails_18.svg",
+     "19": "fingerless_nails_19.svg",
+     "20": "fingerless_nails_20.svg",
+     "21": "fingerless_nails_21.svg",
+     "22": "fingerless_nails_22.svg",
+     "23": "fingerless_nails_23.svg",
+     "24": "fingerless_nails_24.svg",
+     "25": "fingerless_nails_25.svg",
+     "26": "fingerless_nails_26.svg",
+     "27": "fingerless_nails_27.svg",
+     "28": "fingerless_nails_28.svg",
+     "29": "fingerless_nails_29.svg",
+     "30": "fingerless_nails_30.svg",
+     "31": "fingerless_nails_31.svg",
+     "32": "fingerless_nails_32.svg",
+     "33": "fingerless_nails_33.svg",
+     "34": "fingerless_nails_34.svg",
+     "35": "fingerless_nails_35.svg",
+     "36": "fingerless_nails_36.svg",
+     "37": "fingerless_nails_37.svg",
+     "38": "fingerless_nails_38.svg",
+     "39": "fingerless_nails_39.svg",
+     "40": "fingerless_nails_40.svg",
+     "41": "fingerless_nails_41.svg",
+     "42": "fingerless_nails_42.svg",
+     "43": "fingerless_nails_43.svg",
+     "44": "fingerless_nails_30.svg",
+     "45": "fingerless_nails_45.svg",
+     "46": "fingerless_nails_46.svg",
+     "47": "fingerless_nails_47.svg",
+     "48": "fingerless_nails_48.svg",
+     "49": "fingerless_nails_49.svg",
+     "50": "fingerless_nails_50.svg",
+     "51": "fingerless_nails_51.svg",
+     "52": "fingerless_nails_52.svg",
+     "53": "fingerless_nails_53.svg",
+     "54": "fingerless_nails_54.svg",
+     "55": "fingerless_nails_55.svg",
+     "56": "fingerless_nails_56.svg",
+     "57": "fingerless_nails_57.svg",
+     "59": "fingerless_nails_59.svg",
+     "60": "fingerless_nails_60.svg"
+    }
+   }
+  },
+  {
+   "id": "fingerless_r",
+   "label": "Fingerless glove, right",
+   "based_on": "kk:RightGlove/16",
+   "pair": "fingerless_l",
+   "slots": {
+    "chara/handm1_0/hand/arm0/hand/actual": {
+     "1": "fingerless_1.svg",
+     "2": "fingerless_2.svg",
+     "3": "fingerless_3.svg",
+     "4": "fingerless_4.svg",
+     "5": "fingerless_5.svg",
+     "6": "fingerless_6.svg",
+     "7": "fingerless_7.svg",
+     "8": "fingerless_8.svg",
+     "9": "fingerless_9.svg",
+     "10": "fingerless_10.svg",
+     "11": "fingerless_11.svg",
+     "12": "fingerless_12.svg",
+     "13": "fingerless_13.svg",
+     "14": "fingerless_14.svg",
+     "15": "fingerless_15.svg",
+     "16": "fingerless_16.svg",
+     "17": "fingerless_17.svg",
+     "18": "fingerless_18.svg",
+     "19": "fingerless_19.svg",
+     "20": "fingerless_20.svg",
+     "21": "fingerless_21.svg",
+     "22": "fingerless_22.svg",
+     "23": "fingerless_23.svg",
+     "24": "fingerless_24.svg",
+     "25": "fingerless_25.svg",
+     "26": "fingerless_26.svg",
+     "27": "fingerless_27.svg",
+     "28": "fingerless_28.svg",
+     "29": "fingerless_29.svg",
+     "30": "fingerless_30.svg",
+     "31": "fingerless_31.svg",
+     "32": "fingerless_32.svg",
+     "33": "fingerless_33.svg",
+     "34": "fingerless_34.svg",
+     "35": "fingerless_35.svg",
+     "36": "fingerless_36.svg",
+     "37": "fingerless_37.svg",
+     "38": "fingerless_38.svg",
+     "39": "fingerless_39.svg",
+     "40": "fingerless_40.svg",
+     "41": "fingerless_41.svg",
+     "42": "fingerless_42.svg",
+     "43": "fingerless_43.svg",
+     "44": "fingerless_30.svg",
+     "45": "fingerless_45.svg",
+     "46": "fingerless_46.svg",
+     "47": "fingerless_47.svg",
+     "48": "fingerless_48.svg",
+     "49": "fingerless_49.svg",
+     "50": "fingerless_50.svg",
+     "51": "fingerless_51.svg",
+     "52": "fingerless_52.svg",
+     "53": "fingerless_53.svg",
+     "54": "fingerless_54.svg",
+     "55": "fingerless_55.svg",
+     "56": "fingerless_56.svg",
+     "57": "fingerless_57.svg",
+     "59": "fingerless_59.svg",
+     "60": "fingerless_60.svg"
+    }
+   }
+  },
+  {
+   "id": "fingerless_l",
+   "label": "Fingerless glove, left",
+   "based_on": "kk:LeftGlove/16",
+   "pair": "fingerless_r",
+   "slots": {
+    "chara/handm1_1/hand/arm0/hand/actual": {
+     "1": "fingerless_1.svg",
+     "2": "fingerless_2.svg",
+     "3": "fingerless_3.svg",
+     "4": "fingerless_4.svg",
+     "5": "fingerless_5.svg",
+     "6": "fingerless_6.svg",
+     "7": "fingerless_7.svg",
+     "8": "fingerless_8.svg",
+     "9": "fingerless_9.svg",
+     "10": "fingerless_10.svg",
+     "11": "fingerless_11.svg",
+     "12": "fingerless_12.svg",
+     "13": "fingerless_13.svg",
+     "14": "fingerless_14.svg",
+     "15": "fingerless_15.svg",
+     "16": "fingerless_16.svg",
+     "17": "fingerless_17.svg",
+     "18": "fingerless_18.svg",
+     "19": "fingerless_19.svg",
+     "20": "fingerless_20.svg",
+     "21": "fingerless_21.svg",
+     "22": "fingerless_22.svg",
+     "23": "fingerless_23.svg",
+     "24": "fingerless_24.svg",
+     "25": "fingerless_25.svg",
+     "26": "fingerless_26.svg",
+     "27": "fingerless_27.svg",
+     "28": "fingerless_28.svg",
+     "29": "fingerless_29.svg",
+     "30": "fingerless_30.svg",
+     "31": "fingerless_31.svg",
+     "32": "fingerless_32.svg",
+     "33": "fingerless_33.svg",
+     "34": "fingerless_34.svg",
+     "35": "fingerless_35.svg",
+     "36": "fingerless_36.svg",
+     "37": "fingerless_37.svg",
+     "38": "fingerless_38.svg",
+     "39": "fingerless_39.svg",
+     "40": "fingerless_40.svg",
+     "41": "fingerless_41.svg",
+     "42": "fingerless_42.svg",
+     "43": "fingerless_43.svg",
+     "44": "fingerless_30.svg",
+     "45": "fingerless_45.svg",
+     "46": "fingerless_46.svg",
+     "47": "fingerless_47.svg",
+     "48": "fingerless_48.svg",
+     "49": "fingerless_49.svg",
+     "50": "fingerless_50.svg",
+     "51": "fingerless_51.svg",
+     "52": "fingerless_52.svg",
+     "53": "fingerless_53.svg",
+     "54": "fingerless_54.svg",
+     "55": "fingerless_55.svg",
+     "56": "fingerless_56.svg",
+     "57": "fingerless_57.svg",
+     "59": "fingerless_59.svg",
+     "60": "fingerless_60.svg"
+    }
+   }
+  },
+  {
+   "id": "snake_front",
+   "label": "Snake, front with gamepad (attach: body layers, depth 2)",
+   "based_on": "kk:Ribon/102",
+   "scratch": true,
+   "slots": {
+    "~Ribon/ribon0": {
+     "1": "snake_front.svg"
+    }
+   }
+  },
+  {
+   "id": "snake_back",
+   "label": "Snake, neck and tail (attach: body layers, depth 0)",
+   "based_on": "kk:Ribon/102",
+   "scratch": true,
+   "slots": {
+    "~Ribon/ribon0": {
+     "1": "snake_back.svg"
+    }
+   }
+  },
+  {
+   "id": "belt_bag",
+   "label": "Belt bag",
+   "based_on": "kk:Belt/0",
+   "slots": {
+    "~belt/beltDou/belt0": {
+     "1": "belt_bag.svg"
+    },
+    "~belt/beltDou/belt0/sen0": {
+     "1": "empty.svg",
+     "2": "empty.svg",
+     "3": "empty.svg",
+     "4": "empty.svg",
+     "5": "empty.svg",
+     "6": "empty.svg"
+    },
+    "~belt/beltDou/belt0/sen1": {
+     "1": "empty.svg",
+     "2": "empty.svg",
+     "3": "empty.svg",
+     "4": "empty.svg",
+     "5": "empty.svg",
+     "6": "empty.svg"
+    },
+    "~belt/beltDou/belt0/sen2": {
+     "1": "empty.svg",
+     "2": "empty.svg",
+     "3": "empty.svg",
+     "4": "empty.svg",
+     "5": "empty.svg",
+     "6": "empty.svg"
+    }
+   }
+  }
+ ],
+ "change": [
+  {
+   "item": "uki.addons:snake_front",
+   "colors": [
+    "FFE14F",
+    "A9ABB3",
+    "FFFFFF"
+   ]
+  },
+  {
+   "item": "uki.addons:snake_back",
+   "colors": [
+    "FFE14F"
+   ]
+  },
+  {
+   "item": "uki.addons:belt_bag",
+   "colors": [
+    "7F8763",
+    "5B4A38",
+    "C9C9C4"
+   ]
+  }
+ ],
+ "override": [],
+ "patterns": [
+  {
+   "id": "dots",
+   "label": "Dots",
+   "art": "patterns/dots.svg"
+  },
+  {
+   "id": "small-dots",
+   "label": "Small dots",
+   "art": "patterns/small-dots.svg"
+  },
+  {
+   "id": "stripes",
+   "label": "Stripes",
+   "art": "patterns/stripes.svg"
+  },
+  {
+   "id": "pinstripes",
+   "label": "Pinstripes",
+   "art": "patterns/pinstripes.svg"
+  },
+  {
+   "id": "diagonal",
+   "label": "Diagonal stripes",
+   "art": "patterns/diagonal.svg"
+  },
+  {
+   "id": "checkers",
+   "label": "Checkers",
+   "art": "patterns/checkers.svg"
+  },
+  {
+   "id": "gingham",
+   "label": "Gingham",
+   "art": "patterns/gingham.svg"
+  },
+  {
+   "id": "grid",
+   "label": "Grid",
+   "art": "patterns/grid.svg"
+  },
+  {
+   "id": "zigzag",
+   "label": "Zigzag",
+   "art": "patterns/zigzag.svg"
+  },
+  {
+   "id": "hearts",
+   "label": "Hearts",
+   "art": "patterns/hearts.svg"
+  },
+  {
+   "id": "stars",
+   "label": "Stars",
+   "art": "patterns/stars.svg"
+  },
+  {
+   "id": "diamonds",
+   "label": "Diamonds",
+   "art": "patterns/diamonds.svg"
+  }
+ ]
+}

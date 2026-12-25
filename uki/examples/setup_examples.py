@@ -4,7 +4,10 @@
     cargo build --release -p uki-ffi --target wasm32-unknown-unknown
     python -I uki/examples/setup_examples.py [pack.ukpack]
 
+    cargo build --release -p uki-godot
+
 Then: Godot   -> open uki/examples/mall-godot/project.godot (Godot 4 .NET)
+      Godot   -> open uki/examples/mall-godot-gd/project.godot (plain Godot 4.7, GDScript + GDExtension)
       Ren'Py  -> add uki/examples/mall-renpy as a project in the Ren'Py launcher
       Twine   -> tweego -o uki/examples/mall-twine/mall.html uki/examples/mall-twine/src ; open mall.html
 """
@@ -42,6 +45,15 @@ print("UKi examples setup, pack:", pack)
 copy(dll, os.path.join(HERE, "mall-godot", "uki.dll"))
 copy(pack, os.path.join(HERE, "mall-godot", "uki", "kkl.ukpack"))
 copytree(SHARED, os.path.join(HERE, "mall-godot", "shared"))
+# GDExtension + plain Godot (GDScript): cargo build --release -p uki-godot
+gd = os.path.join(HERE, "mall-godot-gd")
+gdext = os.path.join(UKI, "target", "release", "uki_godot.dll")
+if os.path.exists(gdext):
+    copy(gdext, os.path.join(gd, "bin", "uki_godot.dll"))
+    copy(pack, os.path.join(gd, "uki", "kkl.ukpack"))
+    copytree(SHARED, os.path.join(gd, "shared"))
+else:
+    print("   uki_godot.dll not built: mall-godot-gd skipped")
 # Python library + Ren'Py
 copy(dll, os.path.join(UKI, "bindings", "python", "uki.dll"))
 copy(dll, os.path.join(HERE, "mall-renpy", "game", "uki", "uki.dll"))

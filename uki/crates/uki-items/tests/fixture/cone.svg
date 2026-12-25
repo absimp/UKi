@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="90" viewBox="0 0 80 90">
+  <!-- test fixture: a plain cone with a brim; color0 = cone, color1 = band, sen = outline -->
+  <path id="color0_1" d="M40 0 L72 80 Q40 92 8 80 Z" fill="#3060c0"/>
+  <path id="color1_1" d="M14 66 Q40 76 66 66 L70 76 Q40 86 10 76 Z" fill="#f0d040"/>
+  <path id="sen_1" d="M40 0 L72 80 Q40 92 8 80 Z" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

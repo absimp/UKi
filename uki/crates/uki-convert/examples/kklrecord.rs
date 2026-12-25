@@ -223,7 +223,8 @@ fn main() {
             }
         }
     }
-    for (part, by) in [("HairBack", "Hair")] {
+    // the chest tabs (code block ae) show their frames one fastload late: set them all again
+    for (part, by) in [("HairBack", "Hair"), ("BreastLeft", "BreastLeft"), ("BreastLeft", "BreastRight"), ("BreastLeft", "NippleLeft"), ("BreastLeft", "NippleRight")] {
         k.redraw.push((field[part].0.clone(), by.to_string(), field[by].clone()));
     }
 

@@ -1,0 +1,194 @@
+[
+ {
+  "name": "Head",
+  "label": "Head",
+  "paths": [
+   "chara/head"
+  ]
+ },
+ {
+  "name": "Neck",
+  "label": "Neck",
+  "paths": [
+   "chara/mune/ue/kubi0",
+   "chara/mune/ue/kubi1"
+  ]
+ },
+ {
+  "name": "Torso",
+  "label": "Torso",
+  "paths": [
+   "chara/dou",
+   "chara/mune"
+  ]
+ },
+ {
+  "name": "Chest",
+  "label": "Chest",
+  "paths": [
+   "chara/mune"
+  ]
+ },
+ {
+  "name": "RightBreast",
+  "label": "Right breast",
+  "paths": [
+   "chara/mune/mune0"
+  ]
+ },
+ {
+  "name": "LeftBreast",
+  "label": "Left breast",
+  "paths": [
+   "chara/mune/mune1"
+  ]
+ },
+ {
+  "name": "RightArm",
+  "label": "Right arm (whole)",
+  "paths": [
+   "chara/handm0_0/shoulder",
+   "chara/handm0_0/shoulder_back",
+   "chara/handm0_0/hand/arm2",
+   "chara/handm1_0/hand/arm1",
+   "chara/handm1_0/hand/arm0"
+  ]
+ },
+ {
+  "name": "RightShoulder",
+  "label": "Right shoulder",
+  "paths": [
+   "chara/handm0_0/shoulder",
+   "chara/handm0_0/shoulder_back"
+  ]
+ },
+ {
+  "name": "RightUpperArm",
+  "label": "Right upper arm",
+  "paths": [
+   "chara/handm0_0/hand/arm2"
+  ]
+ },
+ {
+  "name": "RightForearm",
+  "label": "Right forearm",
+  "paths": [
+   "chara/handm1_0/hand/arm1"
+  ]
+ },
+ {
+  "name": "RightHand",
+  "label": "Right hand",
+  "paths": [
+   "chara/handm1_0/hand/arm0"
+  ]
+ },
+ {
+  "name": "RightLeg",
+  "label": "Right leg (whole)",
+  "paths": [
+   "chara/ashi0/shiri",
+   "chara/ashi0/thigh",
+   "chara/ashi0/leg",
+   "chara/ashi0/leg_huku",
+   "chara/ashi0/foot"
+  ]
+ },
+ {
+  "name": "RightThigh",
+  "label": "Right thigh",
+  "paths": [
+   "chara/ashi0/shiri",
+   "chara/ashi0/thigh"
+  ]
+ },
+ {
+  "name": "RightLowerLeg",
+  "label": "Right lower leg",
+  "paths": [
+   "chara/ashi0/leg",
+   "chara/ashi0/leg_huku"
+  ]
+ },
+ {
+  "name": "RightFoot",
+  "label": "Right foot",
+  "paths": [
+   "chara/ashi0/foot"
+  ]
+ },
+ {
+  "name": "LeftArm",
+  "label": "Left arm (whole)",
+  "paths": [
+   "chara/handm0_1/shoulder",
+   "chara/handm0_1/shoulder_back",
+   "chara/handm0_1/hand/arm2",
+   "chara/handm1_1/hand/arm1",
+   "chara/handm1_1/hand/arm0"
+  ]
+ },
+ {
+  "name": "LeftShoulder",
+  "label": "Left shoulder",
+  "paths": [
+   "chara/handm0_1/shoulder",
+   "chara/handm0_1/shoulder_back"
+  ]
+ },
+ {
+  "name": "LeftUpperArm",
+  "label": "Left upper arm",
+  "paths": [
+   "chara/handm0_1/hand/arm2"
+  ]
+ },
+ {
+  "name": "LeftForearm",
+  "label": "Left forearm",
+  "paths": [
+   "chara/handm1_1/hand/arm1"
+  ]
+ },
+ {
+  "name": "LeftHand",
+  "label": "Left hand",
+  "paths": [
+   "chara/handm1_1/hand/arm0"
+  ]
+ },
+ {
+  "name": "LeftLeg",
+  "label": "Left leg (whole)",
+  "paths": [
+   "chara/ashi1/shiri",
+   "chara/ashi1/thigh",
+   "chara/ashi1/leg",
+   "chara/ashi1/leg_huku",
+   "chara/ashi1/foot"
+  ]
+ },
+ {
+  "name": "LeftThigh",
+  "label": "Left thigh",
+  "paths": [
+   "chara/ashi1/shiri",
+   "chara/ashi1/thigh"
+  ]
+ },
+ {
+  "name": "LeftLowerLeg",
+  "label": "Left lower leg",
+  "paths": [
+   "chara/ashi1/leg",
+   "chara/ashi1/leg_huku"
+  ]
+ },
+ {
+  "name": "LeftFoot",
+  "label": "Left foot",
+  "paths": [
+   "chara/ashi1/foot"
+  ]
+ }
+]

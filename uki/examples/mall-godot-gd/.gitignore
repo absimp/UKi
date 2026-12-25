@@ -1,0 +1,6 @@
+.godot/
+bin/*.dll
+bin/*.so
+bin/*.dylib
+uki/
+shared/

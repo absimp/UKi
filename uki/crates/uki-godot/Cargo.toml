@@ -1,0 +1,17 @@
+[package]
+name = "uki-godot"
+version.workspace = true
+edition.workspace = true
+description = "UKi for Godot 4 (GDExtension, godot-rust): load packs, render characters to Images and layers"
+
+[lib]
+name = "uki_godot"
+crate-type = ["cdylib"]
+
+[dependencies]
+uki-ffi = { path = "../uki-ffi" }
+uki-engine = { path = "../uki-engine" }
+uki-format = { path = "../uki-format" }
+uki-gpu = { path = "../uki-gpu" }
+godot = { version = "0.5.6", features = ["api-4-7"] }
+serde_json = "1.0.151"

@@ -1,0 +1,1619 @@
+[
+ {
+  "slider": "LeftArm2",
+  "field": "depth",
+  "label": "Arm layer",
+  "values": [
+   [
+    0,
+    "Normal (Kisekae picks)"
+   ],
+   [
+    1,
+    "In front of the body"
+   ],
+   [
+    2,
+    "In front, over the other arm"
+   ],
+   [
+    3,
+    "Behind the body"
+   ],
+   [
+    4,
+    "In front of everything"
+   ]
+  ],
+  "front": 4,
+  "under": [
+   "chara/handm1_0/",
+   "chara/handm0_0/"
+  ],
+  "bare": {
+   "SeihukuLeftArm": 53,
+   "VestLeftArm": 52,
+   "YsyatuLeftArm": 0,
+   "TsyatuLeftArm": 0
+  }
+ },
+ {
+  "slider": "RightArm2",
+  "field": "depth",
+  "label": "Arm layer",
+  "values": [
+   [
+    0,
+    "Normal (Kisekae picks)"
+   ],
+   [
+    1,
+    "In front of the body"
+   ],
+   [
+    2,
+    "In front, over the other arm"
+   ],
+   [
+    3,
+    "Behind the body"
+   ],
+   [
+    4,
+    "In front of everything"
+   ]
+  ],
+  "front": 4,
+  "under": [
+   "chara/handm1_1/",
+   "chara/handm0_1/"
+  ],
+  "bare": {
+   "SeihukuRightArm": 53,
+   "VestRightArm": 52,
+   "YsyatuRightArm": 0,
+   "TsyatuRightArm": 0
+  }
+ },
+ {
+  "slider": "Horn",
+  "field": "depth",
+  "label": "Layer",
+  "values": [
+   [
+    2,
+    "In front of the hair"
+   ],
+   [
+    1,
+    "Under the bangs"
+   ],
+   [
+    0,
+    "Behind the hair"
+   ]
+  ]
+ },
+ {
+  "slider": "Hair",
+  "field": "sen",
+  "label": "Outline",
+  "values": [
+   [
+    0,
+    "Normal"
+   ],
+   [
+    1,
+    "Soft"
+   ],
+   [
+    2,
+    "None"
+   ]
+  ]
+ },
+ {
+  "slider": "Ear",
+  "field": "sen",
+  "label": "Outline (ears, animal ears, tail)",
+  "values": [
+   [
+    0,
+    "Normal"
+   ],
+   [
+    1,
+    "Soft"
+   ],
+   [
+    2,
+    "None"
+   ]
+  ]
+ },
+ {
+  "slider": "Ear",
+  "field": "senColor",
+  "label": "Outline colour",
+  "values": [
+   [
+    0,
+    "Black"
+   ],
+   [
+    1,
+    "The hair's outline colour"
+   ]
+  ]
+ },
+ {
+  "slider": "Megane",
+  "field": "depth",
+  "label": "Layer",
+  "values": [
+   [
+    0,
+    "1"
+   ],
+   [
+    1,
+    "2"
+   ],
+   [
+    2,
+    "3"
+   ],
+   [
+    3,
+    "4"
+   ],
+   [
+    4,
+    "5"
+   ]
+  ]
+ },
+ {
+  "slider": "YsyatuOption",
+  "field": "number",
+  "label": "Pattern",
+  "values": [
+   [
+    0,
+    "1"
+   ],
+   [
+    1,
+    "2"
+   ],
+   [
+    2,
+    "3"
+   ],
+   [
+    3,
+    "4"
+   ],
+   [
+    4,
+    "5"
+   ],
+   [
+    5,
+    "6"
+   ],
+   [
+    6,
+    "7"
+   ],
+   [
+    7,
+    "8"
+   ],
+   [
+    8,
+    "9"
+   ],
+   [
+    9,
+    "10"
+   ],
+   [
+    10,
+    "11"
+   ],
+   [
+    11,
+    "12"
+   ],
+   [
+    12,
+    "13"
+   ],
+   [
+    13,
+    "14"
+   ],
+   [
+    14,
+    "15"
+   ],
+   [
+    15,
+    "16"
+   ],
+   [
+    16,
+    "17"
+   ]
+  ]
+ },
+ {
+  "slider": "Hat",
+  "field": "hair0",
+  "label": "Bangs under the hat",
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "Hat",
+  "field": "hair1",
+  "label": "Back hair under the hat",
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "Hat",
+  "field": "hair2",
+  "label": "Side locks under the hat",
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "Hat",
+  "field": "hair3",
+  "label": "Hairpieces under the hat",
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "Hat",
+  "field": "hair4",
+  "label": "Ribbons under the hat",
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "TinScaleX",
+  "owner": "TinSizeAuto",
+  "field": "check",
+  "label": "Size and place",
+  "values": [
+   [
+    1,
+    "Automatic"
+   ],
+   [
+    0,
+    "By the scale and offset sliders"
+   ]
+  ]
+ },
+ {
+  "slider": "TinSwing",
+  "owner": "TinManualAuto",
+  "field": "check",
+  "label": "Angle",
+  "values": [
+   [
+    1,
+    "Automatic"
+   ],
+   [
+    0,
+    "By the slider"
+   ]
+  ]
+ },
+ {
+  "slider": "VibratorScale",
+  "owner": "VibratorThrough",
+  "field": "check",
+  "label": "Through clothes",
+  "values": [
+   [
+    0,
+    "No"
+   ],
+   [
+    1,
+    "Yes"
+   ]
+  ]
+ },
+ {
+  "slider": "TinEx",
+  "owner": "TinBokki",
+  "field": "check",
+  "label": "Erection",
+  "values": [
+   [
+    1,
+    "On (needs the angle by the slider)"
+   ],
+   [
+    0,
+    "Off"
+   ]
+  ]
+ },
+ {
+  "slider": "BreastLeft",
+  "owner": "BreastManualAuto",
+  "field": "check",
+  "label": "Chest pose",
+  "values": [
+   [
+    1,
+    "Automatic"
+   ],
+   [
+    0,
+    "By the position controls (uncovered chest)"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftArm",
+  "owner": "LeftShoulderVisible",
+  "field": "visible",
+  "label": "Shoulder",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftUpperArmScaleX",
+  "owner": "LeftUpperArmVisible",
+  "field": "visible",
+  "label": "Upper arm",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftArmScaleX",
+  "owner": "LeftArmVisible",
+  "field": "visible",
+  "label": "Forearm",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftHandScaleX",
+  "owner": "LeftHandVisible",
+  "field": "visible",
+  "label": "Hand",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftThighScaleX",
+  "owner": "LeftThighVisible",
+  "field": "visible",
+  "label": "Thigh",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftThighScaleX",
+  "owner": "LeftShiriVisible",
+  "field": "visible",
+  "label": "Buttock",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftLegScaleX",
+  "owner": "LeftLegVisible",
+  "field": "visible",
+  "label": "Lower leg",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftFootScaleX",
+  "owner": "LeftFootVisible",
+  "field": "visible",
+  "label": "Foot",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftArmScaleX",
+  "owner": "LeftArmFlip",
+  "field": "check",
+  "label": "Flipped",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "No"
+   ],
+   [
+    1,
+    "Yes"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftHandScaleX",
+  "owner": "LeftHandFlip",
+  "field": "check",
+  "label": "Flipped",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "No"
+   ],
+   [
+    1,
+    "Yes"
+   ]
+  ]
+ },
+ {
+  "slider": "LeftArm2",
+  "owner": "LeftArmFreeRotation",
+  "field": "check",
+  "label": "Angle",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "What the shoulder allows"
+   ],
+   [
+    1,
+    "Any"
+   ]
+  ]
+ },
+ {
+  "slider": "RightArm",
+  "owner": "RightShoulderVisible",
+  "field": "visible",
+  "label": "Shoulder",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "RightUpperArmScaleX",
+  "owner": "RightUpperArmVisible",
+  "field": "visible",
+  "label": "Upper arm",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "RightArmScaleX",
+  "owner": "RightArmVisible",
+  "field": "visible",
+  "label": "Forearm",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "RightHandScaleX",
+  "owner": "RightHandVisible",
+  "field": "visible",
+  "label": "Hand",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "RightThighScaleX",
+  "owner": "RightThighVisible",
+  "field": "visible",
+  "label": "Thigh",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "RightThighScaleX",
+  "owner": "RightShiriVisible",
+  "field": "visible",
+  "label": "Buttock",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "RightLegScaleX",
+  "owner": "RightLegVisible",
+  "field": "visible",
+  "label": "Lower leg",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "RightFootScaleX",
+  "owner": "RightFootVisible",
+  "field": "visible",
+  "label": "Foot",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "RightArmScaleX",
+  "owner": "RightArmFlip",
+  "field": "check",
+  "label": "Flipped",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "No"
+   ],
+   [
+    1,
+    "Yes"
+   ]
+  ]
+ },
+ {
+  "slider": "RightHandScaleX",
+  "owner": "RightHandFlip",
+  "field": "check",
+  "label": "Flipped",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "No"
+   ],
+   [
+    1,
+    "Yes"
+   ]
+  ]
+ },
+ {
+  "slider": "RightArm2",
+  "owner": "RightArmFreeRotation",
+  "field": "check",
+  "label": "Angle",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "What the shoulder allows"
+   ],
+   [
+    1,
+    "Any"
+   ]
+  ]
+ },
+ {
+  "slider": "HeadScale",
+  "owner": "HeadVisible",
+  "field": "visible",
+  "label": "Head",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "NeckHeight",
+  "owner": "NeckVisible",
+  "field": "visible",
+  "label": "Neck",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "BodyWidth",
+  "owner": "UpperBodyVisible",
+  "field": "visible",
+  "label": "Upper body",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "HipWidth",
+  "owner": "LowerBodyVisible",
+  "field": "visible",
+  "label": "Lower body",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Shown"
+   ],
+   [
+    0,
+    "Hidden"
+   ]
+  ]
+ },
+ {
+  "slider": "Ashi",
+  "owner": "Ashi",
+  "field": "reversal",
+  "label": "In front",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "Left leg"
+   ],
+   [
+    0,
+    "Right leg"
+   ]
+  ]
+ },
+ {
+  "slider": "EyeballXMove",
+  "owner": "EyeballXMove",
+  "field": "reversal",
+  "label": "Eyes look",
+  "default": 1,
+  "values": [
+   [
+    1,
+    "The same way"
+   ],
+   [
+    0,
+    "Opposite ways"
+   ]
+  ]
+ },
+ {
+  "slider": "SeihukuBreastOption",
+  "field": "reversal2",
+  "label": "Side",
+  "default": 1,
+  "values": [
+   [
+    0,
+    "Both"
+   ],
+   [
+    1,
+    "Right (her left)"
+   ],
+   [
+    2,
+    "Left (her right)"
+   ]
+  ]
+ },
+ {
+  "slider": "SeihukuBreastOption",
+  "field": "turn",
+  "label": "Turn",
+  "default": 0,
+  "range": [
+   -90,
+   90
+  ],
+  "values": []
+ },
+ {
+  "slider": "SeihukuBreastOption",
+  "field": "size",
+  "label": "Size (%)",
+  "default": 100,
+  "range": [
+   20,
+   300
+  ],
+  "values": []
+ },
+ {
+  "slider": "SeihukuBreastOption",
+  "field": "x",
+  "label": "Out / in",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "SeihukuBreastOption",
+  "field": "y",
+  "label": "Up / down",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "SeihukuDouOption",
+  "field": "reversal2",
+  "label": "Side",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "Both"
+   ],
+   [
+    1,
+    "Right (her left)"
+   ],
+   [
+    2,
+    "Left (her right)"
+   ]
+  ]
+ },
+ {
+  "slider": "SeihukuDouOption",
+  "field": "turn",
+  "label": "Turn",
+  "default": -10,
+  "range": [
+   -90,
+   90
+  ],
+  "values": [],
+  "from": {
+   "field": "number",
+   "default": 5,
+   "values": [
+    -10,
+    0,
+    10,
+    15,
+    20,
+    -10,
+    0,
+    10,
+    15,
+    20,
+    -10,
+    0,
+    10,
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "slider": "SeihukuDouOption",
+  "field": "size",
+  "label": "Size (%)",
+  "default": 120,
+  "range": [
+   20,
+   300
+  ],
+  "values": [],
+  "from": {
+   "field": "number",
+   "default": 5,
+   "values": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    120,
+    120,
+    120,
+    120,
+    120,
+    140,
+    140,
+    140,
+    140,
+    140
+   ]
+  }
+ },
+ {
+  "slider": "SeihukuDouOption",
+  "field": "x",
+  "label": "Out / in",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "SeihukuDouOption",
+  "field": "y",
+  "label": "Up / down",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "VestBreastOption",
+  "field": "reversal2",
+  "label": "Side",
+  "default": 1,
+  "values": [
+   [
+    0,
+    "Both"
+   ],
+   [
+    1,
+    "Right (her left)"
+   ],
+   [
+    2,
+    "Left (her right)"
+   ]
+  ]
+ },
+ {
+  "slider": "VestBreastOption",
+  "field": "turn",
+  "label": "Turn",
+  "default": 0,
+  "range": [
+   -90,
+   90
+  ],
+  "values": []
+ },
+ {
+  "slider": "VestBreastOption",
+  "field": "size",
+  "label": "Size (%)",
+  "default": 100,
+  "range": [
+   20,
+   300
+  ],
+  "values": []
+ },
+ {
+  "slider": "VestBreastOption",
+  "field": "x",
+  "label": "Out / in",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "VestBreastOption",
+  "field": "y",
+  "label": "Up / down",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "VestDouOption",
+  "field": "reversal2",
+  "label": "Side",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "Both"
+   ],
+   [
+    1,
+    "Right (her left)"
+   ],
+   [
+    2,
+    "Left (her right)"
+   ]
+  ]
+ },
+ {
+  "slider": "VestDouOption",
+  "field": "turn",
+  "label": "Turn",
+  "default": -10,
+  "range": [
+   -90,
+   90
+  ],
+  "values": [],
+  "from": {
+   "field": "number",
+   "default": 0,
+   "values": [
+    -10,
+    0,
+    10,
+    15,
+    20,
+    -10,
+    0,
+    10,
+    15,
+    20,
+    -10,
+    0,
+    10,
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "slider": "VestDouOption",
+  "field": "size",
+  "label": "Size (%)",
+  "default": 100,
+  "range": [
+   20,
+   300
+  ],
+  "values": [],
+  "from": {
+   "field": "number",
+   "default": 0,
+   "values": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    120,
+    120,
+    120,
+    120,
+    120,
+    140,
+    140,
+    140,
+    140,
+    140
+   ]
+  }
+ },
+ {
+  "slider": "VestDouOption",
+  "field": "x",
+  "label": "Out / in",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "VestDouOption",
+  "field": "y",
+  "label": "Up / down",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "YsyatuBreastOption",
+  "field": "reversal2",
+  "label": "Side",
+  "default": 1,
+  "values": [
+   [
+    0,
+    "Both"
+   ],
+   [
+    1,
+    "Right (her left)"
+   ],
+   [
+    2,
+    "Left (her right)"
+   ]
+  ]
+ },
+ {
+  "slider": "YsyatuBreastOption",
+  "field": "turn",
+  "label": "Turn",
+  "default": 0,
+  "range": [
+   -90,
+   90
+  ],
+  "values": []
+ },
+ {
+  "slider": "YsyatuBreastOption",
+  "field": "size",
+  "label": "Size (%)",
+  "default": 100,
+  "range": [
+   20,
+   300
+  ],
+  "values": []
+ },
+ {
+  "slider": "YsyatuBreastOption",
+  "field": "x",
+  "label": "Out / in",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "YsyatuBreastOption",
+  "field": "y",
+  "label": "Up / down",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "YsyatuDouOption",
+  "field": "reversal2",
+  "label": "Side",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "Both"
+   ],
+   [
+    1,
+    "Right (her left)"
+   ],
+   [
+    2,
+    "Left (her right)"
+   ]
+  ]
+ },
+ {
+  "slider": "YsyatuDouOption",
+  "field": "turn",
+  "label": "Turn",
+  "default": -10,
+  "range": [
+   -90,
+   90
+  ],
+  "values": [],
+  "from": {
+   "field": "number",
+   "default": 0,
+   "values": [
+    -10,
+    0,
+    10,
+    15,
+    20,
+    -10,
+    0,
+    10,
+    15,
+    20,
+    -10,
+    0,
+    10,
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "slider": "YsyatuDouOption",
+  "field": "size",
+  "label": "Size (%)",
+  "default": 100,
+  "range": [
+   20,
+   300
+  ],
+  "values": [],
+  "from": {
+   "field": "number",
+   "default": 0,
+   "values": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    120,
+    120,
+    120,
+    120,
+    120,
+    140,
+    140,
+    140,
+    140,
+    140
+   ]
+  }
+ },
+ {
+  "slider": "YsyatuDouOption",
+  "field": "x",
+  "label": "Out / in",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "YsyatuDouOption",
+  "field": "y",
+  "label": "Up / down",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "TsyatuBreastOption",
+  "field": "reversal2",
+  "label": "Side",
+  "default": 1,
+  "values": [
+   [
+    0,
+    "Both"
+   ],
+   [
+    1,
+    "Right (her left)"
+   ],
+   [
+    2,
+    "Left (her right)"
+   ]
+  ]
+ },
+ {
+  "slider": "TsyatuBreastOption",
+  "field": "turn",
+  "label": "Turn",
+  "default": 0,
+  "range": [
+   -90,
+   90
+  ],
+  "values": []
+ },
+ {
+  "slider": "TsyatuBreastOption",
+  "field": "size",
+  "label": "Size (%)",
+  "default": 100,
+  "range": [
+   20,
+   300
+  ],
+  "values": []
+ },
+ {
+  "slider": "TsyatuBreastOption",
+  "field": "x",
+  "label": "Out / in",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "TsyatuBreastOption",
+  "field": "y",
+  "label": "Up / down",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "TsyatuDouOption",
+  "field": "reversal2",
+  "label": "Side",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "Both"
+   ],
+   [
+    1,
+    "Right (her left)"
+   ],
+   [
+    2,
+    "Left (her right)"
+   ]
+  ]
+ },
+ {
+  "slider": "TsyatuDouOption",
+  "field": "turn",
+  "label": "Turn",
+  "default": -10,
+  "range": [
+   -90,
+   90
+  ],
+  "values": [],
+  "from": {
+   "field": "number",
+   "default": 0,
+   "values": [
+    -10,
+    0,
+    10,
+    15,
+    20,
+    -10,
+    0,
+    10,
+    15,
+    20,
+    -10,
+    0,
+    10,
+    15,
+    20
+   ]
+  }
+ },
+ {
+  "slider": "TsyatuDouOption",
+  "field": "size",
+  "label": "Size (%)",
+  "default": 100,
+  "range": [
+   20,
+   300
+  ],
+  "values": [],
+  "from": {
+   "field": "number",
+   "default": 0,
+   "values": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    120,
+    120,
+    120,
+    120,
+    120,
+    140,
+    140,
+    140,
+    140,
+    140
+   ]
+  }
+ },
+ {
+  "slider": "TsyatuDouOption",
+  "field": "x",
+  "label": "Out / in",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "TsyatuDouOption",
+  "field": "y",
+  "label": "Up / down",
+  "default": 0,
+  "range": [
+   -100,
+   100
+  ],
+  "values": []
+ },
+ {
+  "slider": "Skirt",
+  "field": "depth",
+  "label": "Tuck in",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "Nothing"
+   ],
+   [
+    1,
+    "T-shirt"
+   ],
+   [
+    2,
+    "T-shirt and shirt"
+   ],
+   [
+    3,
+    "T-shirt and shirt (loose)"
+   ],
+   [
+    4,
+    "T-shirt, shirt and sweater"
+   ]
+  ]
+ },
+ {
+  "slider": "Zubon",
+  "field": "depth",
+  "label": "Tuck in",
+  "default": 0,
+  "values": [
+   [
+    0,
+    "Nothing"
+   ],
+   [
+    1,
+    "T-shirt"
+   ],
+   [
+    2,
+    "T-shirt and shirt"
+   ],
+   [
+    3,
+    "T-shirt and shirt (loose)"
+   ],
+   [
+    4,
+    "T-shirt, shirt and sweater"
+   ]
+  ]
+ }
+]

@@ -82,6 +82,7 @@ impl Engine {
                 uki_format::goto(c, o.props.frame, &self.pack.sprites);
             }
         }
+        uki_format::keep_held(o, c, &self.pack.sprites);
         for k in c.children.iter_mut() {
             if let Some(ok) = o.children.iter().find(|x| x.id == k.id) {
                 self.carry_state(ok, k);

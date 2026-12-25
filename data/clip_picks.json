@@ -1,0 +1,62 @@
+[
+ {
+  "tab": "Lowerlash",
+  "path": "chara/head/eye1/eye0/under",
+  "clip": "eye:342",
+  "by": "Eye",
+  "by_add": 1,
+  "add": 2,
+  "shows": true
+ },
+ {
+  "tab": "Lowerlash",
+  "path": "chara/head/eye1/eyeWhite/eyeWhite",
+  "clip": "eye:82",
+  "by": "Eye",
+  "by_add": 1,
+  "frames": [
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1
+  ]
+ },
+ {
+  "tab": "Lowerlash",
+  "path": "chara/head/eye0/eye0/under",
+  "clip": "eye:342",
+  "by": "Eye",
+  "by_add": 1,
+  "add": 2,
+  "shows": true
+ },
+ {
+  "tab": "Lowerlash",
+  "path": "chara/head/eye0/eyeWhite/eyeWhite",
+  "clip": "eye:82",
+  "by": "Eye",
+  "by_add": 1,
+  "frames": [
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1
+  ]
+ }
+]

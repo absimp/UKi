@@ -35,7 +35,9 @@ fn compare(engine: &Engine, args: &[String], ref_png: &str, out: &str) -> (f64, 
         if let Some((tab, slot)) = k.split_once(':') {
             let n = u32::from_str_radix(v, 16).unwrap();
             let col = uki_format::Rgba((n >> 16) as u8, (n >> 8) as u8, n as u8, 255);
-            ch.colors.entry(tab.to_string()).or_insert([None; 3])[slot.parse::<usize>().unwrap()] = Some(col);
+            let (list, slot) = (ch.colors.entry(tab.to_string()).or_default(), slot.parse::<usize>().unwrap());
+            if list.len() <= slot { list.resize(slot + 1, None); }
+            list[slot] = Some(col);
         } else {
             // Tab=option, Tab=option:hidden (not worn) or Tab=option:worn
             let (v, worn) = v.split_once(':').map_or((v, None), |(o, w)| (o, Some(w == "worn")));

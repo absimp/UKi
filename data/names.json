@@ -1,6 +1,8 @@
 {
  "_about": "Readable names for everything a game sets in code: tabs, sliders, tab settings, accessory families, their sliders and settings. Left / Right are the character's own sides (KisekaeImporter's convention; KKL's 'Left' parts are the character's right). The pack keeps its source names inside (rules, art); the wrappers' JSON uses these. Not listed = the name stays as it is.",
  "tabs": {
+  "EyeballXMove": "RightLookX",
+  "LeftShoulderVisible": "RightShoulderVisible", "LeftUpperArmVisible": "RightUpperArmVisible", "LeftArmVisible": "RightForearmVisible", "LeftHandVisible": "RightHandVisible", "LeftThighVisible": "RightThighVisible", "LeftShiriVisible": "RightButtockVisible", "LeftLegVisible": "RightLowerLegVisible", "LeftFootVisible": "RightFootVisible", "LeftArmFlip": "RightForearmFlip", "LeftHandFlip": "RightHandFlip", "LeftArmFreeRotation": "RightElbowFree", "RightShoulderVisible": "LeftShoulderVisible", "RightUpperArmVisible": "LeftUpperArmVisible", "RightArmVisible": "LeftForearmVisible", "RightHandVisible": "LeftHandVisible", "RightThighVisible": "LeftThighVisible", "RightShiriVisible": "LeftButtockVisible", "RightLegVisible": "LeftLowerLegVisible", "RightFootVisible": "LeftFootVisible", "RightArmFlip": "LeftForearmFlip", "RightHandFlip": "LeftHandFlip", "RightArmFreeRotation": "LeftElbowFree", "HeadVisible": "HeadVisible", "NeckVisible": "NeckVisible", "UpperBodyVisible": "UpperBodyVisible", "LowerBodyVisible": "LowerBodyVisible",
   "Hair": "Hair", "Bangs": "Bangs", "HairBack": "BackHair", "SideBurnLeft": "RightSidelock", "SideBurnRight": "LeftSidelock",
   "Eye": "Eyes", "Eyelib": "Eyelids", "Eyelash": "Eyelashes", "Lowerlash": "LowerLashes",
   "EyeballLeft": "RightIris", "EyeballRight": "LeftIris", "EyeballLight": "EyeHighlight", "Eyebrow": "Eyebrows",
@@ -83,7 +85,7 @@
   "TailScale": "TailScale", "TamaSize": "BallsScale", "TinEx": "Erection",
   "TinOffsetX": "PenisX", "TinOffsetY": "PenisY", "TinScaleX": "PenisScaleX", "TinScaleY": "PenisScaleY",
   "TinSize": "PenisScale", "TinSwing": "PenisAngle", "UnderHairAlpha": "PubesOpacity",
-  "VibratorAlpha": "ToyOpacity", "VibratorScale": "ToyScale", "WaistAlpha": "MuscleDefinition",
+  "VibratorAlpha": "ToyOpacity", "VibratorScale": "ToyScale", "VibratorStep": "ToyStroke", "WaistAlpha": "MuscleDefinition",
   "Xmove": "X", "Ymove": "Y", "defoEyeScale": "EyeExpressionScale", "defoEyeX": "EyeExpressionX", "defoEyeY": "EyeExpressionY",
   "douHeight": "TorsoHeight", "ikiSet": "Breath",
   "LeftArmFrame": "RightArmFrame", "RightArmFrame": "LeftArmFrame"

@@ -34,7 +34,7 @@
   input[type=number] { width: 90px; }
   #right { overflow: auto; background: var(--preview); display: flex; }
   #right > * { margin: auto; flex: none; }
-  .follows { opacity: 0.4; pointer-events: none; }
+  .follows > :not(.own) { opacity: 0.4; pointer-events: none; }
   .link { min-width: 0; justify-content: center; }
   #status { padding: 4px 8px; color: var(--dim); border-top: 1px solid var(--line); }
   dialog { background: var(--panel); color: var(--text); border: 1px solid #444; width: min(640px, 90vw); }
@@ -45,8 +45,8 @@
 <div id="app">
   <div id="bar">
     <button id="new">New</button>
-    <button id="open">Open…</button>
-    <button id="save">Save</button>
+    <button id="open" title="Open a character or an outfit saved here: a .json file, or a .png exported by UKi">Open…</button>
+    <button id="save" title="Save the character or its outfit, as a picture (PNG) or a JSON file; both can be opened again">Export…</button>
     <span style="width:12px"></span>
     <button id="import">Import code…</button>
     <button id="export">Export code</button>
@@ -56,15 +56,32 @@
     <button id="fit" title="Fit the character to the window">Fit</button>
     <label style="margin-left:12px" title="Keep the feet in one place so the character does not jump while you edit"><input id="steady" type="checkbox" checked> Steady view</label>
     <label id="layersBox" style="margin-left:12px" title="Draw the picture as layers in draw order; each clothing item gets its own opacity slider"><input id="layersOn" type="checkbox" checked> Separate clothing layers</label>
-    <input id="file" type="file" accept=".json" hidden>
+    <button id="openPack" style="margin-left:12px" title="Open .ukpack files: the base pack, add-on packs made with the asset editor, or several at once">Open packs…</button>
+    <button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+    <input id="file" type="file" accept=".json,.png" hidden>
+    <input id="packFile" type="file" accept=".ukpack" multiple hidden>
   </div>
   <div id="main">
     <div id="left"><div id="header"></div><div id="title"></div><div id="page"></div></div>
-    <div id="right"><canvas id="preview"></canvas><canvas id="stack" hidden></canvas></div>
+    <div id="right"><canvas id="preview"></canvas><canvas id="stack" hidden></canvas><canvas id="gpu" hidden></canvas></div>
   </div>
   <div id="status">Loading the engine…</div>
 </div>
 <dialog id="dlg"><p id="dlgText"></p><textarea id="dlgBox"></textarea><p style="text-align:right"><button id="dlgOk">OK</button> <button id="dlgCancel">Cancel</button></p></dialog>
+<dialog id="imgDlg" style="width:fit-content">
+  <p><label>Name <input id="saveName" type="text" value="character" spellcheck="false" style="width:260px"></label></p>
+  <div style="display:grid; grid-template-columns:auto auto; gap:6px 32px; justify-content:start">
+    <label><input type="radio" name="saveWhat" value="character" checked> Full character</label><label title="A picture with the character or outfit inside: Open reads it back"><input type="radio" name="saveAs" value="png" checked> PNG</label>
+    <label title="Clothes, accessories, ears, horns, tail, wings, held items and their patterns, without the character"><input type="radio" name="saveWhat" value="outfit"> Outfit</label><label><input type="radio" name="saveAs" value="json"> JSON</label>
+  </div>
+  <div id="imgBox">
+  <p><label>Size <select id="imgSize"><option value="1">1x</option><option value="2">2x</option><option value="4" selected>4x</option><option value="6">6x</option><option value="8">8x</option></select></label>
+  <label style="margin-left:12px">Background <select id="imgBack"><option value="">Transparent</option><option value="#ffffff">White</option></select></label></p>
+  <p><label title="Off: the same frame as the steady view, feet always at the same spot"><input id="imgCrop" type="checkbox" checked> Crop to the character</label></p>
+  <p><button id="imgCopy" title="Copy the picture, to paste into another program (only the picture: it cannot be opened as a character)">Copy picture</button> <button id="imgSvg" title="Vector picture of the character (for Inkscape and the like); it cannot be opened as a character. See-through clothing layers are drawn solid">Save as SVG</button></p>
+  </div>
+  <p style="text-align:right"><button id="imgSave">Export</button> <button id="imgCancel">Cancel</button></p>
+</dialog>
 <script>/*UKI_DATA*/</script>
 <script>
 "use strict";
@@ -76,13 +93,26 @@ let info = null, ch = {}, zoom = 1, renderId = 0, pending = null, busy = false;
 const waiters = {};
 worker.onmessage = (e) => {
   const m = e.data;
-  if (m.type === "ready") { if (m.error) { $("status").textContent = m.error; return; } info = m.info; boot(); }
+  if (m.type === "ready") { if (m.error) { baseFailed(m.error); return; } info = m.info; startGL(); boot(); baseOpened(); }
   else if (waiters[m.id]) { waiters[m.id](m); delete waiters[m.id]; }
 };
-worker.postMessage({ type: "init", wasm: b64(UKI_WASM_B64), pack: b64(UKI_PACK_B64) });
+if (window.UKI_PACK_B64) worker.postMessage({ type: "init", wasm: b64(UKI_WASM_B64), pack: b64(UKI_PACK_B64) });
+else noPack();   // the page holds no pack: the user opens the base pack (and add-ons)
+// the graphics card (WebGL2 in the worker, drawing straight into #gpu); ?cpu in the address keeps the CPU drawer
+let gl = false;
+function startGL() {
+  const c = $("gpu");
+  if (!c.transferControlToOffscreen || new URLSearchParams(location.search).has("cpu")) return;
+  const off = c.transferControlToOffscreen();
+  const id = ++renderId;
+  waiters[id] = (m) => { gl = !m.error; if (m.error) console.warn("UKi: no graphics card drawing:", m.error); else render(); };
+  worker.postMessage({ type: "glinit", id, canvas: off }, [off]);
+}
+const alphaMap = () => Object.fromEntries(Object.entries(alphaOf).map(([k, v]) => [k, v / 100]));
 function call(msg) { const id = ++renderId; msg.id = id; return new Promise((res) => { waiters[id] = res; worker.postMessage(msg); }); }
 
 async function render() {
+  noteState();
   // latest wins: while one picture renders, only the newest request waits
   if (busy) { pending = true; return; }
   busy = true;
@@ -93,6 +123,15 @@ async function render() {
     const dpr = window.devicePixelRatio || 1, scale = zoom * dpr;
     const options = { scale, padding: 16 };
     if ($("steady").checked) options.canvas = { width: Math.round(600 * scale), height: Math.round(480 * scale), x: 300 * scale, y: 440 * scale };
+    if (gl) {
+      const t0 = performance.now(), layers = $("layersOn").checked;
+      const m = await call({ type: "gldraw", character: ch, options, layers, alpha: alphaMap() });
+      if (m.error) { $("status").textContent = "Render failed: " + m.error; continue; }
+      $("preview").hidden = true; $("stack").hidden = true; $("gpu").hidden = false;
+      $("gpu").style.width = m.width / dpr + "px";
+      if (layers) $("status").textContent = `${m.count} layers, graphics card (${Math.round(performance.now() - t0)} ms)`;
+      continue;
+    }
     if ($("layersOn").checked) {
       // (no "layers" list: the pack's own, clothing and held items, belts and ribbons)
       const t0 = performance.now();
@@ -117,11 +156,14 @@ let lastLayers = null;
 const isClothing = (n) => $("layersOn").checked && (info.layer_items || []).includes(n);
 const copyOwner = (fam, c) => fam + ":" + copiesOf(fam).indexOf(c);
 
-async function showLayers(r) {
+async function layerBitmaps(r) {
   for (const l of r.layers) {
     l.bmp = l.rgba ? await createImageBitmap(new ImageData(l.rgba, l.width, l.height)) : await createImageBitmap(new Blob([l.png], { type: "image/png" }));
     l.rgba = null;
   }
+}
+async function showLayers(r) {
+  await layerBitmaps(r);
   if (lastLayers) lastLayers.layers.forEach((l) => l.bmp.close && l.bmp.close());
   lastLayers = r;
   $("preview").hidden = true; $("stack").hidden = false;
@@ -132,8 +174,14 @@ async function showLayers(r) {
 // item, weighted by its opacity, so an item split into several layers (body pieces between them) fades evenly and
 // shows no lines where its own parts overlap.
 function composite() {
+  // on the graphics card: the worker keeps the layers and only mixes them again
+  if (gl) { if ($("layersOn").checked) call({ type: "glmix", alpha: alphaMap() }); return; }
   const r = lastLayers; if (!r) return;
-  const c = $("stack"); c.width = r.width; c.height = r.height; c.style.width = r.width / (window.devicePixelRatio || 1) + "px";
+  const c = $("stack"); c.style.width = r.width / (window.devicePixelRatio || 1) + "px";
+  mixLayers(r, c);
+}
+function mixLayers(r, c) {
+  c.width = r.width; c.height = r.height;
   const g = c.getContext("2d");
   g.clearRect(0, 0, r.width, r.height);
   const a = (t) => (alphaOf[t] ?? 100) / 100;
@@ -178,300 +226,12 @@ function composite() {
 }
 
 $("layersOn").onchange = () => {
-  if (!$("layersOn").checked) { $("stack").hidden = true; $("preview").hidden = false; lastLayers = null; }
+  if (!$("layersOn").checked && !gl) { $("stack").hidden = true; $("preview").hidden = false; lastLayers = null; }
   showPage(page); // the opacity sliders come and go with the layers
   render();
 };
 
-// ---------------------------------------------------------------- links
-// A link (KKL's link switch, listed in the pack's menu) joins pairs: while it is on, the second of each pair follows
-// the first and its controls are dimmed. On load a link starts on when its pairs already match (as KKL does).
-let links = {}, linkOn = {}, leaderOf = {}, controls = {};
-const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
-function sideState(n) {
-  if (sliders[n]) return { s: (ch.sliders || {})[n] };
-  return { o: (ch.options || {})[n], w: (ch.worn || {})[n], c: (ch.colors || {})[n], st: (ch.settings || {})[n] };
-}
-function setLinks() {
-  linkOn = {};
-  for (const l of Object.values(links)) linkOn[l.name] = l.pairs.every(([a, b]) => same(sideState(a), sideState(b)));
-}
-function follower(n) { const f = leaderOf[n]; return f && linkOn[f.link] ? f : null; }
-// copy a leader's state to its followers whose link is on; returns the names that changed
-function mirror(n) {
-  const out = [];
-  for (const l of Object.values(links)) {
-    if (!linkOn[l.name]) continue;
-    for (const [a, b] of l.pairs) {
-      if (a !== n) continue;
-      if (sliders[a]) { const v = (ch.sliders || {})[a]; if (v === undefined) delete (ch.sliders || {})[b]; else (ch.sliders ||= {})[b] = v; }
-      else {
-        for (const k of ["options", "worn", "colors", "settings"]) {
-          const v = (ch[k] || {})[a];
-          if (v === undefined) { if (ch[k]) delete ch[k][b]; } else (ch[k] ||= {})[b] = JSON.parse(JSON.stringify(v));
-        }
-        if (a in alphaOf) alphaOf[b] = alphaOf[a];
-      }
-      out.push(b);
-    }
-  }
-  return out;
-}
-// after a change to `n`: followers copy it, their controls are redrawn
-function changed(n, redraw) {
-  for (const b of mirror(n)) refresh(b);
-  (redraw || render)();
-}
-function refresh(n) {
-  const old = controls[n];
-  if (old && old.isConnected) old.replaceWith(control(n));
-}
-
-function linkControl(l) {
-  const d = el("div", "item link"), lab = el("label", "name"), cb = el("input");
-  cb.type = "checkbox"; cb.checked = !!linkOn[l.name];
-  cb.title = "Link: " + l.pairs.map(([a, b]) => `${label(b, b)} follows ${label(a, a)}`).join(", ");
-  cb.onchange = () => {
-    linkOn[l.name] = cb.checked;
-    if (cb.checked) l.pairs.forEach(([a]) => mirror(a));
-    l.pairs.forEach(([a, b]) => { refresh(a); refresh(b); });
-    render();
-  };
-  lab.append(cb, el("span", "", "⇄ " + (l.label || "Link")));
-  d.append(lab);
-  return d;
-}
-
-// ---------------------------------------------------------------- pack data
-let tabs = {}, sliders = {}, families = {}, familyOfSlider = {}, labels = {}, page = null;
-const label = (n, fb) => labels[n] || fb;
-const selected = {};
-function boot() {
-  info.tabs.forEach((t) => tabs[t.name] = t);
-  info.sliders.forEach((s) => sliders[s.name] = s);
-  info.accessories.forEach((f) => { families[f.name] = f; f.sliders.forEach((s) => familyOfSlider[s.name] = f.name); });
-  (info.menu || []).forEach((p) => (p.rows || []).forEach((r, i) => r.forEach((n, k) => { const l = ((p.labels || [])[i] || [])[k]; if (l) labels[n] = l; })));
-  (info.menu || []).forEach((p) => (p.links || []).forEach((l) => { links[l.name] = l; l.pairs.forEach(([a, b]) => leaderOf[b] = { link: l.name, leader: a }); }));
-  setLinks();
-  buildHeader();
-  $("status").textContent = `${info.tabs.length} items, ${info.sliders.length} sliders`;
-  fitZoom();
-}
-
-function menu() {
-  if (info.menu && info.menu.length) return info.menu;
-  // a pack without a menu: one page per category
-  const cats = [...new Set([...info.tabs, ...info.sliders].map((x) => x.category))];
-  return cats.map((c) => ({ name: c, label: c, color: "666666", row: 1, rows: [[...info.tabs, ...info.sliders].filter((x) => x.category === c).map((x) => x.name)] }));
-}
-
-function buildHeader() {
-  const h = $("header"); h.innerHTML = "";
-  const pages = menu();
-  for (const r of [...new Set(pages.map((p) => p.row))].sort()) {
-    const row = el("div", "hrow");
-    for (const p of pages.filter((p) => p.row === r)) {
-      const b = el("button", "", p.label); b.style.background = "#" + p.color;
-      b.onclick = () => showPage(p); p._btn = b; row.append(b);
-    }
-    h.append(row);
-  }
-  showPage(pages[0]);
-}
-
-function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-
-function showPage(p) {
-  if (!p) return;
-  if (page && page._btn) page._btn.classList.remove("on");
-  page = p; p._btn && p._btn.classList.add("on");
-  $("title").textContent = p.label; $("title").style.color = "#" + p.color;
-  const box = $("page"); box.innerHTML = "";
-  for (const names of p.rows) {
-    const row = el("div", "row");
-    for (const n of names) {
-      if (families[n]) { const r2 = el("div", "row"); r2.append(copiesControl(n)); box.append(r2); continue; }
-      if (links[n]) row.append(linkControl(links[n]));
-      else if (tabs[n] || sliders[n]) row.append(control(n));
-      else if (familyOfSlider[n]) { const c = copySlider(familyOfSlider[n], n); if (c) row.append(c); }
-    }
-    if (row.children.length) box.append(row);
-  }
-}
-
-// ---------------------------------------------------------------- an item
-// the control of a tab or pack slider (kept by name, so a link can redraw a follower's)
-function control(n) {
-  let c;
-  if (tabs[n]) c = tabControl(tabs[n]);
-  else { const s = sliders[n]; c = sliderControl(n, s.range, s.default, () => (ch.sliders || {})[n] ?? s.default, (v) => { (ch.sliders ||= {})[n] = v; }, () => changed(n)); }
-  if (follower(n)) { c.classList.add("follows"); c.title = `Follows ${label(follower(n).leader, follower(n).leader)} (link on)`; }
-  controls[n] = c;
-  return c;
-}
-
-function worn(t) {
-  if (ch.worn && t.name in ch.worn) return ch.worn[t.name];
-  const o = (ch.options || {})[t.name] ?? t.default;
-  return o !== t.default || t.worn;
-}
-
-function tabControl(t) {
-  const d = el("div", "item");
-  const name = el("div", "name"); name.append(el("span", "", label(t.name, t.label || t.name)));
-  if (t.switch) {
-    const cb = el("input"); cb.type = "checkbox"; cb.checked = worn(t); cb.title = "Worn";
-    cb.onchange = () => { (ch.worn ||= {})[t.name] = cb.checked; changed(t.name); };
-    name.append(cb);
-  }
-  d.append(name);
-  if (t.count > 1) {
-    // shown from 1 (option 0 = "1 of N")
-    const line = el("div", "line"), n = el("input"); n.type = "number"; n.min = 1; n.max = t.count;
-    n.value = ((ch.options || {})[t.name] ?? t.default) + 1;
-    n.oninput = () => {
-      const v = Math.max(0, Math.min(t.count - 1, parseInt(n.value || "1", 10) - 1));
-      (ch.options ||= {})[t.name] = v;
-      if (t.switch && !(ch.worn && t.name in ch.worn)) (ch.worn ||= {})[t.name] = true; // choosing an item puts it on
-      changed(t.name);
-    };
-    line.append(n, el("span", "dim", "of " + t.count)); d.append(line);
-  }
-  if (t.slots > 0) {
-    const line = el("div", "line");
-    for (let i = 0; i < Math.min(3, t.slots); i++) line.append(colorControl(() => (ch.colors || {})[t.name], (a) => { (ch.colors ||= {})[t.name] = a; }, i, () => changed(t.name)));
-    d.append(line);
-  }
-  for (const s of t.settings) {
-    if (s.values.length < 2) continue;
-    const op = (OPENNESS[t.name] || {})[s.field];
-    if (op === null) continue; // a click state KKL never draws
-    if (op) {
-      // how far the item is opened: KKL's click steps (each click opens it one step more)
-      const get = () => ((ch.settings || {})[t.name] || {})[s.field] ?? s.default;
-      d.append(sliderControl(op[0], op[1], s.default, get, (v) => { ((ch.settings ||= {})[t.name] ||= {})[s.field] = v; }, () => changed(t.name)));
-      continue;
-    }
-    const line = el("div", "line"), sel = el("select");
-    for (const v of s.values) { const o = el("option", "", String(v)); o.value = v; sel.append(o); }
-    sel.value = ((ch.settings || {})[t.name] || {})[s.field] ?? s.default;
-    sel.onchange = () => { ((ch.settings ||= {})[t.name] ||= {})[s.field] = parseInt(sel.value, 10); changed(t.name); };
-    line.append(el("span", "dim", settingLabel(s.field)), sel); d.append(line);
-  }
-  if (isClothing(t.name)) {
-    // this item's layer: opacity only re-blends the layers, no new picture
-    d.append(sliderControl("Opacity", 100, 100, () => alphaOf[t.name] ?? 100, (v) => { alphaOf[t.name] = v; }, () => changed(t.name, composite)));
-  }
-  return d;
-}
-
-const settingLabel = (f) => ({ g0: "Style", g1: "Style 2", reversal: "Flip", reversal2: "Flip 2", depth: "Depth", sen: "Outline", turn: "Turn" })[f] || f;
-// openable items: click states shown as an "open" slider (name, last step); null = not drawn, left out
-const OPENNESS = {
-  Seihuku: { g0: ["Open", 1] },
-  Ysyatu: { g0: ["Open (body)", 4], g1: ["Open (chest)", 4], g2: null },
-  Tsyatu: { g0: ["Open (body)", 4], g1: ["Open (chest)", 4] },
-  Vest: { g0: ["Open (body)", 4], g1: ["Open (chest)", 4] },
-};
-
-// a colour swatch with an opacity slider under it: "RRGGBB", or "RRGGBBAA" when see-through (the item's own colour has
-// no value to make see-through, so its slider waits for a chosen colour)
-function colorControl(get, set, slot, after) {
-  const box = el("div", "swatch"), c = el("input"), al = el("input");
-  c.type = "color"; al.type = "range"; al.min = 0; al.max = 255; al.step = 1;
-  const cur = (get() || [])[slot];
-  c.value = "#" + (cur ? cur.slice(0, 6) : "808080");
-  al.value = cur && cur.length === 8 ? parseInt(cur.slice(6), 16) : 255;
-  al.disabled = !cur;
-  const tip = () => {
-    const v = (get() || [])[slot];
-    c.title = v ? `#${v.slice(0, 6)}` : `Colour ${slot + 1}: the item's own`;
-    al.title = v ? `Opacity ${Math.round(al.value / 2.55)}%` : "Pick a colour first";
-  };
-  const put = () => {
-    const a = (get() || [null, null, null]).slice(); while (a.length < 3) a.push(null);
-    const al8 = parseInt(al.value, 10);
-    a[slot] = c.value.slice(1).toUpperCase() + (al8 < 255 ? al8.toString(16).padStart(2, "0").toUpperCase() : "");
-    set(a); al.disabled = false; tip(); (after || render)();
-  };
-  c.oninput = put; al.oninput = put;
-  tip();
-  box.append(c, al);
-  return box;
-}
-
-// ---------------------------------------------------------------- a slider
-function readable(n) {
-  const s = n.includes("_") ? n.slice(n.lastIndexOf("_") + 1) : n;
-  return s.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());
-}
-
-function sliderControl(name, range, def, get, set, redraw) {
-  const d = el("div", "slider"), top = el("div", "top"), val = el("span", "dim", String(get()));
-  top.append(el("span", "", label(name, readable(name))), val);
-  const r = el("input"); r.type = "range"; r.min = 0; r.max = range; r.step = 1; r.value = get();
-  r.title = `${name} (double-click: default ${def})`;
-  r.oninput = () => { set(parseInt(r.value, 10)); val.textContent = r.value; (redraw || render)(); };
-  r.ondblclick = () => { r.value = def; r.oninput(); };
-  d.append(top, r);
-  return d;
-}
-
-// ---------------------------------------------------------------- accessories (copies)
-function copies() { if (!ch.copies) ch.copies = JSON.parse(JSON.stringify(info.default_copies)); return ch.copies; }
-const copiesOf = (f) => copies().filter((c) => c.family === f);
-function selectedCopy(f) { const l = copiesOf(f); if (!l.length) return null; return l[Math.max(0, Math.min(l.length - 1, selected[f] || 0))]; }
-
-function copiesControl(fam) {
-  const f = families[fam], d = el("div", "item"), head = el("div", "line");
-  head.append(el("b", "", label(fam, fam)));
-  const list = copiesOf(fam), pick = el("select");
-  list.forEach((c, i) => { const o = el("option", "", `#${i + 1}: ${c.option + 1}`); o.value = i; pick.append(o); });
-  pick.value = Math.min(selected[fam] || 0, Math.max(0, list.length - 1));
-  pick.onchange = () => { selected[fam] = parseInt(pick.value, 10); showPage(page); };
-  const add = el("button", "", "Add"), del = el("button", "", "Remove");
-  add.onclick = () => {
-    const sl = {}; f.sliders.forEach((s) => sl[s.name] = s.default);
-    copies().push({ family: fam, option: 0, attach: f.default_attach, depth: f.default_depth, sides: 1, turn: false, colors: [null, null, null], sliders: sl });
-    selected[fam] = copiesOf(fam).length - 1; showPage(page); render();
-  };
-  del.onclick = () => {
-    const c = selectedCopy(fam); if (!c) return;
-    const k = copiesOf(fam).indexOf(c), n = copiesOf(fam).length;
-    for (let i = k; i < n; i++) { const nx = alphaOf[fam + ":" + (i + 1)]; if (nx === undefined) delete alphaOf[fam + ":" + i]; else alphaOf[fam + ":" + i] = nx; }
-    copies().splice(copies().indexOf(c), 1); selected[fam] = Math.max(0, (selected[fam] || 0) - 1); showPage(page); render(); };
-  head.append(pick, add, del); d.append(head);
-  const sel = selectedCopy(fam);
-  if (!sel) { d.append(el("span", "dim", "None worn. Add one.")); return d; }
-  const line = el("div", "line"), n = el("input"); n.type = "number"; n.min = 1; n.max = f.count; n.value = sel.option + 1;
-  n.oninput = () => { sel.option = Math.max(0, Math.min(f.count - 1, parseInt(n.value || "1", 10) - 1)); render(); };
-  line.append(el("span", "dim", "Item"), n, el("span", "dim", "of " + f.count));
-  if (f.attach.length > 1) {
-    const at = el("select"); f.attach.forEach((a) => { const o = el("option", "", String(a)); o.value = a; at.append(o); });
-    at.value = sel.attach; at.onchange = () => { sel.attach = parseInt(at.value, 10); render(); };
-    line.append(el("span", "dim", "Place"), at);
-  }
-  const dp = el("input"); dp.type = "number"; dp.min = 0; dp.max = 3; dp.value = sel.depth ?? 0;
-  dp.oninput = () => { sel.depth = parseInt(dp.value || "0", 10); render(); };
-  line.append(el("span", "dim", "Depth"), dp);
-  d.append(line);
-  const cl = el("div", "line"); cl.append(el("span", "dim", "Colours"));
-  for (let i = 0; i < 3; i++) cl.append(colorControl(() => sel.colors, (a) => { sel.colors = a; }, i));
-  d.append(cl);
-  if (isClothing(fam)) {
-    const o = copyOwner(fam, sel);
-    d.append(sliderControl("Opacity", 100, 100, () => alphaOf[o] ?? 100, (v) => { alphaOf[o] = v; }, composite));
-  }
-  return d;
-}
-
-function copySlider(fam, name) {
-  const sel = selectedCopy(fam); if (!sel) return null;
-  const def = families[fam].sliders.find((s) => s.name === name);
-  sel.sliders ||= {};
-  return sliderControl(name, def.range, def.default, () => sel.sliders[name] ?? def.default, (v) => { sel.sliders[name] = v; });
-}
-
+/*CHARA_UI*/
 // ---------------------------------------------------------------- files and codes
 function ask(text, value, editable) {
   return new Promise((res) => {
@@ -483,24 +243,72 @@ function ask(text, value, editable) {
   });
 }
 
-$("new").onclick = () => { ch = {}; Object.keys(selected).forEach((k) => delete selected[k]); setLinks(); showPage(page); render(); };
+$("new").onclick = () => { ch = {}; waiting = {}; waitingWorn = {}; waitingIn = {}; $("saveName").value = saveKind(); Object.keys(selected).forEach((k) => delete selected[k]); setLinks(); showPage(page); render(); };
+// add-on packs (.ukpack bundles from the asset editor), stacked on the base pack
+const loadedPacks = [];
+async function openAddons(list) { list.forEach(addPack); return stackPacks(); }
+// (a pack opened again takes the place of its older copy)
+function addPack(p) { const i = loadedPacks.findIndex((x) => x.pack.id === p.pack.id); if (i >= 0) loadedPacks[i] = p; else loadedPacks.push(p); }
+async function stackPacks() {
+  const m = await call({ type: "stack", packs: loadedPacks });
+  if (m.error) { $("status").textContent = "Packs failed: " + m.error; return false; }
+  // (the packs loaded can move the custom items' numbers: the character keeps its items by name)
+  ch = byName(ch); info = m.info; for (const k in tabs) delete tabs[k]; info.tabs.forEach((t) => tabs[t.name] = t); familyTabs(); byNumber(ch);
+  for (const it of m.report.items) (itemLabels[it.tab] ||= {})[it.option] = it.label;
+  setPairs(m.report.items); setLinks();
+  showPage(page); render();
+  const bad = [...m.report.skipped.map((x) => `${x.id}: ${x.reason}`), ...m.report.errors];
+  $("status").textContent = bad.length ? "Problems: " + bad.join("; ") : `Packs open: ${[info.stack_id || "kk", ...loadedPacks.map((p) => p.pack.id)].join(", ")}`;
+  return !bad.length;
+}
+// undo / redo of the character (a slider drag is one step: changes within half a second merge)
+const undoStack = [], redoStack = [];
+let lastState = null, lastTime = 0;
+function noteState() {
+  const now = JSON.stringify(ch);
+  if (lastState === null) { lastState = now; return; }
+  if (now === lastState) return;
+  const t = performance.now();
+  if (t - lastTime > 500 || !undoStack.length) undoStack.push(lastState);
+  if (undoStack.length > 200) undoStack.shift();
+  redoStack.length = 0; lastState = now; lastTime = t;
+}
+function restoreState(from, to) {
+  if (!from.length) return;
+  to.push(JSON.stringify(ch));
+  ch = JSON.parse(from.pop()); lastState = JSON.stringify(ch); lastTime = 0;
+  setLinks(); showPage(page); render();
+}
+$("undo").onclick = () => restoreState(undoStack, redoStack);
+$("redo").onclick = () => restoreState(redoStack, undoStack);
+window.addEventListener("keydown", (e) => {
+  if (!(e.ctrlKey || e.metaKey)) return;
+  if (e.target && e.target.tagName === "INPUT" && /^(text|search)$/.test(e.target.type)) return;
+  const k = e.key.toLowerCase();
+  if (k === "z" && !e.shiftKey) { e.preventDefault(); $("undo").onclick(); }
+  else if (k === "y" || (k === "z" && e.shiftKey)) { e.preventDefault(); $("redo").onclick(); }
+});
 $("open").onclick = () => $("file").click();
 $("file").onchange = async () => {
-  const f = $("file").files[0]; if (!f) return;
-  try { ch = JSON.parse(await f.text()); setLinks(); showPage(page); render(); $("status").textContent = "Opened " + f.name; }
-  catch (e) { $("status").textContent = "Cannot open: " + e; }
-  $("file").value = "";
-};
-$("save").onclick = () => {
-  const a = el("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(ch, null, 1)], { type: "application/json" }));
-  a.download = "character.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const f = $("file").files[0]; $("file").value = ""; if (!f) return;
+  try {
+    const bytes = new Uint8Array(await f.arrayBuffer()), said = await openSaved(f.name, bytes);
+    if (said != null) {
+      if (!/ the outfit /.test(said)) $("saveName").value = f.name.replace(/\.[^.]*$/, "");
+      lastTime = 0;   // (an undo step of its own)
+      setLinks(); showPage(page); await render();
+      while (busy) await new Promise((r) => setTimeout(r, 20));   // (a picture under way ends by writing its own line)
+      $("status").textContent = said;
+    }
+  }
+  catch (e) { $("status").textContent = `Cannot open ${f.name}: ${e.message || e}`; await ask(`Cannot open ${f.name}`, e.message || String(e), false); }
 };
 $("import").onclick = async () => {
   const code = await ask("Paste a KKL character code:", "", true);
   if (!code || !code.trim()) return;
   const m = await call({ type: "import", code: code.trim() });
   if (m.error) { $("status").textContent = m.error; return; }
-  ch = m.character; Object.keys(selected).forEach((k) => delete selected[k]); setLinks(); showPage(page); render();
+  ch = m.character; waiting = {}; waitingWorn = {}; waitingIn = {}; Object.keys(selected).forEach((k) => delete selected[k]); setLinks(); showPage(page); render();
   $("status").textContent = "Code imported";
 };
 $("export").onclick = async () => {
@@ -509,6 +317,80 @@ $("export").onclick = async () => {
   try { await navigator.clipboard.writeText(m.code); $("status").textContent = "Code copied to the clipboard"; } catch (e) { }
   await ask("The character as a KKL code:", m.code, false);
 };
+// ---------------------------------------------------------------- export: the character or its outfit, as a picture or JSON
+const saveKind = () => document.querySelector("input[name=saveWhat]:checked").value, saveFormat = () => document.querySelector("input[name=saveAs]:checked").value;
+// drawn again by the engine at the size asked for (not a copy of the view), with the layers' opacities as on the page
+const imageOptions = (scale) => ({ scale, padding: Math.round(4 * scale), ...($("imgCrop").checked ? {} : { canvas: { width: 600 * scale, height: 480 * scale, x: 300 * scale, y: 440 * scale } }) });
+// the canvas cut to what is drawn on it, with a margin (the engine's box can be wider: hidden parts, layers)
+function trimmed(c, pad) {
+  const w = c.width, h = c.height, d = c.getContext("2d").getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0, k = 3; y < h; y++) for (let x = 0; x < w; x++, k += 4) if (d[k]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) return c;
+  const o = document.createElement("canvas"); o.width = x1 - x0 + 1 + 2 * pad; o.height = y1 - y0 + 1 + 2 * pad;
+  o.getContext("2d").drawImage(c, pad - x0, pad - y0); return o;
+}
+async function characterImage(outfit) {
+  const options = imageOptions(parseInt($("imgSize").value, 10)); let c = document.createElement("canvas");
+  if (outfit) {
+    // (the engine puts it on the pack's mannequin)
+    const m = await call({ type: "save", data: outfit, options });
+    if (m.error) throw new Error(m.error);
+    const b = await createImageBitmap(new Blob([m.file], { type: "image/png" }));
+    c.width = b.width; c.height = b.height; c.getContext("2d").drawImage(b, 0, 0); b.close();
+  } else if ($("layersOn").checked && Object.values(alphaOf).some((v) => v < 100)) {
+    const m = await call({ type: "layers", character: ch, options: { ...options, pixels: "rgba" } });
+    if (m.error) throw new Error(m.error);
+    await layerBitmaps(m.layers); mixLayers(m.layers, c); m.layers.layers.forEach((l) => l.bmp.close && l.bmp.close());
+  } else {
+    const m = await call({ type: "render", character: ch, options });
+    if (m.error) throw new Error(m.error);
+    c.width = m.width; c.height = m.height; c.getContext("2d").putImageData(new ImageData(m.rgba, m.width, m.height), 0, 0);
+  }
+  if ($("imgCrop").checked) c = trimmed(c, options.padding);
+  if ($("imgBack").value) { const g = c.getContext("2d"); g.globalCompositeOperation = "destination-over"; g.fillStyle = $("imgBack").value; g.fillRect(0, 0, c.width, c.height); }
+  const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+  if (!blob) throw new Error("the picture is too big for this browser, choose a smaller size");
+  return { blob, size: `${c.width} x ${c.height}` };
+}
+async function theOutfit() {
+  const m = await call({ type: "outfit", character: byName(ch) });
+  if (m.error) throw new Error(m.error);
+  return m.outfit;
+}
+// the file name typed, without what file names cannot hold or an ending of ours
+const fileName = () => $("saveName").value.replace(/[\\/:*?"<>|\x00-\x1f]+/g, "-").trim().replace(/\.(png|json|svg)$/i, "").replace(/[. ]+$/, "") || saveKind();
+async function exportImage(what) {
+  $("imgDlg").close(); $("status").textContent = what === "json" ? "Saving…" : "Drawing the picture…";
+  try {
+    const name = fileName(), outfit = saveKind() === "outfit" ? await theOutfit() : null, data = outfit || byName(ch);
+    if (what === "svg") {
+      const m = await call({ type: "svg", character: ch, options: imageOptions(parseInt($("imgSize").value, 10)) });
+      if (m.error) throw new Error(m.error);
+      const back = $("imgBack").value, svg = back ? m.svg.replace(/<svg[^>]*>/, (t) => t + `<rect x="-100%" y="-100%" width="300%" height="300%" fill="${back}"/>`) : m.svg;
+      saveFile(new Blob([svg], { type: "image/svg+xml" }), name + ".svg"); $("status").textContent = `Saved ${name}.svg`;
+    } else if (what === "copy") {
+      // (the picture as a promise: some browsers allow the clipboard only right at the click)
+      let size; await navigator.clipboard.write([new ClipboardItem({ "image/png": characterImage(outfit).then((p) => { size = p.size; return p.blob; }) })]);
+      $("status").textContent = `Picture copied (${size})`;
+    } else {
+      const p = what === "png" ? await characterImage(outfit) : null;
+      const m = await call(p ? { type: "tag", png: new Uint8Array(await p.blob.arrayBuffer()), data } : { type: "save", data, options: { format: "json" } });
+      if (m.error) throw new Error(m.error);
+      saveFile(new Blob([m.file], { type: p ? "image/png" : "application/json" }), `${name}.${what}`);
+      $("status").textContent = `Saved ${name}.${what}` + (p ? ` (${p.size})` : "");
+    }
+  } catch (e) { $("status").textContent = "Not saved: " + (e.message || e); }
+}
+function showExport() {
+  $("imgBox").hidden = saveFormat() !== "png"; $("imgSvg").disabled = saveKind() === "outfit";
+  if (["", "character", "outfit"].includes($("saveName").value.trim())) $("saveName").value = saveKind();
+}
+document.querySelectorAll("input[name=saveWhat], input[name=saveAs]").forEach((r) => r.onchange = showExport);
+$("save").onclick = () => { showExport(); $("imgDlg").showModal(); $("saveName").select(); };
+$("saveName").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); $("imgSave").click(); } };
+$("imgSave").onclick = () => exportImage(saveFormat()); $("imgSvg").onclick = () => exportImage("svg"); $("imgCopy").onclick = () => exportImage("copy");
+$("imgCancel").onclick = () => $("imgDlg").close();
 $("steady").onchange = () => render();
 function setZoom(z) {
   zoom = Math.min(4, Math.max(0.2, Math.round(z * 20) / 20));

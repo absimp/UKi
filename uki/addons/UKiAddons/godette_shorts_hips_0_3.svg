@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="89" height="95" viewBox="-15 -9 89 95">
+<g id="color0_0">
+<g data-node="color0_0">
+<path fill-rule="evenodd" fill="#365691" d="{7730.0 f5ecc500be 0-7 *1,0,0,1,-7.4,-0.5}"/>
+</g>
+</g>
+<g id="kage0_0">
+<g data-node="kage0_0">
+<path fill-rule="evenodd" fill="#1c325f" d="{7687.0 1bdac0ff79 0-6 *1,0,0,1,-2.8,58.75}"/>
+</g>
+</g>
+<g id="#0">
+<g data-node="#0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{7732.0 dcbc190a7a 0-8 *1,0,0,1,-0.35,44.65}"/>
+</g>
+</g>
+<g id="#1">
+<g data-node="#1">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{7733.0 09fdf6714e 0-6 *1,0,0,1,-6.65,0.1}"/>
+</g>
+</g>
+<path id="waistband" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="0.8" stroke-linecap="round" d="M0.2 15.6Q28 14.6 57.2 8.4"/>
+<path id="pleat" fill="none" stroke="#000000" stroke-opacity="0.3" stroke-width="0.8" stroke-linecap="round" d="M27.6 28Q29 44 30.4 58"/>
+<path id="button" fill="#222222" d="M25.2 10.9A2 2 0 1 1 29.2 10.9A2 2 0 1 1 25.2 10.9ZM25.6 23.4A2 2 0 1 1 29.6 23.4A2 2 0 1 1 25.6 23.4Z"/>
+</svg>

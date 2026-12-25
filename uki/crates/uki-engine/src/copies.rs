@@ -5,15 +5,15 @@ impl Engine {
     /// Put one accessory copy into the tree: the option's subtree per side, the attach point's edits,
     /// the copy's sliders and colors, then under the mount's parent right above its `below` sibling
     /// (after copies already there).
-    /// A copy's own values for its rule formulas (`CopyRules`): side, attach, depth, turn, option, each family slider
-    /// as a share of its range, `set_<setting>`.
-    pub(crate) fn copy_vars(fam: &uki_format::Accessory, c: &AccessoryCopy, s: u8, attach: i32, depth: i32) -> HashMap<String, f64> {
+    /// A copy's own values for its rule formulas (`CopyRules`): side, attach, depth, turn, option (an item made from
+    /// another reads as that one: `rule_alias`), each family slider as a share of its range, `set_<setting>`.
+    pub(crate) fn copy_vars(&self, fam: &uki_format::Accessory, c: &AccessoryCopy, s: u8, attach: i32, depth: i32) -> HashMap<String, f64> {
         let mut v: HashMap<String, f64> = HashMap::new();
         v.insert("side".into(), s as f64);
         v.insert("attach".into(), attach as f64);
         v.insert("depth".into(), depth as f64);
         v.insert("turn".into(), c.turn as u8 as f64);
-        v.insert("option".into(), c.option as f64);
+        v.insert("option".into(), self.rule_alias(&fam.name, c.option) as f64);
         for sl in &fam.sliders {
             let x = c.sliders.get(&sl.name).copied().unwrap_or(sl.default);
             v.insert(sl.name.clone(), x as f64 / sl.range.max(1) as f64);
@@ -70,20 +70,47 @@ impl Engine {
         parent.children.insert(at, node);
     }
 
-    pub(crate) fn mount_copy(&self, tree: &mut RigNode, n: usize, c: &AccessoryCopy, ch: &Character) {
+    /// A copy on an offered place (`links`): one side, its drawing's own origin on the place while its sliders are at
+    /// their defaults (families move and turn their copies' drawings inside the copy).
+    pub(crate) fn seat_copy(&self, tree: &mut RigNode, n: usize, c: &AccessoryCopy, ch: &Character, mut seat: crate::links::CopySeat) {
+        let Some(fam) = self.accessory_named(&c.family) else { return };
+        let holder = fam.rules.boxes.first().map(|b| &b.path).or(fam.copy_matrix.as_ref().map(|m| &m.path)).or(fam.copy_place.as_ref().map(|p| &p.path));
+        if let Some(h) = holder.filter(|h| !h.is_empty()) {
+            let plain = AccessoryCopy { sliders: HashMap::new(), ..c.clone() };
+            self.mount_copy(tree, n, &plain, ch, Some(&crate::links::CopySeat { transform: Affine::IDENTITY, ..seat.clone() }));
+            if let Some(p) = tree.find_mut(&seat.parent) {
+                let id = format!("{}{n}_", fam.copy_id);
+                if let Some(i) = p.children.iter().position(|x| x.id.strip_prefix(&id).is_some_and(|s| s == "0" || s == "1")) {
+                    let x = p.children.remove(i);
+                    let at = world_of(&x, h).0;
+                    seat.transform = Affine::translate(-at[4], -at[5]).then(&seat.transform);
+                }
+            }
+        }
+        self.mount_copy(tree, n, c, ch, Some(&seat));
+    }
+
+    /// `seat`: an offered place the copy sits on instead of the family's attach points.
+    pub(crate) fn mount_copy(&self, tree: &mut RigNode, n: usize, c: &AccessoryCopy, ch: &Character, seat: Option<&crate::links::CopySeat>) {
         let Some(fam) = self.accessory_named(&*c.family) else { return };
         let Some(opt) = fam.options.get(c.option as usize) else { return };
-        let attach = c.attach.unwrap_or(fam.default_attach);
-        let depth = c.depth.unwrap_or(fam.default_depth);
-        let Some(ap) = fam.attach.iter().find(|a| a.value == attach).or_else(|| fam.attach.iter().find(|a| a.value == fam.default_attach)) else { return };
+        let attach = c.attach.filter(|_| seat.is_none()).unwrap_or(fam.default_attach);
+        let depth = c.depth.filter(|_| seat.is_none()).unwrap_or(fam.default_depth);
+        // (a family made only for offered places has no attach points of its own)
+        let none = uki_format::AttachPoint { value: attach, mounts: Vec::new(), sides: Vec::new() };
+        let found = fam.attach.iter().find(|a| a.value == attach).or_else(|| fam.attach.iter().find(|a| a.value == fam.default_attach));
+        let Some(ap) = found.or(seat.map(|_| &none)) else { return };
         let sides: &[u8] = match c.sides {
+            0 if seat.is_some() => &[1],
             1 => &[1],
             2 => &[0],
             _ => &[0, 1],
         };
         let is_copy = |id: &str| id.strip_prefix(fam.copy_id.as_str()).is_some_and(|r| r.split_once('_').is_some_and(|(n, s)| n.parse::<u32>().is_ok() && (s == "0" || s == "1")));
         for &s in sides {
-            let Some(mount) = ap.mounts.iter().find(|m| m.side == s && m.depth == depth).or_else(|| ap.mounts.iter().find(|m| m.side == s)) else { continue };
+            let mount = ap.mounts.iter().find(|m| m.side == s && m.depth == depth).or_else(|| ap.mounts.iter().find(|m| m.side == s));
+            let seated = seat.map(|p| uki_format::Mount { depth, side: s, parent: p.parent.clone(), below: (!p.under).then(|| "@top".to_string()), transform: p.transform, follow: None, edits: mount.map_or_else(Vec::new, |m| m.edits.clone()), turn: None });
+            let Some(mount) = seated.as_ref().or(mount) else { continue };
             // a parent that is another copy (recorded where that copy sat by default) is wherever that copy is now
             let mount = &{
                 let mut m = mount.clone();
@@ -129,7 +156,7 @@ impl Engine {
                 }).collect();
                 if !active.is_empty() {
                     let base = node.clone();
-                    uki_format::apply_sliders(&mut node, &base, &active, &self.pack.sprites);
+                    uki_format::apply_sliders(&mut node, &base, &active, &self.pack.sprites, &self.pack.piece_roles.dress);
                 }
             }
             if let Some(r) = fam.copy_matrix.as_ref().filter(|r| !r.skip_attach.contains(&attach)) {
@@ -152,7 +179,7 @@ impl Engine {
                         if s == 1 && !r.mirror_attach.contains(&attach) {
                             sx = -sx;
                         }
-                        if c.settings.get("reversal").copied().unwrap_or(0) == 1 {
+                        if c.settings.get(&self.pack.piece_roles.mirror_setting).copied().unwrap_or(0) == 1 {
                             sx = -sx;
                         }
                         // on a mirror attach point side 1 hangs on its own (mirrored) holder and takes side 0's skew and rotation
@@ -209,7 +236,7 @@ impl Engine {
                 }
             }
             // pieces whose matrix comes from the family's formulas (Flash's property setters)
-            let vars = Self::copy_vars(fam, c, s, attach, depth);
+            let vars = self.copy_vars(fam, c, s, attach, depth);
             for b in &fam.rules.boxes {
                 let ev = |e: &str| self.copy_eval(e, &vars, ch, &*tree).map(|v| v as f32);
                 let (Some(sx), Some(sy), Some(r), Some(t)) = (ev(&b.sx), ev(&b.sy), ev(&b.rot), ev(&b.skew)) else { continue };
@@ -247,13 +274,13 @@ impl Engine {
                 }
             }
             // frames picked by copy settings (line style, belt extra)
-            for r in fam.frame_rules.iter().filter(|r| r.options.is_empty() || r.options.contains(&c.option)) {
+            for r in fam.frame_rules.iter().filter(|r| r.options.is_empty() || r.options.contains(&self.rule_alias(&fam.name, c.option))) {
                 if !(r.depths.is_empty() || r.depths.contains(&depth)) || !r.when.iter().all(|w| self.cond_holds(w, ch)) {
                     continue;
                 }
                 let v = match &r.tab {
                     Some(t) => {
-                        let o = ch.options.get(t).copied().or_else(|| self.pack.tabs.iter().find(|x| &x.name == t).map(|x| x.default)).unwrap_or(0) as usize;
+                        let o = self.rule_option(ch, t).unwrap_or(0) as usize;
                         let Some(&v) = r.table.get(o) else { continue };
                         v.max(0) as usize
                     }
@@ -281,9 +308,11 @@ impl Engine {
                 }
             }
             // colors (the copy's own, else the option's default for options built from the art)
-            let defaults = fam.default_colors.get(c.option as usize).copied().unwrap_or([None; 3]);
-            let colors: [Option<uki_format::Rgba>; 3] = if fam.uncolored.contains(&c.option) { [None; 3] } else { std::array::from_fn(|i| c.colors[i].or(defaults[i])) };
+            let defaults = fam.default_colors.get(c.option as usize).cloned().unwrap_or_default();
+            let slot = |l: &uki_format::Colors, i: usize| l.get(i).copied().flatten();
+            let colors: uki_format::Colors = if fam.uncolored.contains(&c.option) { Vec::new() } else { (0..c.colors.len().max(defaults.len())).map(|i| slot(&c.colors, i).or(slot(&defaults, i))).collect() };
             if let Some(bindings) = fam.bindings.get(c.option as usize) {
+                let mut own_alpha: HashMap<&str, f32> = HashMap::new(); // (a piece bound twice fades once)
                 for b in bindings {
                     let Some(Some(col)) = colors.get(b.slot as usize) else { continue };
                     if let Some(x) = node.find_mut(&b.path) {
@@ -296,6 +325,7 @@ impl Engine {
                             t.mult[i] = 0.0;
                             t.add[i] = rgb[i] as f32;
                         }
+                        t.mult[3] = *own_alpha.entry(b.path.as_str()).or_insert(t.mult[3]);
                         crate::see_through(&mut t, col.3);
                         x.props.tint = Some(t);
                     }
@@ -303,12 +333,12 @@ impl Engine {
             }
             // Chara_ColorClass colours pieces by name (color<slot>_<n>): pieces the probes never saw recoloured (hidden
             // when probed) still take their slot
-            fn by_name(x: &mut RigNode, colors: &[Option<uki_format::Rgba>; 3], bound: &std::collections::HashSet<String>, unreached: &std::collections::HashSet<String>, path: &str) {
+            fn by_name(roles: &uki_format::PieceRoles, x: &mut RigNode, colors: &[Option<uki_format::Rgba>], bound: &std::collections::HashSet<String>, unreached: &std::collections::HashSet<String>, path: &str) {
                 for c in &mut x.children {
                     let p = if path.is_empty() { c.id.clone() } else { format!("{path}/{}", c.id) };
                     let own = !unreached.contains(&p);
                     if !bound.contains(&p) && own {
-                        if let Some((sl, _)) = c.id.strip_prefix("color").and_then(|r| r.split_once('_')) {
+                        if let Some((sl, _)) = roles.slot_of(&c.id).filter(|s| !s.1).and_then(|(r, _)| r.split_once('_')) {
                             if let Some(Some(col)) = sl.parse::<usize>().ok().and_then(|i| colors.get(i)) {
                                 let mut t = c.props.tint.unwrap_or(Tint::IDENTITY);
                                 for (i, v) in [col.0, col.1, col.2].into_iter().enumerate() {
@@ -320,7 +350,7 @@ impl Engine {
                             }
                         }
                     }
-                    by_name(c, colors, bound, unreached, &p);
+                    by_name(roles, c, colors, bound, unreached, &p);
                 }
             }
             // the copy's line colour on the family's line pieces (KKL colours them even on uncoloured options)
@@ -339,7 +369,7 @@ impl Engine {
             }
             let bound: std::collections::HashSet<String> = fam.bindings.get(c.option as usize).into_iter().flatten().map(|b| b.path.clone()).collect();
             let unreached = unreached_by_name(&node, &bound, "");
-            by_name(&mut node, &colors, &bound, &unreached, "");
+            by_name(&self.pack.piece_roles, &mut node, &colors, &bound, &unreached, "");
             // the alpha slider. Per piece (set, never multiplied: the slider's recording reaches only some of them; KKL sets
             // the colour and shadow pieces only when the option has colour data, the line pieces always), or on one clip
             // as a whole, slider / range in 1/256 steps (Flash stores it so)
@@ -349,27 +379,27 @@ impl Engine {
                     let range = fam.sliders.iter().find(|x| x.name == ar.slider).map_or(100, |x| x.range.max(1)) as f32;
                     if ar.per_piece {
                         let al = *v as f32 / range;
-                        fn set_pieces(x: &mut RigNode, al: f32, lines_only: bool, unreached: &std::collections::HashSet<String>, path: &str) {
+                        fn set_pieces(roles: &uki_format::PieceRoles, x: &mut RigNode, al: f32, lines_only: bool, unreached: &std::collections::HashSet<String>, path: &str) {
                             for c in &mut x.children {
                                 let p = if path.is_empty() { c.id.clone() } else { format!("{path}/{}", c.id) };
                                 if c.id.starts_with("mask") || unreached.contains(&p) {
                                     continue;
                                 }
-                                if c.id.starts_with("sen") || !lines_only && (c.id.starts_with("color") || c.id.starts_with("kage")) {
+                                if roles.is_line(&c.id) || !lines_only && (roles.is_fill(&c.id) || roles.is_shade(&c.id)) {
                                     let mut t = c.props.tint.unwrap_or(Tint::IDENTITY);
                                     t.mult[3] = al;
                                     // a line piece nothing coloured is black, not its art's colour
-                                    if c.id.starts_with("sen") && t.mult[0] != 0.0 {
+                                    if roles.is_line(&c.id) && t.mult[0] != 0.0 {
                                         t.mult[..3].fill(0.0);
                                         t.add[..3].fill(0.0);
                                     }
                                     c.props.tint = Some(t);
                                 } else {
-                                    set_pieces(c, al, lines_only, unreached, &p);
+                                    set_pieces(roles, c, al, lines_only, unreached, &p);
                                 }
                             }
                         }
-                        set_pieces(&mut node, al, uncolored, &unreached, "");
+                        set_pieces(&self.pack.piece_roles, &mut node, al, uncolored, &unreached, "");
                     } else if !uncolored {
                         let al = (*v as f32 / range * 256.0).floor() / 256.0;
                         let inner = if ar.piece.is_empty() { Some(&mut node) } else { node.find_mut(&ar.piece) };
@@ -432,7 +462,7 @@ impl Engine {
             }
             // on some attach points the copy turns with copy slot (attach - first) of another family: with that copy's turn
             // switch it takes its piece's x, y and its rotation for this side; without, its rotation at side 0, no turn
-            if let Some(f) = fam.rules.follow.as_ref().filter(|f| (f.first..=f.last).contains(&attach)) {
+            if let Some(f) = fam.rules.follow.as_ref().filter(|f| seat.is_none() && (f.first..=f.last).contains(&attach)) {
                 let slot = (attach - f.first) as usize;
                 let other = ch.copies.iter().filter(|x| x.family == f.family).enumerate().find(|(i, x)| x.settings.get("slot").map_or(*i, |&v| v.max(0) as usize) == slot).map(|(_, x)| x);
                 if let Some((ofam, oc)) = self.accessory_named(&*f.family).zip(other) {
@@ -443,9 +473,9 @@ impl Engine {
                     let sy = (t[2] * t[2] + t[3] * t[3]).sqrt();
                     let placed = if oc.turn {
                         let at = tree.find(&format!("{}/{}", mount.parent, f.piece)).map(|h| (h.props.transform.0[4], h.props.transform.0[5])).unwrap_or((t[4], t[5]));
-                        self.copy_box_rot(ofam, &Self::copy_vars(ofam, oc, s, oattach, odepth), ch, &*tree).map(|r| (r, at.0, at.1))
+                        self.copy_box_rot(ofam, &self.copy_vars(ofam, oc, s, oattach, odepth), ch, &*tree).map(|r| (r, at.0, at.1))
                     } else {
-                        let mut v = Self::copy_vars(ofam, oc, 0, oattach, odepth);
+                        let mut v = self.copy_vars(ofam, oc, 0, oattach, odepth);
                         v.insert("turn".into(), 0.0);
                         self.copy_box_rot(ofam, &v, ch, &*tree).map(|r| (r, t[4], t[5]))
                     };

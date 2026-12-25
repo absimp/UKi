@@ -181,10 +181,10 @@ impl Expr {
 
 /// What a formula of a general rule (`OptionSet::expr`, `when_expr`) may ask the engine, with how many names each
 /// takes. The engine answers these in `uki-engine/src/formula.rs`.
-pub const RULE_FUNCTIONS: [(&str, usize); 24] = [
+pub const RULE_FUNCTIONS: [(&str, usize); 26] = [
     ("var", 1), ("opt", 1), ("worn", 1), ("set", 2), ("slider", 1), ("meter", 1), ("exists", 1), ("index", 1), ("shown", 1), ("frame", 1), ("frames", 1),
     ("x", 1), ("y", 1), ("sx", 1), ("sy", 1), ("rot", 1), ("timeline", 3), ("meter0", 1), ("opt0", 1), ("base", 2), ("has", 2),
-    ("hitbox", 3), ("bounds", 2), ("touch", 11),
+    ("hitbox", 3), ("bounds", 2), ("touch", 11), ("tag", 1), ("tag", 2),
 ];
 
 /// Functions whose argument at this place is a value (any formula; a bare name reads a variable), not a name:
@@ -214,11 +214,14 @@ pub fn check_rule(text: &str) -> Result<(), String> {
                 }
                 args.iter().try_for_each(walk)
             }
-            Expr::Call(name, args) => match RULE_FUNCTIONS.iter().find(|(f, _)| f == name) {
-                None => Err(format!("unknown function {name}()")),
-                Some((_, n)) if args.len() != *n || args.iter().enumerate().any(|(i, a)| !VALUE_ARGS.contains(&(name.as_str(), i)) && !matches!(a, Expr::Name(_))) => Err(format!("{name}() takes {n} name(s), e.g. {name}(Hair) or {name}('chara/head')")),
-                Some(_) => args.iter().enumerate().filter(|(i, _)| VALUE_ARGS.contains(&(name.as_str(), *i))).try_for_each(|(_, a)| walk(a)),
-            },
+            Expr::Call(name, args) => {
+                let counts: Vec<usize> = RULE_FUNCTIONS.iter().filter(|(f, _)| f == name).map(|(_, n)| *n).collect();
+                let n = counts.first().ok_or_else(|| format!("unknown function {name}()"))?;
+                if !counts.contains(&args.len()) || args.iter().enumerate().any(|(i, a)| !VALUE_ARGS.contains(&(name.as_str(), i)) && !matches!(a, Expr::Name(_))) {
+                    return Err(format!("{name}() takes {n} name(s), e.g. {name}(Hair) or {name}('chara/head')"));
+                }
+                args.iter().enumerate().filter(|(i, _)| VALUE_ARGS.contains(&(name.as_str(), *i))).try_for_each(|(_, a)| walk(a))
+            }
         }
     }
     walk(&Expr::parse(text)?).map_err(|e| format!("{e} in `{text}`"))
@@ -441,11 +444,11 @@ mod tests {
 
     #[test]
     fn rule_check() {
-        for ok in ["table[opt(Hair)] * 0.5", "worn(Zubon) && set(Bangs, depth) == 1 ? frame('a/b') : row", "max(1, int(x('a')))", "timeline('a/b', x, opt(Hair) + 2)"] {
+        for ok in ["table[opt(Hair)] * 0.5", "worn(Zubon) && set(Bangs, depth) == 1 ? frame('a/b') : row", "max(1, int(x('a')))", "timeline('a/b', x, opt(Hair) + 2)", "tag('long-sleeves') || tag(Shirt, 'short')"] {
             assert_eq!(check_rule(ok), Ok(()), "{ok}");
         }
         // only timeline's frame may be a value, and that value must itself check
-        for bad in ["opt(1)", "opt(Hair, Skirt)", "nothing(Hair)", "table[1][2]", "other[1]", "min(1)", "1 +", "timeline(opt(Hair), x, 1)", "timeline('a/b', x, nothing(Hair))", "timeline('a/b', x)"] {
+        for bad in ["opt(1)", "opt(Hair, Skirt)", "nothing(Hair)", "tag()", "tag(a, b, c)", "table[1][2]", "other[1]", "min(1)", "1 +", "timeline(opt(Hair), x, 1)", "timeline('a/b', x, nothing(Hair))", "timeline('a/b', x)"] {
             assert!(check_rule(bad).is_err(), "{bad}");
         }
     }

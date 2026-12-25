@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="89" height="95" viewBox="-28 14 89 95">
+<g id="color0_0">
+<g data-node="color0_0">
+<path fill-rule="evenodd" fill="#f5f5f5" d="{16562.0 cd0da7ff1c 0-9 *-0.9417114,-0.10882568,0.07646179,-0.93429565,16.2,13.6}"/>
+</g>
+</g>
+<g id="kage0_0">
+<g data-node="kage0_0">
+<path fill-rule="evenodd" fill="#bcbcbc" fill-opacity="0.498" d="{16569.0 09a1d0694a 0-6 *-1.0999756,0,0,-1.0999756,-28.4,-150.95}"/>
+</g>
+</g>
+<g id="color1_0">
+<g data-node="color1_0">
+<path fill-rule="evenodd" fill="#f5f5f5" d="{16597.0 68f0ce54e4 0-29 *0.9511719,0,0,0.9511719,-17.5,25.3}"/>
+</g>
+</g>
+<g id="kage1_0">
+<g data-node="kage1_0">
+<path fill-rule="evenodd" fill="#f3a752" fill-opacity="0.498" d="{16615.0 8fc5612fad 0-6 *-1.0999756,0,0,-1.0999756,-28.4,-150.95}"/>
+</g>
+</g>
+<g id="color2_0">
+<g data-node="color2_0">
+<path fill-rule="evenodd" fill="#f5f5f5" d="{16599.0 95bef067fd 0-21 *0.9511719,0,0,0.9511719,-15.1,27.45}"/>
+</g>
+</g>
+<g id="kage2_0">
+<g data-node="kage2_0">
+<path fill-rule="evenodd" fill="#003399" fill-opacity="0.498" d="{16616.0 8e3cdc14a7 0-5 *-1.0999756,0,0,-1.0999756,-27.2,-150.45}"/>
+</g>
+</g>
+<defs><linearGradient id="fadegrad" gradientUnits="userSpaceOnUse" x1="0" y1="35.03" x2="0" y2="80.12"><stop offset="0" stop-color="#ffffff" stop-opacity="0.147"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs>
+<path id="fade" fill="url(#fadegrad)" d="{16562.0 cd0da7ff1c 0-9 *-0.9417114,-0.10882568,0.07646179,-0.93429565,16.2,13.6}"/>
+<g id="#0">
+<g data-node="#0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{16571.0 e40fae5b2f 0-12}"/>
+</g>
+</g>
+</svg>

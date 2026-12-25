@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="54" viewBox="-31 -10 64 54">
+<g id="fill1">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#d59171" d="{7997.0 58948bd09a 0-21}"/>
+</g>
+</g>
+<g id="shade1">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#b15232" d="{7998.0 f398edc1b6 0-22 *0.4578247,1.017273,-0.89849854,0.4480896,0.3,14.15}"/>
+</g>
+</g>
+<g id="skin-shade-0_0">
+<g data-node="skin-shade-0_0">
+<path fill-rule="evenodd" fill="#b15232" d="{8004.0 77ad7f5087 0-17 *1,0,0,1,-14,14.95}"/>
+</g>
+</g>
+<g id="skin-0_1">
+<g data-node="skin-0_1">
+<path fill-rule="evenodd" fill="#d59171" d="{8005.0 b0a1cfe5db 0-5 *1,0,0,1,4.95,13.4}"/>
+</g>
+</g>
+<g id="line-cut0">
+<g data-node="#0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8006.0 dd893c9e8c 0-4 *1,0,0,1,4.95,13.4}"/>
+</g>
+</g>
+<g id="line-cut1">
+<g data-node="#1">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8001.0 69c0e93532 0-5}"/>
+</g>
+</g>
+<g id="sen0">
+<g data-node="sen0">
+<path fill="none" stroke="#000000" stroke-opacity="0.694" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8009.0 c0351ad1cf 0-8 *1,0,0,1,2.75,13.45}"/>
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8009.1 88ac021211 0-27 *1,0,0,1,2.75,13.45}"/>
+</g>
+</g>
+</svg>

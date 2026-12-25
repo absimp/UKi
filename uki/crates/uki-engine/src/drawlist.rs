@@ -55,7 +55,7 @@ impl Engine {
         let tree = self.build(ch);
         let (w, h, world, root_placement, origin) = self.frame(&tree, opt);
         let mut out = DrawList { width: w, height: h, origin, cmds: Vec::new() };
-        let mut rec = Recorder { engine: self, root: &tree, world: &world, out: &mut out.cmds, w: w as f32, h: h as f32 };
+        let mut rec = Recorder { engine: self, root: &tree, world: &world, out: &mut out.cmds, w: w as f32, h: h as f32, only: None };
         rec.node(&tree, &root_placement, &Tint::IDENTITY);
         out
     }
@@ -116,13 +116,15 @@ impl Engine {
     }
 }
 
-struct Recorder<'a> {
-    engine: &'a Engine,
-    root: &'a RigNode,
-    world: &'a HashMap<String, Affine>,
-    out: &'a mut Vec<DrawCmd>,
-    w: f32,
-    h: f32,
+pub(crate) struct Recorder<'a> {
+    pub(crate) engine: &'a Engine,
+    pub(crate) root: &'a RigNode,
+    pub(crate) world: &'a HashMap<String, Affine>,
+    pub(crate) out: &'a mut Vec<DrawCmd>,
+    pub(crate) w: f32,
+    pub(crate) h: f32,
+    /// draw only these nodes (by address); None = everything
+    pub(crate) only: Option<&'a std::collections::HashSet<usize>>,
 }
 
 /// The raster drawer's colour steps: recolour (keeps alpha), tint, then opacity.
@@ -139,7 +141,7 @@ fn final_color(c: Rgba, recolor: Option<Rgba>, tint: &Tint, alpha: f32) -> [u8; 
 impl Recorder<'_> {
     /// Whether a shape under `m` can touch the frame at all.
     fn on_frame(&self, s: u32, m: &Affine) -> bool {
-        let Some(Some(sb)) = self.engine.shape_bounds.get(s as usize) else { return false };
+        let Some(Some(sb)) = self.engine.shape(s).map(|x| x.bounds()) else { return false };
         let mut b = [f32::MAX, f32::MAX, f32::MIN, f32::MIN];
         for (x, y) in [(sb[0], sb[1]), (sb[2], sb[1]), (sb[0], sb[3]), (sb[2], sb[3])] {
             let (px, py) = m.apply(x, y);
@@ -155,7 +157,8 @@ impl Recorder<'_> {
             return;
         }
         if let NodeKind::Shape(s) = n.kind {
-            if let Some(art) = self.engine.pack.shapes.get(s as usize) {
+            if let Some(sr) = self.engine.shape(s) {
+                let art = sr.art();
                 art_geometry(out, s, art, &art.root, m);
             }
         }
@@ -167,8 +170,11 @@ impl Recorder<'_> {
         }
     }
 
-    fn node(&mut self, n: &RigNode, m_parent: &Affine, parent_tint: &Tint) {
+    pub(crate) fn node(&mut self, n: &RigNode, m_parent: &Affine, parent_tint: &Tint) {
         if !n.props.visible || n.props.is_mask {
+            return;
+        }
+        if self.only.is_some_and(|o| !o.contains(&(n as *const RigNode as usize))) {
             return;
         }
         let m = n.props.transform.then(m_parent);
@@ -196,7 +202,8 @@ impl Recorder<'_> {
         match n.kind {
             NodeKind::Shape(s) => {
                 if self.on_frame(s, &m) {
-                    if let Some(art) = self.engine.pack.shapes.get(s as usize) {
+                    if let Some(sr) = self.engine.shape(s) {
+                let art = sr.art();
                         self.art_group(s, art, &art.root, &m, None, &tint, 1.0);
                     }
                 }
@@ -292,9 +299,8 @@ impl Recorder<'_> {
                     match stroke {
                         None => self.out.push(DrawCmd::Fill { shape, path: *path, transform: m, paint }),
                         Some(s) => {
-                            // Flash: one device-space width from the matrix's average scale; under a pixel: hairline
-                            let [a, b, c, d, ..] = m.0;
-                            let device = s.width * ((a * a + b * b + c * c + d * d) / 2.0).sqrt();
+                            // Flash: one device-space width for the whole matrix (`stroke_scale`); under a pixel: hairline
+                            let device = s.width * m.stroke_scale();
                             let width = if device < 1.0 { 0.0 } else { device };
                             self.out.push(DrawCmd::Stroke { shape, path: *path, transform: m, width, round: s.round, paint });
                         }

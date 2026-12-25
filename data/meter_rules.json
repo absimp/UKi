@@ -158,5 +158,474 @@
   "setting": "slider:TailScale",
   "replaces": true,
   "expr": "0.7 + 0.8 * (slider(TailScale) / 100)"
+ },
+ {
+  "path": "chara/mune/mune0/mune/Nipple/nipple",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:NippleSize",
+  "replaces": true,
+  "expr": "0.5 + 1.3 * (slider(NippleSize) / 100)"
+ },
+ {
+  "path": "chara/mune/mune0/mune/Nipple/nipple",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:NippleSize",
+  "replaces": true,
+  "expr": "0.5 + 1.3 * (slider(NippleSize) / 100)"
+ },
+ {
+  "path": "chara/mune/mune0/mune/Nipple/nipple",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:NippleHeight",
+  "replaces": true,
+  "expr": "-13 + 26 * (slider(NippleHeight) / 100)"
+ },
+ {
+  "path": "chara/mune/mune0/mune/Nipple/nipple",
+  "field": "x",
+  "stage": "late",
+  "setting": "slider:NippleWidth",
+  "replaces": true,
+  "expr": "-6 + 16 * (slider(NippleWidth) / 100)"
+ },
+ {
+  "path": "chara/mune/mune0/mune/Nipple/nippleG",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:NippleHeight",
+  "replaces": true,
+  "expr": "-13 + 26 * (slider(NippleHeight) / 100)"
+ },
+ {
+  "path": "chara/mune/mune0/mune/Nipple/nippleG",
+  "field": "x",
+  "stage": "late",
+  "setting": "slider:NippleWidth",
+  "replaces": true,
+  "expr": "-7 + 16 * (slider(NippleWidth) / 100)"
+ },
+ {
+  "path": "chara/mune/mune0/mune/NippleG/nippleG",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:NippleHeight",
+  "replaces": true,
+  "expr": "-13 + 26 * (slider(NippleHeight) / 100)"
+ },
+ {
+  "path": "chara/mune/mune0/mune/NippleG/nippleG",
+  "field": "x",
+  "stage": "late",
+  "setting": "slider:NippleWidth",
+  "replaces": true,
+  "expr": "-6 + 16 * (slider(NippleWidth) / 100)"
+ },
+ {
+  "path": "chara/mune/mune1/mune/Nipple/nipple",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:NippleSize",
+  "replaces": true,
+  "expr": "0.5 + 1.3 * (slider(NippleSize) / 100)"
+ },
+ {
+  "path": "chara/mune/mune1/mune/Nipple/nipple",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:NippleSize",
+  "replaces": true,
+  "expr": "0.5 + 1.3 * (slider(NippleSize) / 100)"
+ },
+ {
+  "path": "chara/mune/mune1/mune/Nipple/nipple",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:NippleHeight",
+  "replaces": true,
+  "expr": "-13 + 26 * (slider(NippleHeight) / 100)"
+ },
+ {
+  "path": "chara/mune/mune1/mune/Nipple/nipple",
+  "field": "x",
+  "stage": "late",
+  "setting": "slider:NippleWidth",
+  "replaces": true,
+  "expr": "-6 + 16 * (slider(NippleWidth) / 100)"
+ },
+ {
+  "path": "chara/mune/mune1/mune/Nipple/nippleG",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:NippleHeight",
+  "replaces": true,
+  "expr": "-13 + 26 * (slider(NippleHeight) / 100)"
+ },
+ {
+  "path": "chara/mune/mune1/mune/Nipple/nippleG",
+  "field": "x",
+  "stage": "late",
+  "setting": "slider:NippleWidth",
+  "replaces": true,
+  "expr": "-7 + 16 * (slider(NippleWidth) / 100)"
+ },
+ {
+  "path": "chara/mune/mune1/mune/NippleG/nippleG",
+  "field": "y",
+  "stage": "late",
+  "setting": "slider:NippleHeight",
+  "replaces": true,
+  "expr": "-13 + 26 * (slider(NippleHeight) / 100)"
+ },
+ {
+  "path": "chara/mune/mune1/mune/NippleG/nippleG",
+  "field": "x",
+  "stage": "late",
+  "setting": "slider:NippleWidth",
+  "replaces": true,
+  "expr": "-6 + 16 * (slider(NippleWidth) / 100)"
+ },
+ {
+  "path": "chara/dou/hukin",
+  "field": "alpha",
+  "stage": "late",
+  "setting": "slider:WaistAlpha",
+  "replaces": true,
+  "expr": "slider(WaistAlpha) / 100"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/Bura_hukin",
+  "field": "alpha",
+  "stage": "late",
+  "setting": "slider:WaistAlpha",
+  "replaces": true,
+  "expr": "slider(WaistAlpha) / 100 - 0.3"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tama",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:TamaSize",
+  "replaces": true,
+  "expr": "0.6 + 0.8 * (slider(TamaSize) / 100)"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tama",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:TamaSize",
+  "replaces": true,
+  "expr": "0.6 + 0.8 * (slider(TamaSize) / 100)"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin",
+  "field": "sx",
+  "stage": "late",
+  "expr": "0.75 + 0.5 * (slider(TinScaleX) / 100) + (has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 0.6 * (slider(TinEx) / 100) : 0)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin",
+  "field": "sy",
+  "stage": "late",
+  "expr": "0.75 + 0.5 * (slider(TinScaleY) / 100) + (has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 0.8 * (slider(TinEx) / 100) : 0)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin",
+  "field": "x",
+  "stage": "late",
+  "expr": "-25 + 50 * (slider(TinOffsetX) / 100)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin",
+  "field": "y",
+  "stage": "late",
+  "expr": "25 - 50 * (slider(TinOffsetY) / 100)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tama",
+  "field": "x",
+  "stage": "late",
+  "expr": "-25 + 50 * (slider(TinOffsetX) / 100)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tama",
+  "field": "y",
+  "stage": "late",
+  "expr": "has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 3 : 7"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tama",
+  "field": "y",
+  "stage": "late",
+  "expr": "(has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 28 : 32) - 50 * (slider(TinOffsetY) / 100)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin",
+  "field": "rot",
+  "stage": "late",
+  "expr": "60 - 120 * (slider(TinSwing) / 100)",
+  "when_expr": "has(TinManualAuto, check) && set(TinManualAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tama",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:TamaSize",
+  "replaces": true,
+  "expr": "0.6 + 0.8 * (slider(TamaSize) / 100)"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tama",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:TamaSize",
+  "replaces": true,
+  "expr": "0.6 + 0.8 * (slider(TamaSize) / 100)"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tin",
+  "field": "sx",
+  "stage": "late",
+  "expr": "0.75 + 0.5 * (slider(TinScaleX) / 100) + (has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 0.6 * (slider(TinEx) / 100) : 0)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tin",
+  "field": "sy",
+  "stage": "late",
+  "expr": "0.75 + 0.5 * (slider(TinScaleY) / 100) + (has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 0.8 * (slider(TinEx) / 100) : 0)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tin",
+  "field": "x",
+  "stage": "late",
+  "expr": "-25 + 50 * (slider(TinOffsetX) / 100)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tin",
+  "field": "y",
+  "stage": "late",
+  "expr": "25 - 50 * (slider(TinOffsetY) / 100)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tama",
+  "field": "x",
+  "stage": "late",
+  "expr": "-25 + 50 * (slider(TinOffsetX) / 100)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tama",
+  "field": "y",
+  "stage": "late",
+  "expr": "(has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 28 : 32) - 50 * (slider(TinOffsetY) / 100)",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tin",
+  "field": "rot",
+  "stage": "late",
+  "expr": "60 - 120 * (slider(TinSwing) / 100)",
+  "when_expr": "has(TinManualAuto, check) && set(TinManualAuto, check) == 0"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption",
+  "field": "hide",
+  "stage": "late",
+  "expr": "(opt(SeihukuBreastOption) == 0 || set(SeihukuBreastOption, reversal2) == 1) ? 1 : 0",
+  "when_expr": "worn(Seihuku)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu0/ysyatu/breastOption",
+  "field": "show",
+  "stage": "late",
+  "expr": "(opt(SeihukuBreastOption) == 0 || set(SeihukuBreastOption, reversal2) == 1) ? 0 : 1",
+  "when_expr": "worn(Seihuku)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption",
+  "field": "hide",
+  "stage": "late",
+  "expr": "(opt(SeihukuBreastOption) == 0 || set(SeihukuBreastOption, reversal2) == 2) ? 1 : 0",
+  "when_expr": "worn(Seihuku)"
+ },
+ {
+  "path": "chara/mune/SeihukuMune/ysyatu1/ysyatu/breastOption",
+  "field": "show",
+  "stage": "late",
+  "expr": "(opt(SeihukuBreastOption) == 0 || set(SeihukuBreastOption, reversal2) == 2) ? 0 : 1",
+  "when_expr": "worn(Seihuku)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu0/ysyatu/breastOption",
+  "field": "hide",
+  "stage": "late",
+  "expr": "(opt(VestBreastOption) == 0 || set(VestBreastOption, reversal2) == 1) ? 1 : 0",
+  "when_expr": "worn(Vest)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu0/ysyatu/breastOption",
+  "field": "show",
+  "stage": "late",
+  "expr": "(opt(VestBreastOption) == 0 || set(VestBreastOption, reversal2) == 1) ? 0 : 1",
+  "when_expr": "worn(Vest)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu1/ysyatu/breastOption",
+  "field": "hide",
+  "stage": "late",
+  "expr": "(opt(VestBreastOption) == 0 || set(VestBreastOption, reversal2) == 2) ? 1 : 0",
+  "when_expr": "worn(Vest)"
+ },
+ {
+  "path": "chara/mune/VestMune/ysyatu1/ysyatu/breastOption",
+  "field": "show",
+  "stage": "late",
+  "expr": "(opt(VestBreastOption) == 0 || set(VestBreastOption, reversal2) == 2) ? 0 : 1",
+  "when_expr": "worn(Vest)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption",
+  "field": "hide",
+  "stage": "late",
+  "expr": "(opt(YsyatuBreastOption) == 0 || set(YsyatuBreastOption, reversal2) == 1) ? 1 : 0",
+  "when_expr": "worn(Ysyatu)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu0/ysyatu/breastOption",
+  "field": "show",
+  "stage": "late",
+  "expr": "(opt(YsyatuBreastOption) == 0 || set(YsyatuBreastOption, reversal2) == 1) ? 0 : 1",
+  "when_expr": "worn(Ysyatu)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption",
+  "field": "hide",
+  "stage": "late",
+  "expr": "(opt(YsyatuBreastOption) == 0 || set(YsyatuBreastOption, reversal2) == 2) ? 1 : 0",
+  "when_expr": "worn(Ysyatu)"
+ },
+ {
+  "path": "chara/mune/YsyatuMune/ysyatu1/ysyatu/breastOption",
+  "field": "show",
+  "stage": "late",
+  "expr": "(opt(YsyatuBreastOption) == 0 || set(YsyatuBreastOption, reversal2) == 2) ? 0 : 1",
+  "when_expr": "worn(Ysyatu)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption",
+  "field": "hide",
+  "stage": "late",
+  "expr": "(opt(TsyatuBreastOption) == 0 || set(TsyatuBreastOption, reversal2) == 1) ? 1 : 0",
+  "when_expr": "worn(Tsyatu)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu0/ysyatu/breastOption",
+  "field": "show",
+  "stage": "late",
+  "expr": "(opt(TsyatuBreastOption) == 0 || set(TsyatuBreastOption, reversal2) == 1) ? 0 : 1",
+  "when_expr": "worn(Tsyatu)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption",
+  "field": "hide",
+  "stage": "late",
+  "expr": "(opt(TsyatuBreastOption) == 0 || set(TsyatuBreastOption, reversal2) == 2) ? 1 : 0",
+  "when_expr": "worn(Tsyatu)"
+ },
+ {
+  "path": "chara/mune/TsyatuMune/ysyatu1/ysyatu/breastOption",
+  "field": "show",
+  "stage": "late",
+  "expr": "(opt(TsyatuBreastOption) == 0 || set(TsyatuBreastOption, reversal2) == 2) ? 0 : 1",
+  "when_expr": "worn(Tsyatu)"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:TinSize",
+  "replaces": true,
+  "expr": "0.7 + 0.7 * (slider(TinSize) / 100) + (has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 0.6 * (slider(TinEx) / 100) : 0)",
+  "when_expr": "!(has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0)"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni/Peni/Tin",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:TinSize",
+  "replaces": true,
+  "expr": "0.7 + 0.7 * (slider(TinSize) / 100) + (has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 0.8 * (slider(TinEx) / 100) : 0)",
+  "when_expr": "!(has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0)"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tin",
+  "field": "sx",
+  "stage": "late",
+  "setting": "slider:TinSize",
+  "replaces": true,
+  "expr": "0.7 + 0.7 * (slider(TinSize) / 100) + (has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 0.6 * (slider(TinEx) / 100) : 0)",
+  "when_expr": "!(has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0)"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tin",
+  "field": "sy",
+  "stage": "late",
+  "setting": "slider:TinSize",
+  "replaces": true,
+  "expr": "0.7 + 0.7 * (slider(TinSize) / 100) + (has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 0.8 * (slider(TinEx) / 100) : 0)",
+  "when_expr": "!(has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0)"
+ },
+ {
+  "path": "chara/peni/peni/Peni/Tama",
+  "field": "y",
+  "stage": "late",
+  "expr": "has(TinBokki, check) && set(TinBokki, check) != 0 && has(TinManualAuto, check) && set(TinManualAuto, check) == 0 ? 3 : 7"
+ },
+ {
+  "path": "chara/peni",
+  "field": "sx",
+  "stage": "late",
+  "expr": "1",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni",
+  "field": "sy",
+  "stage": "late",
+  "expr": "1",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni",
+  "field": "y",
+  "stage": "late",
+  "expr": "0",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/peni/peni",
+  "field": "y",
+  "stage": "late",
+  "expr": "0",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
+ },
+ {
+  "path": "chara/dou/dou_shitaHuku/peni",
+  "field": "y",
+  "stage": "late",
+  "expr": "0",
+  "when_expr": "has(TinSizeAuto, check) && set(TinSizeAuto, check) == 0"
  }
 ]

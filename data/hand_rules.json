@@ -538,6 +538,34 @@
   "when_expr": "max(frame('chara/handm1_0/hand/arm1/arm1/arm1/actual'), 1) != (exists('chara/handm1_0/hand/arm0/hand/actual/MaskMc0') ? 1 : 2)"
  },
  {
+  "path": "chara/handm1_0/hand/item/hand/actual/hand",
+  "field": "lift",
+  "expr": "1",
+  "when": [],
+  "stage": "held",
+  "when_expr": "worn(Item0) && exists('chara/handm1_0/hand/item/hand/actual/hand') && !exists('chara/handm1_0/hand/item/hand/actual/hand/maskNashi') && (exists('chara/handm1_0/hand/item/hand/actual/hand/mask0') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask1') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask2') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask3') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask4') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask5') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask6') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask7') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask8') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask9') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask10') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask11') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask12') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask13') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask14') || exists('chara/handm1_0/hand/item/hand/actual/hand/mask15'))",
+  "names": [
+   "chara/handm1_0/hand/arm0/hand/actual",
+   "front"
+  ]
+ },
+ {
+  "path": "chara/handm1_0/hand/item/hand/actual/hand/item",
+  "field": "nomask",
+  "expr": "1",
+  "when": [],
+  "stage": "held",
+  "when_expr": "exists('chara/handm1_0/hand/item/hand/actual/hand/front')"
+ },
+ {
+  "path": "chara/handm1_0/hand/item/hand/actual/hand/sen",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "held",
+  "when_expr": "exists('chara/handm1_0/hand/item/hand/actual/hand/front')"
+ },
+ {
   "path": "chara",
   "field": "num:grip1",
   "expr": "min(opt(RightHand) + 1, max(frames('chara/handm1_1/hand/item/hand/actual/hand'), 1))",
@@ -1074,5 +1102,33 @@
   "when": [],
   "stage": "hands",
   "when_expr": "max(frame('chara/handm1_1/hand/arm1/arm1/arm1/actual'), 1) != (exists('chara/handm1_1/hand/arm0/hand/actual/MaskMc0') ? 1 : 2)"
+ },
+ {
+  "path": "chara/handm1_1/hand/item/hand/actual/hand",
+  "field": "lift",
+  "expr": "1",
+  "when": [],
+  "stage": "held",
+  "when_expr": "worn(Item1) && exists('chara/handm1_1/hand/item/hand/actual/hand') && !exists('chara/handm1_1/hand/item/hand/actual/hand/maskNashi') && (exists('chara/handm1_1/hand/item/hand/actual/hand/mask0') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask1') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask2') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask3') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask4') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask5') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask6') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask7') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask8') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask9') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask10') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask11') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask12') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask13') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask14') || exists('chara/handm1_1/hand/item/hand/actual/hand/mask15'))",
+  "names": [
+   "chara/handm1_1/hand/arm0/hand/actual",
+   "front"
+  ]
+ },
+ {
+  "path": "chara/handm1_1/hand/item/hand/actual/hand/item",
+  "field": "nomask",
+  "expr": "1",
+  "when": [],
+  "stage": "held",
+  "when_expr": "exists('chara/handm1_1/hand/item/hand/actual/hand/front')"
+ },
+ {
+  "path": "chara/handm1_1/hand/item/hand/actual/hand/sen",
+  "field": "hide",
+  "expr": "1",
+  "when": [],
+  "stage": "held",
+  "when_expr": "exists('chara/handm1_1/hand/item/hand/actual/hand/front')"
  }
 ]

@@ -55,7 +55,7 @@ Step by step:
    you switch off with `worn`. Tabs that can be taken off are marked *yes* in `REFERENCE.md`.
 3. **Pick the designs.** Each clothing tab has numbered designs. You can't tell what number 5 looks like from the
    number, so look (section 3).
-4. **Colour them.** `colors[tab]` is a list of up to three colours. Anything you leave out or set to `null` keeps the
+4. **Colour them.** `colors[tab]` is a list of colours: up to three for Kisekae's items, any number for add-on items. Anything you leave out or set to `null` keeps the
    item's own colour.
 
 Draw it (Python; the other languages are the same call, see `API.md`):
@@ -195,6 +195,11 @@ All of these are listed with types in `API.md`.
 The Mall Day demos (Godot, Ren'Py, Twine) do exactly this: look at their code for loading, a steady sprite, a
 portrait, blinking and outfit changes in a real project.
 
+## Saving, and outfits
+
+`engine.save(girl)` gives a PNG that `engine.open` reads back as the character. `engine.outfit(girl)` takes only what she
+wears, `engine.wear(other, outfit, add=False)` puts it on somebody else: `README.md`, "Saving characters and outfits".
+
 ## 9. Kisekae codes
 
 `engine.import_code(code)` reads a Kisekae code (KKL's newest format) into a character; `engine.export_code(character)`
@@ -233,4 +238,4 @@ The most used ones:
 - **An item doesn't show:** is it on? (`worn`). Is something over it (a jacket over a shirt)? Is the design number
   inside its range?
 - **Browser can't load the pack from a `file://` page:** serve the folder over HTTP (see `README.md`).
-- **Wrong picture compared to Kisekae:** this is a beta; send a screenshot and the character JSON.
+- **Wrong picture compared to Kisekae:** please send a screenshot and the character JSON.

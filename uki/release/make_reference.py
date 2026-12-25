@@ -40,7 +40,7 @@ SETTINGS = {  # field: what it does
     "chain": "collar / choker chain variant (designs with a chain)",
     "top": "shirt / sweater / T-shirt top state (buttons, collar)",
     "bottom": "shirt / sweater / T-shirt bottom state (tucked, open)",
-    "rotation": "lower pocket rotation",
+    "rotation": "lower pocket turn and size as one Kisekae number (0-14); `turn` and `size` replace it",
     "pattern": "shirt collar pattern",
     "palette0": "a Kisekae palette number for colour slot 0 (kept so an exported code gives it back); `palette1`, `palette2` the same",
 }

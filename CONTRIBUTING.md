@@ -22,5 +22,5 @@ Open an issue with:
 
 ## Licence of contributions
 
-Unless you say otherwise, anything you contribute is dual-licensed under MIT or Apache-2.0, like the rest of the
+Unless you say otherwise, anything you contribute is under the BSD Zero Clause License (0BSD), like the rest of the
 code.

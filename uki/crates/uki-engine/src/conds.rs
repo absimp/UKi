@@ -40,9 +40,10 @@ impl Engine {
 
     pub(crate) fn cond_leaf(&self, c: &uki_format::OrderCond, ch: &Character) -> bool {
         let tab = |n: &str| self.tab_named(&*n);
-        let opt = |n: &str| ch.options.get(n).copied().or_else(|| tab(n).map(|t| t.default)).unwrap_or(0) as usize;
+        let opt = |n: &str| self.rule_option(ch, n).unwrap_or(0) as usize;
+        let own = |n: &str| ch.options.get(n).copied().or_else(|| tab(n).map(|t| t.default)).unwrap_or(0) as usize;
         if let Some(w) = &c.worn {
-            return tab(w).is_some_and(|t| ch.worn.get(w).copied().unwrap_or(opt(w) != t.default as usize || t.worn));
+            return tab(w).is_some_and(|t| ch.worn.get(w).copied().unwrap_or(own(w) != t.default as usize || t.worn));
         }
         if let Some(s) = &c.slider {
             let v = self.slider_now(ch, s);

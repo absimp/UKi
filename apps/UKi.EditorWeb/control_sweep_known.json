@@ -1,0 +1,64 @@
+{
+ "MISSING": {
+  "options.ExpressionSituation": "feeds KKL's animations only",
+  "sliders.Arousal": "feeds KKL's animations only",
+  "sliders.TearAmount": "feeds KKL's animations only",
+  "sliders.Breath": "feeds KKL's animations only",
+  "sliders.X": "placement of the whole character is the caller's",
+  "sliders.BodyY": "placement of the whole character is the caller's",
+  "sliders.Jump": "placement of the whole character is the caller's",
+  "settings.Shirt.style": "a click state KKL never draws (left off on purpose)",
+  "options.MouthOutline": "changes nothing in KKL's picture either",
+  "settings.AnimalEars.overHat": "only moves the area that takes clicks in KKL"
+ },
+ "DEAD": {
+  "options.ToySpeed": "KKL's animation speed: no single picture shows it",
+  "sliders.Erection": "works with Erection on and the angle by the slider: KKL clears TinBokki again on every pass while the angle is Automatic",
+  "settings.Ears.outlineColor": "works: the sweep's character has a black hair outline, the same as the default"
+ },
+ "KKL": {
+  "Ymove_depth": "the order between several characters: placement is the caller's",
+  "BodyPlus_menu": "the character's overlay (Overlay on the skin page)",
+  "BodyAlpha_meter": "fading the whole picture is the caller's",
+  "BodyPlusMeter_meter": "the overlay's amount",
+  "TinManualAuto_check": "KKL's animation and click switches",
+  "Tin_tClick": "KKL's animation and click switches",
+  "TinSizeAuto_check": "KKL's animation and click switches",
+  "s_sClick": "KKL's animation and click switches",
+  "s_hidaPlay": "KKL's animation and click switches",
+  "FaceOption_visible": "in the Effects list",
+  "EmotionManualAuto_check": "KKL's animation and click switches",
+  "EmotionOption_visible": "in the Effects list",
+  "EyeOption_visible": "in the Effects list",
+  "Ahegao_check": "KKL's animation and click switches",
+  "Breast_Left_Up_check": "KKL's animation and click switches",
+  "Breast_Right_Up_check": "KKL's animation and click switches",
+  "Breast_Left_Sayuu_check": "KKL's animation and click switches",
+  "Breast_Right_Sayuu_check": "KKL's animation and click switches",
+  "Nipple_Left_Up_check": "KKL's animation and click switches",
+  "Nipple_Right_Up_check": "KKL's animation and click switches",
+  "Nipple_Left_Sayuu_check": "KKL's animation and click switches",
+  "Nipple_Right_Sayuu_check": "KKL's animation and click switches",
+  "sClick_check": "KKL's animation and click switches",
+  "Kiss_check": "KKL's animation and click switches",
+  "VibratorMove_count": "toy animation",
+  "VibratorMove_turn": "toy animation",
+  "VibratorSpeed_turn": "toy animation",
+  "VibratorMove_turn2": "toy animation",
+  "VibratorThrough_check": "toy animation",
+  "EmotionOption_reversal": "Mirrored, per effect in the Effects list",
+  "TsyatuDouOption_number": "KKL's combined turn-and-size number of the lower pockets: the Turn and Size sliders start from it and replace it",
+  "SeihukuDouOption_number": "KKL's combined turn-and-size number of the lower pockets: the Turn and Size sliders start from it and replace it",
+  "VestDouOption_number": "KKL's combined turn-and-size number of the lower pockets: the Turn and Size sliders start from it and replace it",
+  "YsyatuDouOption_number": "KKL's combined turn-and-size number of the lower pockets: the Turn and Size sliders start from it and replace it"
+ },
+ "STUCK": {
+  "copies.sliders.X": "both ends lie off the face (marks)"
+ },
+ "UNOFFERED": {
+  "VestDouOption_number": "KKL's combined turn-and-size number of the lower pockets: the Turn and Size sliders start from it and replace it",
+  "YsyatuDouOption_number": "KKL's combined turn-and-size number of the lower pockets: the Turn and Size sliders start from it and replace it",
+  "TsyatuDouOption_number": "KKL's combined turn-and-size number of the lower pockets: the Turn and Size sliders start from it and replace it",
+  "SeihukuDouOption_number": "KKL's combined turn-and-size number of the lower pockets: the Turn and Size sliders start from it and replace it"
+ }
+}

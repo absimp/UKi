@@ -321,7 +321,7 @@
  {
   "path": "chara/vibrator",
   "field": "num:vb_open",
-  "expr": "(has(Vibrator, through) ? set(Vibrator, through) : 0) == 1 || !worn(Nawa) && !worn(SG) && (!worn(Pantu) || vb_pf) && !worn(Zubon) && (!worn(Tights) || vb_tf) && !(worn(Bura) && vb_bb && (vb_sep == 0 || vb_sep == 2))",
+  "expr": "(has(VibratorThrough, check) ? set(VibratorThrough, check) : 0) == 1 || !worn(Nawa) && !worn(SG) && (!worn(Pantu) || vb_pf) && !worn(Zubon) && (!worn(Tights) || vb_tf) && !(worn(Bura) && vb_bb && (vb_sep == 0 || vb_sep == 2))",
   "when": [],
   "stage": "vibrator",
   "when_expr": "vb_on"

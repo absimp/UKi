@@ -10,13 +10,13 @@ impl Engine {
         let own = &t.bindings[opt(t)];
         // a shadow piece's shade: from this holder's bindings, else from any shadow binding of the option
         let shade = own.iter().filter(|b| b.path.starts_with(&prefix)).find_map(|b| b.shade).or_else(|| {
-            own.iter().filter(|b| b.path.rsplit('/').next().is_some_and(|n| n.starts_with("kage"))).find_map(|b| b.shade)
+            own.iter().filter(|b| b.path.rsplit('/').next().is_some_and(|n| self.pack.piece_roles.is_shade(n))).find_map(|b| b.shade)
         });
         let Some(colors) = ch.colors.get(&t.name) else { return };
         for c in n.children.iter_mut().filter(|c| c.props.tint.is_none()) {
-            let name = c.id.strip_prefix("main_color").or_else(|| c.id.strip_prefix("color")).map(|d| (d, false)).or_else(|| c.id.strip_prefix("kage").map(|d| (d, true)));
+            let name = self.pack.piece_roles.slot_of(&c.id);
             let Some((d, kage)) = name else { continue };
-            let Some(j) = d.split('_').next().and_then(|d| d.parse::<usize>().ok()) else { continue };
+            let Some(j) = d.split('_').next().and_then(|d| d.trim_end_matches('u').parse::<usize>().ok()) else { continue };
             // a slot the option does not define is never coloured (the game's colour check fails for it)
             if t.slot_count.get(opt(t)).is_some_and(|n| j >= *n as usize) {
                 continue;

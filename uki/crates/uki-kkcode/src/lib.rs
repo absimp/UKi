@@ -1102,7 +1102,7 @@ pub fn to_args(st: &State, t: &Tables, sliders: &[String]) -> Vec<String> {
         out.push(format!("{tb}={m}{suffix}"));
     }
     let mut set_tabs = fields.clone();
-    set_tabs.extend(sliders.iter().filter(|s| s.ends_with("Arm2")).cloned());
+    set_tabs.extend(sliders.iter().filter(|s| s.ends_with("Arm2") || *s == "EyeballXMove").cloned());
     for tb in &set_tabs {
         for kind in ["_depth", "_reversal", "_turn", "_turn2", "_number"] {
             if let Some(v) = get(st, tb, kind).filter(|v| v.is_number()).and_then(num) {
@@ -1129,6 +1129,12 @@ pub fn to_args(st: &State, t: &Tables, sliders: &[String]) -> Vec<String> {
     for (tb, p) in &extra {
         if let Some(v) = get(st, tb, p).filter(|v| v.is_number() || v.is_boolean()).map(|v| int_of(v)) {
             out.push(format!("{tb}.{}={v}", &p[1..]));
+        }
+    }
+    // body parts a code hides (shown is the default and not kept)
+    for tb in BODY_VISIBLE.iter().filter(|t| t.ends_with("Visible")) {
+        if get(st, tb, "_visible").is_some_and(|v| list_len(v) > 0 && !truthy(&list_get(v, 0))) {
+            out.push(format!("{tb}.visible=0"));
         }
     }
     if let Some(r) = get(st, "EmotionOption", "_reversal").filter(|v| v.is_number()).and_then(num) {
@@ -1226,6 +1232,8 @@ pub fn import_character(code: &str, t: &Tables, engine: &uki_engine::Engine) -> 
     let st = import(code, t)?;
     let args = to_args(&st, t, &slider_tabs(&st, engine));
     let mut ch = uki_engine::Character::from_args(engine, &args)?;
+    engine.effects_from_switches(&mut ch);
+    ch.overlay = overlay(&st, t);
     // a one-character code does not carry the position (KKL keeps the old one): the pack's default, not KKL's reset
     if !parse(code).map(|p| p.all_form).unwrap_or(false) {
         if let Some(rows) = t.ie.values().find(|r| r.first().is_some_and(|x| x.0 == "Xmove")) {
@@ -1261,6 +1269,14 @@ impl Tables {
     }
 }
 
+/// Kisekae's body overlay (BodyPlus: how it mixes and its colour; BodyPlusMeter: the amount).
+fn overlay(st: &State, t: &Tables) -> Option<uki_engine::Overlay> {
+    let (mode, _) = *uki_engine::OverlayMode::ALL.get(usize::try_from(int_at(st, "BodyPlus", "_menu") - 1).ok()?)?;
+    let v = u32::from_str_radix(&color_hex(st, t, "BodyPlus", None, 0)?, 16).ok()?;
+    let color = uki_format::Rgba((v >> 16) as u8, (v >> 8) as u8, v as u8, 255);
+    Some(uki_engine::Overlay { mode, color, amount: int_at(st, "BodyPlusMeter", "_meter") as f32 / 100.0 })
+}
+
 /// A colour field holding a palette number (not a hex colour): that number
 fn palette_number(v: &Value) -> Option<i64> {
     let x = list_get(v, 0);
@@ -1278,13 +1294,13 @@ fn int_of(v: &Value) -> i64 {
 
 /// Colour slots from the palette numbers a read code had (settings `color0..2`): the number is written back when
 /// the character gives no colour for the slot or still the colour that number stands for.
-fn palette_settings(st: &mut State, t: &Tables, key: &str, family: Option<&str>, settings: &HashMap<String, i32>, cols: &[Option<uki_format::Rgba>; 3]) {
+fn palette_settings(st: &mut State, t: &Tables, key: &str, family: Option<&str>, settings: &HashMap<String, i32>, cols: &[Option<uki_format::Rgba>]) {
     for i in 0..3 {
         let Some(&n) = settings.get(&format!("color{i}")) else { continue };
         let field = format!("_color{i}");
         let before = get(st, key, &field).cloned();
         tab(st, key).insert(field.clone(), Value::Array(vec![Value::from(n as i64)]));
-        if let Some(c) = cols[i] {
+        if let Some(c) = cols.get(i).copied().flatten() {
             if color_hex(st, t, key, family, i).as_deref() != Some(hex6(&c).as_str()) {
                 // the colour was changed: keep the hex
                 match before {
@@ -1359,9 +1375,37 @@ pub fn character_state(ch: &uki_engine::Character, t: &Tables, engine: &uki_engi
             continue;
         }
         for (f, &v) in fields {
+            if f == "visible" && BODY_VISIBLE.contains(&name.as_str()) {
+                set_worn(&mut st, name, 0, v != 0);
+                continue;
+            }
             if ["depth", "reversal", "turn", "turn2", "number", "g0", "g1", "g2", "check", "count", "sen", "senColor", "hair0", "hair1", "hair2", "hair3", "hair4", "posi0", "posi1", "mimihat", "separate", "reversal2"].contains(&f.as_str()) {
+                // (UKi's own skirt / trouser layer over the sweater: Kisekae's nearest is over the shirt)
+                let v = if f == "depth" && (name == "Skirt" || name == "Zubon") && v > 3 { 2 } else { v };
                 set_like(tab(&mut st, name), &format!("_{f}"), v as i64);
             }
+        }
+    }
+    // settings Kisekae holds in one combined number (`from`: a lower pocket's turn and size): the number nearest to them
+    let mut combined: Vec<(&str, &str)> = pack.stack.slider_settings.iter().filter_map(|s| Some((s.slider.as_str(), s.from.as_ref()?.field.as_str()))).collect();
+    combined.dedup();
+    for (name, field) in combined {
+        let Some(set) = ch.settings.get(name).filter(|_| known(&st, name)) else { continue };
+        let own: Vec<_> = pack.stack.slider_settings.iter().filter(|s| s.slider == name)
+            .filter_map(|s| s.from.as_ref().filter(|f| f.field == field).map(|f| (set.get(&s.field).copied(), f))).collect();
+        if own.iter().all(|(v, _)| v.is_none()) {
+            continue;
+        }
+        let off = |n: usize| -> i32 {
+            own.iter().map(|(v, f)| {
+                let now = set.get(field).copied().unwrap_or(f.default) as usize;
+                let want = v.or_else(|| f.values.get(now).copied()).unwrap_or(f.values[n]);
+                (f.values[n] - want).abs()
+            }).sum()
+        };
+        let count = own.iter().map(|(_, f)| f.values.len()).min().unwrap_or(0);
+        if let Some(n) = (0..count).min_by_key(|&n| off(n)) {
+            set_like(tab(&mut st, name), &format!("_{field}"), n as i64);
         }
     }
     for (name, &v) in &ch.sliders {
@@ -1373,7 +1417,8 @@ pub fn character_state(ch: &uki_engine::Character, t: &Tables, engine: &uki_engi
         if !known(&st, name) {
             continue;
         }
-        for (i, c) in cols.iter().enumerate() {
+        // (a code holds three colours: an item's further ones are left out)
+        for (i, c) in cols.iter().take(3).enumerate() {
             if let Some(c) = c {
                 tab(&mut st, name).insert(format!("_color{i}"), Value::Array(vec![Value::String(hex6(c))]));
             }
@@ -1381,7 +1426,7 @@ pub fn character_state(ch: &uki_engine::Character, t: &Tables, engine: &uki_engi
     }
     for (name, fields) in &ch.settings {
         if known(&st, name) {
-            let cols = ch.colors.get(name).copied().unwrap_or([None; 3]);
+            let cols = ch.colors.get(name).cloned().unwrap_or_default();
             palette_settings(&mut st, t, name, None, fields, &cols);
         }
     }
@@ -1451,7 +1496,7 @@ pub fn character_state(ch: &uki_engine::Character, t: &Tables, engine: &uki_engi
                 set_like(o, "_reversal", r as i64);
             }
 
-            for (i, col) in c.colors.iter().enumerate() {
+            for (i, col) in c.colors.iter().take(3).enumerate() {
                 if let Some(col) = col {
                     o.insert(format!("_color{i}"), Value::Array(vec![Value::String(hex6(col))]));
                 }
@@ -1474,6 +1519,13 @@ pub fn character_state(ch: &uki_engine::Character, t: &Tables, engine: &uki_engi
         palette_settings(&mut st, t, &key, Some(fam), &c.settings, &c.colors);
         set_worn(&mut st, &format!("{fam}Plus"), n, true);
     }
+    if let Some(o) = &ch.overlay {
+        let menu = uki_engine::OverlayMode::ALL.iter().position(|(m, _)| *m == o.mode).unwrap_or(0) + 1;
+        let body = tab(&mut st, "BodyPlus");
+        body.insert("_menu".into(), Value::from(menu as i64));
+        body.insert("_color0".into(), Value::Array(vec![Value::String(hex6(&o.color))]));
+        tab(&mut st, "BodyPlusMeter").insert("_meter".into(), Value::from((o.amount * 100.0).round() as i64));
+    }
     st
 }
 
@@ -1483,6 +1535,7 @@ pub fn export_character(ch: &uki_engine::Character, t: &Tables, engine: &uki_eng
     // the same character (a code's missing values mean KKL's own defaults, not the pack's)
     let pack = engine.pack();
     let mut full = ch.clone();
+    engine.effects_to_switches(&mut full);
     for tab in &pack.tabs {
         let opt = *full.options.entry(tab.name.clone()).or_insert(tab.default);
         full.worn.entry(tab.name.clone()).or_insert(opt != tab.default || tab.worn);
@@ -1492,9 +1545,11 @@ pub fn export_character(ch: &uki_engine::Character, t: &Tables, engine: &uki_eng
         }
         // a colour left to the item: the option's own colour, as the engine shows it
         if let Some(own) = tab.default_colors.get(opt as usize).filter(|c| !c.is_empty()) {
-            let cols = full.colors.entry(tab.name.clone()).or_insert([None; 3]);
+            let cols = full.colors.entry(tab.name.clone()).or_default();
             for (i, c) in own.iter().take(3).enumerate() {
-                cols[i].get_or_insert(*c);
+                if cols.get(i).copied().flatten().is_none() {
+                    uki_format::set_color(cols, i, Some(*c));
+                }
             }
         }
     }

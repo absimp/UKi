@@ -1,8 +1,9 @@
 # Mall Day: how the demos use UKi
 
-Mall Day is one small game made three times: in Godot 4 (.NET, C#), Ren'Py (Python) and Twine/SugarCube
-(JavaScript). The player walks a mall, buys clothes from racks, changes hair at a salon and poses in a photo booth.
-The scenario (places, racks, poses) is plain data in `shared/mall.json`, the same for all three. Each demo has a
+Mall Day is one small game made four times: in Godot 4 with C# (.NET) and with GDScript, in Ren'Py (Python) and in
+Twine/SugarCube (JavaScript). The player walks a mall, buys clothes from racks, changes hair at a salon and poses in a photo booth.
+The scenario (places, racks, poses) is plain data in `shared/mall.json`, the same for all of them. The GDScript version follows the C# one (`main.gd`,
+`mall_logic.gd`; the library is the `uki_godot.dll` extension). Each demo has a
 "logic" file that turns that data into UKi characters and render options, and a game file that shows the pictures.
 
 | | Godot | Ren'Py | Twine |
@@ -32,7 +33,7 @@ a `JsonNode` in Godot, a dict in the Ren'Py store, a SugarCube variable in Twine
 
 ## 3. A steady sprite (layers)
 
-All three demos draw the girl from **layers**, so the game can show what a see-through item hides:
+All demos draw the girl from **layers**, so the game can show what a see-through item hides:
 
 - `SpriteSpec` / `sprite_layers` / `spriteSpec` builds the request with a fixed `canvas` (her feet always at the
   same point, so the sprite doesn't jump between poses).

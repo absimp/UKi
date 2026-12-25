@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="71" height="41" viewBox="-39 -4 71 41">
+<g id="skin">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#ffd5d5" d="{7940.0 69408a5c12 0-41}"/>
+</g>
+</g>
+<g id="skin-shade">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#e0a8a8" d="M-13.83 19.49Q-14 19.13 -14.4 18.8Q-14.4 18.55 -14.4 18.3{7941.0 31e9022d94 2@0.29433:0 *1,0,0,1,9.3,14.95}{7941.0 31e9022d94 1@1:0.73474 *1,0,0,1,9.3,14.95}Z"/>
+</g>
+</g>
+<g id="fill1">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#ffffff" d="M-2.1 7.45{7940.0 69408a5c12 34~32}{7940.0 69408a5c12 32@0:0.52597}Q-14.36 16.33 -14.4 18.8Q-13.21 19.78 -14 21.1Q-12.57 21.98 -13 23.6Q-12.2 24.82 -11.97 26.15{7940.0 69408a5c12 20@0.01392:0.04125}{7940.0 69408a5c12 20@0.04125:0+-1,0,0,0}{7940.0 69408a5c12 19~16}{7940.0 69408a5c12 15@1:0.7477}L-10 26.1L-5.2 23.9Q-4.03 25.36 -4.17 27.11{7940.0 69408a5c12 12@0.9797:0}{7940.0 69408a5c12 11~1}{7940.0 69408a5c12 35~35}ZM-7 24.5{7942.0 385e8413c7 35~33 *1,0,0,1,-12.75,18.45}Z"/>
+</g>
+</g>
+<g id="shade1">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#cccccc" d="M-14.4 18.3Q-14.4 18.55 -14.4 18.8Q-14 19.13 -13.83 19.49{7941.0 31e9022d94 1@0.73474:0 *1,0,0,1,9.3,14.95}{7941.0 31e9022d94 7~3 *1,0,0,1,9.3,14.95}{7941.0 31e9022d94 2@1:0.29433 *1,0,0,1,9.3,14.95}Z"/>
+</g>
+</g>
+<g id="sen0">
+<g data-node="sen0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{7953.0 0d6a2009cb 0-33 *1,0,0,1,-3.7,15.6}"/>
+<path fill="none" stroke="#000000" stroke-opacity="0.694" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{7953.1 c9c57107c1 0-48 *1,0,0,1,-3.7,15.6}"/>
+</g>
+</g>
+</svg>

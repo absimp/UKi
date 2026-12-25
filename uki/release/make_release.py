@@ -1,6 +1,6 @@
-"""Build the UKi beta package: libraries for C#, Python and JavaScript plus the pack extractor, in one folder.
+"""Build the UKi library package: libraries for C#, Python and JavaScript plus the pack extractor, in one folder.
 
-    cargo build --release -p uki-ffi -p uki-convert
+    cargo build --release -p uki-ffi -p uki-convert -p uki-godot
     cargo build --release -p uki-ffi --target wasm32-unknown-unknown
     python -I uki/release/make_release.py [out folder]     (default: <repo>/release/uki-<version>)
 
@@ -15,7 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 UKI = os.path.dirname(HERE)
 ROOT = os.path.dirname(UKI)
-VERSION = "0.1.0-beta2"
+VERSION = "1.0.0"
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "release", "uki-" + VERSION)
 DATA = os.path.join(ROOT, "_work", "kklrec_v8")
 REL = os.path.join(UKI, "target", "release")
@@ -39,7 +39,17 @@ copy(os.path.join(REL, "uki.dll"), "csharp", "runtimes", "win-x64", "uki.dll")
 copy(os.path.join(UKI, "bindings", "python", "uki.py"), "python", "uki.py")
 copy(os.path.join(REL, "uki.dll"), "python", "uki.dll")
 copy(os.path.join(UKI, "bindings", "js", "uki.js"), "js", "uki.js")
+copy(os.path.join(UKI, "bindings", "js", "uki_webgl.js"), "js", "uki_webgl.js")
 copy(WASM, "js", "uki.wasm")
+# the built-in add-ons as source (they are baked into the libraries; the folder shows the tile format)
+for d, _, fs in os.walk(os.path.join(UKI, "addons")):
+    for f in fs:
+        rel = os.path.relpath(os.path.join(d, f), os.path.join(UKI, "addons"))
+        copy(os.path.join(d, f), "addons", *rel.split(os.sep))
+# Godot 4.7 without .NET: the GDExtension (res://bin/ in a project)
+copy(os.path.join(REL, "uki_godot.dll"), "godot", "bin", "uki_godot.dll")
+copy(os.path.join(UKI, "examples", "mall-godot-gd", "bin", "uki.gdextension"), "godot", "bin", "uki.gdextension")
+copy(os.path.join(UKI, "examples", "mall-godot-gd", "check_gpu.gd"), "godot", "examples", "check_gpu.gd")
 copy(os.path.join(UKI, "examples", "mall-twine", "worker.js"), "js", "examples", "worker.js")
 # the extractor: program + the rule data it reads next to the recipe
 copy(os.path.join(REL, "uki-convert.exe"), "extractor", "uki-convert.exe")
@@ -60,7 +70,7 @@ for f in sorted(os.listdir(os.path.join(DATA, "parts"))):
         copy(os.path.join(DATA, "parts", f), "extractor", "data", "parts", f)
 # docs and examples
 for src, dst in [("README.md", "README.md"), ("GUIDE.md", "GUIDE.md"), ("API.md", "API.md"), ("DEMOS.md", "DEMOS.md"), ("csharp.md", os.path.join("csharp", "README.md")),
-                 ("python.md", os.path.join("python", "README.md")), ("js.md", os.path.join("js", "README.md")),
+                 ("python.md", os.path.join("python", "README.md")), ("js.md", os.path.join("js", "README.md")), ("godot.md", os.path.join("godot", "README.md")),
                  ("extractor.md", os.path.join("extractor", "README.md")),
                  ("make-pack.bat", os.path.join("extractor", "make-pack.bat"))]:
     copy(os.path.join(HERE, "docs", src), dst)
@@ -81,6 +91,7 @@ for name, d in (("UKi " + VERSION, OUT), ("pack maker", MAKER)):
 
 # all_options.json: every tab, slider, setting and accessory family of the pack, and a full character with each one
 # set to its default (generated from the pack, so it never goes stale)
+sys.dont_write_bytecode = True  # (a cache would go into the package, with this PC's path in it)
 sys.path.insert(0, os.path.join(OUT, "python"))
 import uki  # noqa: E402
 

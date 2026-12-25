@@ -1,0 +1,13 @@
+; Mall Day in GDScript: the UKi showcase through the uki-godot GDExtension (plain Godot 4.7, no .NET).
+; Run uki/examples/setup_examples.py first (copies the extension, the pack and the shared scenario in here).
+config_version=5
+
+[application]
+config/name="Mall Day (GDScript)"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"

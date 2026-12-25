@@ -260,7 +260,11 @@ impl Engine {
     pub fn render_layers(&self, ch: &Character, opt: &RenderOptions, items: &[String]) -> Layers {
         let plan = self.layer_plan(ch, opt, items);
         let (w, h, origin) = (plan.width, plan.height, plan.origin);
-        let worlds: Vec<HashMap<String, Affine>> = plan.trees.iter().map(|t| plan.world(t)).collect();
+        // drawn at `ss` pixels per output pixel and averaged down, as `render` (uki_render::SUPERSAMPLE)
+        let ss = uki_render::supersample();
+        let up = Affine::scale(ss as f32, ss as f32);
+        let root = plan.root_placement.then(&up);
+        let worlds: Vec<HashMap<String, Affine>> = plan.trees.iter().map(|t| plan.world(t).into_iter().map(|(k, m)| (k, m.then(&up))).collect()).collect();
         // runs are small and many: one run per thread (not bands of one run), taken in turn from a shared counter
         let threads = if opt.threads == 0 { std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1) } else { opt.threads };
         let runs = plan.runs;
@@ -272,17 +276,20 @@ impl Engine {
             keep_set(t, &r.shapes, &mut keep);
             // only the bands this run's shapes reach (masks only take away)
             let mut b = [f32::MAX, f32::MAX, f32::MIN, f32::MIN];
-            self.rows_of(t, &plan.root_placement, &keep, &mut b);
+            self.rows_of(t, &root, &keep, &mut b);
             if b[1] > b[3] {
                 return None;
             }
-            let rows = ((b[1].floor() - 2.0).max(0.0) as u32, (b[3].ceil() + 2.0).max(0.0) as u32);
-            if rows.0 >= h {
+            let ssf = ss as f32;
+            let rows = ((b[1] / ssf).floor() - 2.0).max(0.0) as u32 * ss;
+            let rows = (rows, ((b[3] / ssf).ceil() + 2.0).max(0.0) as u32 * ss);
+            if rows.0 >= h * ss {
                 return None;
             }
-            let (canvas, top) = self.draw_bands_rows(t, &worlds[r.tree], &plan.root_placement, w, h, rows, Some(&keep));
-            let (canvas, x, y) = trim(canvas, 0);
-            let y = y + top;
+            // bands start on multiples of BAND_ROWS, so `top` is a whole number of output rows
+            let (canvas, top) = self.draw_bands_rows(t, &worlds[r.tree], &root, w * ss, h * ss, rows, Some(&keep));
+            let (canvas, x, y) = trim(crate::draw::downsample(canvas, ss), 0);
+            let y = y + top / ss;
             // a run that draws nothing visible (fully masked) is left out
             if canvas.pixmap.data().chunks_exact(4).all(|p| p[3] == 0) {
                 return None;
@@ -336,7 +343,8 @@ impl Engine {
             c.settings.entry("slot".into()).or_insert(*k);
             *k += 1;
         }
-        let ch = &ch;
+        // needs, alternates and loans once, for the dressed character: taking an item off below changes no other
+        let ch = &*self.linked(&ch);
         let mut units: Vec<Unit> = Vec::new();
         let mut tabs: Vec<String> = Vec::new(); // unit names
         for it in items {
@@ -360,11 +368,11 @@ impl Engine {
         let guess: Vec<Vec<usize>> = self.layer_cache.lock().ok().and_then(|c| c.iter().find(|c| c.key == key).map(|e| e.unders.iter().map(|(off, _)| off.clone()).collect())).unwrap_or_default();
         let multi = std::thread::available_parallelism().map(|n| n.get() > 1).unwrap_or(false) && opt.threads != 1;
         let (tree, mut prebuilt): (RigNode, Vec<(Vec<usize>, RigNode)>) = if !multi {
-            (self.build(ch), Vec::new())
+            (self.build_linked(ch), Vec::new())
         } else { std::thread::scope(|s| {
             let units = &units;
-            let hs: Vec<_> = guess.iter().map(|off| s.spawn(move || (off.clone(), self.build(&without(ch, units, off))))).collect();
-            let tree = self.build(ch);
+            let hs: Vec<_> = guess.iter().map(|off| s.spawn(move || (off.clone(), self.build_linked(&without(ch, units, off))))).collect();
+            let tree = self.build_linked(ch);
             (tree, hs.into_iter().map(|h| h.join().expect("build thread")).collect())
         }) };
         let mut order = Vec::new();
@@ -385,7 +393,7 @@ impl Engine {
                 for (off, runs) in cu {
                     let t = match prebuilt.iter().position(|(o, _)| *o == off) {
                         Some(i) => prebuilt.swap_remove(i).1,
-                        None => self.build(&without(ch, &units, &off)),
+                        None => self.build_linked(&without(ch, &units, &off)),
                     };
                     let mut list = Vec::new();
                     drawn(&t, "", None, &mut list);
@@ -410,7 +418,7 @@ impl Engine {
         // tabs that change the picture (worn), with what is drawn without them
         let mut active: Vec<(usize, RigNode, Vec<Drawn>)> = Vec::new();
         let offs = par_map(&(0..units.len()).collect::<Vec<_>>(), multi, |&i| {
-            let t = self.build(&without(ch, &units, &[i]));
+            let t = self.build_linked(&without(ch, &units, &[i]));
             let rest = names_of(&t);
             (t, rest)
         });
@@ -435,10 +443,10 @@ impl Engine {
             // job 0: everything off; then each worn tab alone
             let jobs: Vec<Option<usize>> = std::iter::once(None).chain(worn.iter().map(|i| Some(*i))).collect();
             let mut built = par_map(&jobs, multi, |j| match j {
-                None => self.build(&without(ch, &units, &worn)),
+                None => self.build_linked(&without(ch, &units, &worn)),
                 Some(i) => {
                     let others: Vec<usize> = worn.iter().copied().filter(|k| k != i).collect();
-                    self.build(&without(ch, &units, &others))
+                    self.build_linked(&without(ch, &units, &others))
                 }
             });
             let bare_tree = built.remove(0);
@@ -461,6 +469,16 @@ impl Engine {
                 }
             }
             shared = Some((bare_tree, bare_list, alone));
+        }
+        // a copy on another item's place goes away with that item too: still its own
+        for (i, u) in units.iter().enumerate() {
+            let Unit::Copy(k) = u else { continue };
+            let c = &ch.copies[*k];
+            let Some(fam) = self.accessory_named(&c.family).filter(|_| self.copy_attaches(c)) else { continue };
+            let id = format!("{}{}_", fam.copy_id, c.settings.get("slot").copied().unwrap_or(0));
+            for p in full.keys().filter(|p| p.split('/').any(|s| s.strip_prefix(&id).is_some_and(|x| x == "0" || x == "1"))) {
+                owner.insert(p.to_string(), i);
+            }
         }
         if let Some((bare_tree, bare_list, alone)) = shared {
             // a hidden piece is the body's when it shows with everything off, else the first tab that draws it alone

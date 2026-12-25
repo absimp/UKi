@@ -11,6 +11,18 @@
    "category": "Pose",
    "default": 0,
    "range": 360
+  },
+  {
+   "name": "BreastSway",
+   "category": "Hand",
+   "default": 9,
+   "range": 9
+  },
+  {
+   "name": "VibratorStep",
+   "category": "Vibrator",
+   "default": 1,
+   "range": 86
   }
  ],
  "computed": [

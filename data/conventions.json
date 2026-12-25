@@ -1,0 +1,8 @@
+{
+  "fill": ["main_color", "color", "sodeColor"],
+  "shade": ["main_kage", "kage"],
+  "line": ["sen"],
+  "wrappers": ["m_", "c_"],
+  "dress": ["Tsyatu", "Ysyatu", "Vest", "Seihuku", "Elbowpad", "Bracelet", "Glove", "Glove_mask", "Wristband", "item", "itemSwapMc"],
+  "mirror_setting": "reversal"
+}

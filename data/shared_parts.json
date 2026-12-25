@@ -1,0 +1,14 @@
+[
+ {
+  "tab": "Glove0",
+  "path": "chara/handm1_0/hand/arm0/hand/actual",
+  "by": "LeftHand",
+  "note": "Shapes 43 to 54, 56 and 57 hold items (1 and 4 too, for a few items): the item in the hand picks one of them. Where fingers cross in front of an item, the item is cut out and outlined for the usual hand. To draw them yourself, add -front to the names of those pieces (fill1-front, line-front): they go over the item instead."
+ },
+ {
+  "tab": "Glove1",
+  "path": "chara/handm1_1/hand/arm0/hand/actual",
+  "by": "RightHand",
+  "note": "Shapes 43 to 54, 56 and 57 hold items (1 and 4 too, for a few items): the item in the hand picks one of them. Where fingers cross in front of an item, the item is cut out and outlined for the usual hand. To draw them yourself, add -front to the names of those pieces (fill1-front, line-front): they go over the item instead."
+ }
+]

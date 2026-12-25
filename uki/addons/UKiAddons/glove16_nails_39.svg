@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="71" height="57" viewBox="-37 -9 71 57">
+<g id="fill1">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#d59171" d="{8281.0 6063499ae6 0-31}"/>
+</g>
+</g>
+<g id="shade1">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#b15232" d="M11.36 12.51L7.32 20.1{8292.0 d6829c5004 2-8 *0.41345215,1.0379333,-0.91973877,0.39788818,9.85,11.7}L11.36 12.51Z"/>
+</g>
+</g>
+<g id="skin-0_0">
+<g data-node="skin-0_0">
+<path fill-rule="evenodd" fill="#d59171" d="{8289.0 e60ce04a12 0-37 *1,0,0,1,-8.3,21.1}"/>
+</g>
+</g>
+<g id="skin-shade-0_0">
+<g data-node="skin-shade-0_0">
+<path fill-rule="evenodd" fill="#b15232" d="{8284.0 2e9b635e12 0-7 *1,0,0,1,1.25,15.6}"/>
+</g>
+</g>
+<g id="fill3-nails">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#0000ff" d="M1.93 11.75Q1.46 11.35 0.8 11.35Q0.14 11.35 -0.33 11.75Q-0.8 12.14 -0.8 12.7Q-0.8 13.26 -0.33 13.65Q0.14 14.05 0.8 14.05Q1.46 14.05 1.93 13.65Q2.4 13.26 2.4 12.7Q2.4 12.14 1.93 11.75ZM2.34 16.45Q1.84 16.1 1.18 16.16Q0.52 16.21 0.09 16.65Q-0.34 17.08 -0.29 17.64Q-0.25 18.2 0.26 18.55Q0.76 18.9 1.42 18.84Q2.08 18.79 2.51 18.35Q2.94 17.92 2.89 17.36Q2.85 16.8 2.34 16.45ZM8.35 33.93Q7.75 34.61 7.7 35.6Q7.65 36.59 8.17 37.32Q8.68 38.04 9.44 38.09{8281.0 6063499ae6 11@0.92935:0.36809+0,1,0,0}Q8.94 33.26 8.35 33.93Z"/>
+</g>
+</g>
+<g id="shade3-nails">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#0000b0" d="M1.93 11.75Q1.46 11.35 0.8 11.35Q0.14 11.35 -0.33 11.75Q-0.72 12.07 -0.79 12.52{8284.0 2e9b635e12 4@0.79619:0.73851 *1,0,0,1,1.25,15.6}Q-0.61 13.42 -0.33 13.65Q0.14 14.05 0.8 14.05Q1.46 14.05 1.93 13.65Q2.4 13.26 2.4 12.7Q2.4 12.14 1.93 11.75ZM2.34 16.45Q1.84 16.1 1.18 16.16Q0.52 16.21 0.09 16.65Q-0.25 16.99 -0.29 17.41{8284.0 2e9b635e12 4@0.32594:0.27882 *1,0,0,1,1.25,15.6}Q-0.12 18.28 0.26 18.55Q0.76 18.9 1.42 18.84Q2.08 18.79 2.51 18.35Q2.94 17.92 2.89 17.36Q2.85 16.8 2.34 16.45Z"/>
+</g>
+</g>
+<g id="line-cut0">
+<g data-node="#0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8286.0 9c0cd15c99 0-5}"/>
+</g>
+</g>
+<g id="sen0">
+<g data-node="sen0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8294.0 2add5df965 0-31 *1,0,0,1,-1.5,19.05}"/>
+<path fill="none" stroke="#000000" stroke-opacity="0.694" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8294.1 e726624e9a 0-15 *1,0,0,1,-1.5,19.05}"/>
+</g>
+</g>
+</svg>

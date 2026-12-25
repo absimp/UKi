@@ -1,23 +1,21 @@
 # Roadmap
 
-What's planned, roughly in order. Nothing here has a date.
+What may come after 1.0, roughly in order. Nothing here has a date.
 
 ## Next
-- **Custom items:** modders add their own clothes and accessories as pack data (art plus the same rule formulas
-  the Kisekae items use). The format is sketched in `uki/docs/ITEM_FORMAT.md`.
-- **Packs that stack:** a mod pack loads on top of the Kisekae pack (`uki/docs/PACKS.md`).
-- **Asset editor:** import art, cut it into frames and attach it to rules, without writing JSON by hand.
+- **A free base pack:** a small set of original items in every category, usable without Kisekae's art.
+- **Items from one drawing:** a skirt for every leg pose or a top for every breast size without drawing each one.
 
 ## Later
-- **Graphics card rendering for games:** the engine already makes a GPU draw list (`uki-gpu`, wgpu). Next it
-  goes into the libraries, so a game can draw characters on its own card, plus a WebGPU build for the browser.
-- **Layers on the card:** per-item opacity mixed on the GPU, so fading clothes costs one GPU frame.
+- **Graphics card:** a flat binary form of draw lists if JSON turns out slow for a game; a Godot example drawing with them.
 - **Faster character builds** (now the floor of every frame on every platform).
-- **More platforms:** Linux and macOS builds of the native library (the code is portable; only Windows x64 and
-  WebAssembly are built and tested).
+
+## Up to the community
+- **Linux and macOS builds of the native library.** The code is portable, but only Windows x64 and WebAssembly are built and
+  tested here. If you build it for your system, tell us how it went; pull requests are welcome.
 
 ## Docs
-- What the third colour slot paints on each item.
-- Pictures of each `style` value for the items that have one.
+- Picture pages are made locally from your own pack (`gallery.py --slots`, `--settings`): Kisekae art is never
+  hosted, so the docs describe and the tool shows.
 
 Want something not listed? Open an issue.

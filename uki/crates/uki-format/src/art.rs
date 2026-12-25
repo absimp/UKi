@@ -73,6 +73,42 @@ impl Affine {
         *self == Affine::IDENTITY
     }
 
+    /// How much wider this transform makes an outline: Flash draws a stroke with one width all along, scaled by the
+    /// length the diagonal (1, 1) gets (over the square root of 2). Same as the average scale for plain scaling and
+    /// turning; a slanted transform can make it much thinner. Measured against KKL's pictures.
+    pub fn stroke_scale(&self) -> f32 {
+        let [a, b, c, d, ..] = self.0;
+        (((a + c) * (a + c) + (b + d) * (b + d)) / 2.0).sqrt()
+    }
+
+    /// The stretch of this transform in rough steps, for outline meshes kept between frames: how much longer its long axis
+    /// is (quarter powers of two, 0 = even) and where that axis lies (32nds of a half turn). See `stretch`.
+    pub fn stretch_steps(&self) -> (i32, i32) {
+        let [a, b, c, d, ..] = self.0;
+        let (p, q, r) = (a * a + b * b, c * c + d * d, a * c + b * d);
+        let (mid, dev) = ((p + q) / 2.0, ((p - q) * (p - q) / 4.0 + r * r).sqrt());
+        let ratio = ((mid + dev) / (mid - dev).max(mid * 1e-4)).sqrt();
+        let k = (ratio.log2() * 4.0).round();
+        if !(k >= 1.0) {
+            return (0, 0);
+        }
+        let angle = 0.5 * (2.0 * r).atan2(p - q);
+        (k as i32, ((angle * 32.0 / std::f32::consts::PI).round() as i32).rem_euclid(32))
+    }
+
+    /// The transform that stretches as `stretch_steps` says and does nothing else (its area stays). An outline has one
+    /// width all along, so it is made from the path stretched by this, and placed with the inverse taken off its
+    /// transform; made in the path's own space, a slanted transform would flatten the line too.
+    pub fn stretch((k, angle): (i32, i32)) -> Affine {
+        if k == 0 {
+            return Affine::IDENTITY;
+        }
+        let g = 2f32.powf(k as f32 / 8.0);
+        let (s, c) = (angle as f32 * std::f32::consts::PI / 32.0).sin_cos();
+        let m = c * s * (g - 1.0 / g);
+        Affine([c * c * g + s * s / g, m, m, s * s * g + c * c / g, 0.0, 0.0])
+    }
+
     pub fn scale_factor(&self) -> f32 {
         let [a, b, c, d, ..] = self.0;
         (a * d - b * c).abs().sqrt()
@@ -258,5 +294,31 @@ impl Art {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A transform with its stretch taken off is close to plain turning, mirroring and even scaling.
+    #[test]
+    fn stretch_comes_off() {
+        for t in [[0.44, -1.4, -0.86, 0.88], [3.0, 0.0, 0.0, 0.5], [-0.35, -1.9, 0.83, -0.33], [1.0, 0.0, 0.0, 1.0], [-2.0, 0.1, 0.0, 2.0]] {
+            let m = Affine([t[0], t[1], t[2], t[3], 5.0, 7.0]);
+            let k = Affine::stretch(m.stretch_steps());
+            let [a, b, c, d, tx, ty] = k.inverse().then(&m).0;
+            let (x, y) = (a.hypot(b), c.hypot(d));
+            assert!((x / y - 1.0).abs() < 0.25 && ((a * c + b * d) / (x * y)).abs() < 0.25, "{t:?}");
+            assert_eq!((tx, ty), (5.0, 7.0));
+        }
+    }
+
+    /// Outlines: plain scaling and turning give the scale, a slanted transform less than its average scale.
+    #[test]
+    fn outline_width() {
+        assert!((Affine::scale(3.0, 3.0).stroke_scale() - 3.0).abs() < 1e-5);
+        assert!((Affine([0.6, 0.8, -0.8, 0.6, 0.0, 0.0]).stroke_scale() - 1.0).abs() < 1e-5);
+        assert!((Affine([0.44, -1.4, -0.86, 0.88, 0.0, 0.0]).stroke_scale() - 0.473).abs() < 0.01);
     }
 }

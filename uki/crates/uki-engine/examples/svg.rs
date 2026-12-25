@@ -1,4 +1,4 @@
-//! svg <pack> <out.svg> [Tab=option ...] [random:<seed>] [layers] [scale=N] [canvas=W,H,X,Y]: the character as SVG (and <out>.png beside it,
+//! svg <pack> <out.svg> [Tab=option ...] [random:<seed>] [layers] [seam_fix=true|false] [scale=N] [canvas=W,H,X,Y]: the character as SVG (and <out>.png beside it,
 //! the pixel picture of the same options, for comparing)
 #[path = "render.rs"]
 #[allow(dead_code)]
@@ -8,7 +8,7 @@ use uki_engine::{Engine, RenderOptions};
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let engine = Engine::from_bytes(&std::fs::read(&a[1]).unwrap()).unwrap();
-    let (mut ch, scale, canvas) = render::character(&engine, &a[3..].iter().filter(|x| !x.starts_with("random:") && *x != "layers").cloned().collect::<Vec<_>>());
+    let (mut ch, scale, canvas) = render::character(&engine, &a[3..].iter().filter(|x| !x.starts_with("random:") && !x.starts_with("seam_fix=") && *x != "layers").cloned().collect::<Vec<_>>());
     // `random:<seed>`: random options and worn clothing, belts and ribbons (as layercheck)
     if let Some(seed) = a[3..].iter().find_map(|x| x.strip_prefix("random:")) {
         let mut r: u64 = seed.parse::<u64>().unwrap() * 6364136223846793005 + 1442695040888963407;
@@ -36,7 +36,9 @@ fn main() {
     }
     let opt = RenderOptions { scale, padding: 4, threads: 0, focus: None, canvas };
     let t = std::time::Instant::now();
-    let svg = if a.iter().any(|x| x == "layers") { engine.render_svg_layers(&ch, &opt, engine.layer_items()) } else { engine.render_svg(&ch, &opt) };
+    let layers = a.iter().any(|x| x == "layers");
+    let fix = a.iter().find_map(|x| x.strip_prefix("seam_fix=")).map_or(!layers, |v| v == "true");
+    let svg = if layers { engine.render_svg_layers(&ch, &opt, engine.layer_items(), fix) } else { engine.render_svg(&ch, &opt, fix) };
     println!("svg {}x{}, {} KB, {:?}", svg.width, svg.height, svg.text.len() / 1024, t.elapsed());
     std::fs::write(&a[2], &svg.text).unwrap();
     std::fs::write(format!("{}.png", a[2]), engine.render(&ch, &opt).to_png()).unwrap();

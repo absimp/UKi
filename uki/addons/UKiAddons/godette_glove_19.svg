@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="74" height="52" viewBox="-40 -10 74 52">
+<g id="fill1">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#d59171" d="{8023.0 3e0888d40c 0-19}"/>
+</g>
+</g>
+<g id="shade1">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#b15232" d="{8024.0 064320829b 0-19 *0.4578247,1.017273,-0.89849854,0.4480896,0.3,14.15}"/>
+</g>
+</g>
+<g id="skin-0_0">
+<g data-node="skin-0_0">
+<path fill-rule="evenodd" fill="#d59171" d="{8030.0 1966ed1e39 0-5 *1,0,0,1,-22.75,18.35}"/>
+</g>
+</g>
+<g id="skin-shade-0_0">
+<g data-node="skin-shade-0_0">
+<path fill-rule="evenodd" fill="#b15232" d="{8031.0 5505707164 0-11 *1,0,0,1,-11.2,14.45}"/>
+</g>
+</g>
+<g id="fill2-nails">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#0000ff" d="M-28.39 21.92Q-27.66 22 -26.89 21.6Q-26.11 21.21 -25.74 20.58Q-25.38 19.94 -25.63 19.45Q-25.88 18.95 -26.61 18.88Q-27.34 18.8 -28.11 19.2Q-28.89 19.59 -29.26 20.22Q-29.62 20.86 -29.37 21.35Q-29.12 21.85 -28.39 21.92Z"/>
+</g>
+</g>
+<g id="line-cut0">
+<g data-node="#0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8028.0 076ef20923 0-5}"/>
+</g>
+</g>
+<g id="sen0">
+<g data-node="sen0">
+<path fill="none" stroke="#000000" stroke-opacity="0.694" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8034.0 96aef6c34b 0-8 *1,0,0,1,-3.15,13.45}"/>
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8034.1 31988537ff 0-25 *1,0,0,1,-3.15,13.45}"/>
+</g>
+</g>
+</svg>

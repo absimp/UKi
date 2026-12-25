@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <!-- test fixture: a shaded ball; color0 = radial gradient body, kage0 = shadow through the tab's shade table -->
+  <defs><radialGradient id="g" cx="30" cy="30" r="28" fx="22" fy="20" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#40a040"/></radialGradient></defs>
+  <circle id="color0_1" cx="30" cy="30" r="28" fill="url(#g)"/>
+  <path id="kage0_1" d="M6 38 Q30 66 54 38 Q30 52 6 38 Z" fill="#307030"/>
+  <circle id="sen_1" cx="30" cy="30" r="28" fill="none" stroke="#000" stroke-width="1.5"/>
+</svg>

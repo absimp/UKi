@@ -1,9 +1,9 @@
 [
  {
-  "about": "KKL EnterFrameClass + Huku_BreastOpen: an uncovered chest (no blazer, open vest/T-shirt/shirt torso, no bra, no rope) ends its sway on frame 6 (yokoYure's last); covered stays on 1",
+  "about": "KKL EnterFrameClass + Huku_BreastOpen, auto pose: an uncovered chest plays yokoYure (frames 3,4,5,6,7,8,7,6,5,6, one a frame at 24 fps) after a load, uncovering or leaving the manual pose, and rests on its last frame 6; input BreastSway = the step (9 = at rest, the default); covered stays on 1; manual pose: SetClass breastFc's frames instead",
   "path": "chara/mune/mune0/mune",
   "field": "settle",
-  "expr": "6",
+  "expr": "table[slider(BreastSway)]",
   "when": [
    {
     "worn": "Seihuku",
@@ -660,13 +660,26 @@
     "not": true
    }
   ],
-  "stage": "settle"
+  "stage": "settle",
+  "when_expr": "!(has(BreastManualAuto, check) && set(BreastManualAuto, check) == 0)",
+  "table": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   7,
+   6,
+   5,
+   6
+  ]
  },
  {
-  "about": "KKL EnterFrameClass + Huku_BreastOpen: an uncovered chest (no blazer, open vest/T-shirt/shirt torso, no bra, no rope) ends its sway on frame 6 (yokoYure's last); covered stays on 1",
+  "about": "KKL EnterFrameClass + Huku_BreastOpen, auto pose: an uncovered chest plays yokoYure (frames 3,4,5,6,7,8,7,6,5,6, one a frame at 24 fps) after a load, uncovering or leaving the manual pose, and rests on its last frame 6; input BreastSway = the step (9 = at rest, the default); covered stays on 1; manual pose: SetClass breastFc's frames instead",
   "path": "chara/mune/mune0/mune/muneMask",
   "field": "settle",
-  "expr": "6",
+  "expr": "table[slider(BreastSway)]",
   "when": [
    {
     "worn": "Seihuku",
@@ -1323,13 +1336,26 @@
     "not": true
    }
   ],
-  "stage": "settle"
+  "stage": "settle",
+  "when_expr": "!(has(BreastManualAuto, check) && set(BreastManualAuto, check) == 0)",
+  "table": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   7,
+   6,
+   5,
+   6
+  ]
  },
  {
-  "about": "KKL EnterFrameClass + Huku_BreastOpen: an uncovered chest (no blazer, open vest/T-shirt/shirt torso, no bra, no rope) ends its sway on frame 6 (yokoYure's last); covered stays on 1",
+  "about": "KKL EnterFrameClass + Huku_BreastOpen, auto pose: an uncovered chest plays yokoYure (frames 3,4,5,6,7,8,7,6,5,6, one a frame at 24 fps) after a load, uncovering or leaving the manual pose, and rests on its last frame 6; input BreastSway = the step (9 = at rest, the default); covered stays on 1; manual pose: SetClass breastFc's frames instead",
   "path": "chara/mune/mune0/mune/kage1_m",
   "field": "settle",
-  "expr": "6",
+  "expr": "table[slider(BreastSway)]",
   "when": [
    {
     "worn": "Seihuku",
@@ -1986,13 +2012,26 @@
     "not": true
    }
   ],
-  "stage": "settle"
+  "stage": "settle",
+  "when_expr": "!(has(BreastManualAuto, check) && set(BreastManualAuto, check) == 0)",
+  "table": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   7,
+   6,
+   5,
+   6
+  ]
  },
  {
-  "about": "KKL EnterFrameClass + Huku_BreastOpen: an uncovered chest (no blazer, open vest/T-shirt/shirt torso, no bra, no rope) ends its sway on frame 6 (yokoYure's last); covered stays on 1",
+  "about": "KKL EnterFrameClass + Huku_BreastOpen, auto pose: an uncovered chest plays yokoYure (frames 3,4,5,6,7,8,7,6,5,6, one a frame at 24 fps) after a load, uncovering or leaving the manual pose, and rests on its last frame 6; input BreastSway = the step (9 = at rest, the default); covered stays on 1; manual pose: SetClass breastFc's frames instead",
   "path": "chara/mune/mune1/mune",
   "field": "settle",
-  "expr": "6",
+  "expr": "table[slider(BreastSway)]",
   "when": [
    {
     "worn": "Seihuku",
@@ -2649,13 +2688,26 @@
     "not": true
    }
   ],
-  "stage": "settle"
+  "stage": "settle",
+  "when_expr": "!(has(BreastManualAuto, check) && set(BreastManualAuto, check) == 0)",
+  "table": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   7,
+   6,
+   5,
+   6
+  ]
  },
  {
-  "about": "KKL EnterFrameClass + Huku_BreastOpen: an uncovered chest (no blazer, open vest/T-shirt/shirt torso, no bra, no rope) ends its sway on frame 6 (yokoYure's last); covered stays on 1",
+  "about": "KKL EnterFrameClass + Huku_BreastOpen, auto pose: an uncovered chest plays yokoYure (frames 3,4,5,6,7,8,7,6,5,6, one a frame at 24 fps) after a load, uncovering or leaving the manual pose, and rests on its last frame 6; input BreastSway = the step (9 = at rest, the default); covered stays on 1; manual pose: SetClass breastFc's frames instead",
   "path": "chara/mune/mune1/mune/muneMask",
   "field": "settle",
-  "expr": "6",
+  "expr": "table[slider(BreastSway)]",
   "when": [
    {
     "worn": "Seihuku",
@@ -3312,13 +3364,26 @@
     "not": true
    }
   ],
-  "stage": "settle"
+  "stage": "settle",
+  "when_expr": "!(has(BreastManualAuto, check) && set(BreastManualAuto, check) == 0)",
+  "table": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   7,
+   6,
+   5,
+   6
+  ]
  },
  {
-  "about": "KKL EnterFrameClass + Huku_BreastOpen: an uncovered chest (no blazer, open vest/T-shirt/shirt torso, no bra, no rope) ends its sway on frame 6 (yokoYure's last); covered stays on 1",
+  "about": "KKL EnterFrameClass + Huku_BreastOpen, auto pose: an uncovered chest plays yokoYure (frames 3,4,5,6,7,8,7,6,5,6, one a frame at 24 fps) after a load, uncovering or leaving the manual pose, and rests on its last frame 6; input BreastSway = the step (9 = at rest, the default); covered stays on 1; manual pose: SetClass breastFc's frames instead",
   "path": "chara/mune/mune1/mune/kage1_m",
   "field": "settle",
-  "expr": "6",
+  "expr": "table[slider(BreastSway)]",
   "when": [
    {
     "worn": "Seihuku",
@@ -3975,7 +4040,20 @@
     "not": true
    }
   ],
-  "stage": "settle"
+  "stage": "settle",
+  "when_expr": "!(has(BreastManualAuto, check) && set(BreastManualAuto, check) == 0)",
+  "table": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   7,
+   6,
+   5,
+   6
+  ]
  },
  {
   "path": "chara/mune/Bura/Bura/Bura0/buraMask",

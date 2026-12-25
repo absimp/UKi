@@ -22,11 +22,14 @@ impl Scope for RuleScope<'_> {
         Some(match (name, args) {
             ("var", [n]) => self.vars.get(n).copied().unwrap_or(0.0),
             // the tab's option (its default when the character does not choose)
-            ("opt", [t]) => self.ch.options.get(*t).copied().or_else(|| tab(t).map(|t| t.default))? as f64,
+            ("opt", [t]) => self.engine.rule_option(self.ch, t)? as f64,
             ("worn", [t]) => {
                 tab(t)?;
                 self.engine.cond_leaf(&uki_format::OrderCond { worn: Some(t.to_string()), ..Default::default() }, self.ch) as u8 as f64
             }
+            // 1 while something worn (or that tab's / family's item) has the tag
+            ("tag", [x]) => self.engine.has_tag(self.ch, x, None) as u8 as f64,
+            ("tag", [t, x]) => self.engine.has_tag(self.ch, x, Some(t)) as u8 as f64,
             // unset: the setting's declared default (KKL's own), else 0, as conditions read it
             ("set", [t, f]) => self.ch.settings.get(*t).and_then(|m| m.get(*f)).copied().unwrap_or_else(|| {
                 self.engine.tab_named(t).and_then(|x| x.settings.iter().find(|s| s.field == *f)).map_or(0, |s| s.default)

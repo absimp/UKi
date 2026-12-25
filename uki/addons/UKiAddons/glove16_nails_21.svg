@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="63" height="54" viewBox="-29 -10 63 54">
+<g id="fill1">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#d59171" d="{8045.0 9fe87fa02a 0-20}"/>
+</g>
+</g>
+<g id="shade1">
+<g data-node="kage0">
+<path fill-rule="evenodd" fill="#b15232" d="{8046.0 d799c998c1 0-7 *0.4578247,1.017273,-0.89849854,0.4480896,0.3,14.15}{8046.0 d799c998c1 8@0:0.99977+0,0,1,0 *0.4578247,1.017273,-0.89849854,0.4480896,0.3,14.15}{8046.0 d799c998c1 9@0.00258:1 *0.4578247,1.017273,-0.89849854,0.4480896,0.3,14.15}{8046.0 d799c998c1 10-18 *0.4578247,1.017273,-0.89849854,0.4480896,0.3,14.15}"/>
+</g>
+</g>
+<g id="skin-0_0">
+<g data-node="skin-0_0">
+<path fill-rule="evenodd" fill="#d59171" d="{8052.0 c0ef5759f8 0-6 *1,0,0,1,-12.35,31.05}"/>
+</g>
+</g>
+<g id="skin-shade-0_0">
+<g data-node="skin-shade-0_0">
+<path fill-rule="evenodd" fill="#b15232" d="{8053.0 6b314410d7 0-7 *1,0,0,1,-9.65,7.4}"/>
+</g>
+</g>
+<g id="skin-0_1">
+<g data-node="skin-0_1">
+<path fill-rule="evenodd" fill="#d59171" d="{8005.0 b0a1cfe5db 0-5 *1,0,0,1,4.95,13.4}"/>
+</g>
+</g>
+<g id="fill3-nails">
+<g data-node="color0">
+<path fill-rule="evenodd" fill="#0000ff" d="M-17.44 34.12Q-16.73 34.27 -15.92 33.96Q-15.1 33.65 -14.67 33.06Q-14.24 32.47 -14.44 31.95Q-14.64 31.43 -15.36 31.28Q-16.07 31.13 -16.88 31.44Q-17.7 31.75 -18.13 32.34Q-18.56 32.93 -18.36 33.45Q-18.16 33.97 -17.44 34.12Z"/>
+</g>
+</g>
+<g id="line-cut0">
+<g data-node="#0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8006.0 dd893c9e8c 0-4 *1,0,0,1,4.95,13.4}"/>
+</g>
+</g>
+<g id="line-cut1">
+<g data-node="#1">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8049.0 9f3bad12a5 0-3}"/>
+</g>
+</g>
+<g id="sen0">
+<g data-node="sen0">
+<path fill="none" stroke="#000000" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8056.0 2b7441779a 0-24 *1,0,0,1,2.25,17}"/>
+<path fill="none" stroke="#000000" stroke-opacity="0.694" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" d="{8056.1 e833870363 0-8 *1,0,0,1,2.25,17}"/>
+</g>
+</g>
+</svg>
