@@ -18,7 +18,7 @@ pose, expression) as plain JSON, ask UKi for a picture, and show that picture ho
   an input, and your game asks for a new frame.
 
 > **No Kisekae art is included.** The art comes from the user's own Kisekae Local install: the Pack Maker turns
-> it into an art pack (`kkl.ukpack`) on their machine. Don't redistribute packs.
+> it into an art pack (`kkl.ukpack`) on their machine.
 
 ## Quick start
 
