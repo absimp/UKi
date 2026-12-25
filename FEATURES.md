@@ -2,8 +2,9 @@
 
 ## What UKi draws
 Any single frame Kisekae Local (KKL) 108.1 can show of one character: body, face, expressions, hair, clothing,
-held items, ribbons, hairpieces, belts, marks, every pose slider. It's checked against KKL itself on thousands of
-random characters, KKL's built-in presets and real character codes.
+held items, ribbons, hairpieces, belts, marks, every pose slider. It's checked against KKL itself on about
+10,000 pictures of single settings and pairs of settings, some 250 random characters, KKL's built-in presets and real
+character codes.
 
 Out of scope: scenes, backgrounds, map props, free-floating items, speech bubbles, filters (glow, blur), and moving
 the whole character (place the picture yourself).

@@ -153,7 +153,11 @@ async function openPackFiles(files) {
   for (const a of addonsWaiting.splice(0)) {
     let s = ""; for (let i = 0; i < a.bytes.length; i += 0x8000) s += String.fromCharCode(...a.bytes.subarray(i, i + 0x8000));
     const u = await call({ type: "asset", request: { op: "unpack", packed: btoa(s) } });
-    if (u.error) notes.push(`${a.name}: ${u.error}`); else list.push(u.answer);
+    // art that uses shapes the base pack does not have: not opened, saving it again would lose that art
+    const lost = u.error ? [] : u.answer.errors || [];
+    if (u.error) notes.push(`${a.name}: ${u.error}`);
+    else if (lost.length) notes.push(`${a.name} not opened, it needs another base pack (${lost.length} drawings do not fit this one: ${lost[0]})`);
+    else list.push(u.answer);
   }
   const ok = !list.length || await openAddons(list);
   // (a stacking problem stays on the status line, with these after it)

@@ -6,8 +6,8 @@ pose, expression) as plain JSON, ask UKi for a picture, and show that picture ho
 - **Every engine:** a Rust core with C#, Python and JavaScript/WebAssembly libraries that draw identical pictures.
   Tested in Godot 4 (.NET and GDScript), Ren'Py, Twine/SugarCube, web pages and Python; Unity and other .NET hosts use
   the same C# library.
-- **Faithful:** the picture follows Kisekae Local (KKL) 108.1, checked against KKL itself on thousands of
-  characters.
+- **Faithful:** the picture follows Kisekae Local (KKL) 108.1, checked against KKL itself on about
+  10,000 pictures.
 - **Layers:** each clothing item, held item, belt and ribbon can come as its own picture, for damage, wet or dirty
   effects, or fading items in and out. A layered character draws in about 10-25 ms native.
 - **More than Kisekae:** patterns, tan lines, body paint, see-through colours and items, SVG output, outfits and

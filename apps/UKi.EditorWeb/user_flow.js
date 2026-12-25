@@ -31,6 +31,11 @@ async function page(name, port, run, fresh) {
   const worn = "(() => { const it = (info.items || []).find((x) => x.id === 'uki.addons:godette_shorts'); return !!it && (ch.options || {}).Pants === it.option; })()";
   const junk = path.join(outdir, "junk.ukpack"), broken = path.join(outdir, "broken.ukpack");
   fs.writeFileSync(junk, "not a pack"); fs.writeFileSync(broken, "UKIPACK1 cut off");
+  // an add-on whose drawing refers to a shape no base pack has
+  const lost = path.join(outdir, "lost"), lostPack = path.join(outdir, "lost.ukpack"); fs.mkdirSync(lost, { recursive: true });
+  fs.writeFileSync(path.join(lost, "pack.json"), '{"id": "test.lost", "version": "1", "needs": ["kk"]}'); fs.writeFileSync(path.join(lost, "items.json"), "{}");
+  fs.writeFileSync(path.join(lost, "a.svg"), '<svg xmlns="http://www.w3.org/2000/svg"><path d="{392.0 0123456789 0-21}"/></svg>');
+  require("child_process").execFileSync(path.join(__dirname, "../../uki/target/release/uki-pack.exe"), ["pack", lost, lostPack]);
   const stat = "document.getElementById('status').textContent", has = "(info && info.items || []).some((x) => x.id === 'uki.addons:godette_shorts')";
   const fresh = (name) => async ({ js, give, until, shot }) => {
     await give("#packFile", junk); check(await until(`/junk.ukpack is not a UKi pack/.test(${stat})`, 20), name + ": a file that is no pack: " + await js(stat));
@@ -38,6 +43,8 @@ async function page(name, port, run, fresh) {
     await give("#packFile", addon); check(await until(`/waiting for the base pack/.test(${stat})`, 20), name + ": an add-on first: " + await js(stat)); await shot(name + " add-on first");
     await give("#packFile", base); check(await until(has, 60), name + ": then the base pack: both are on"); check(await js("!$('undo').disabled"), name + ": the bar works");
     await sleep(1500); await give("#packFile", base); check(await until(`/a base pack is open already/.test(${stat})`, 20), name + ": a second base pack: " + await js(stat));
+    await give("#packFile", lostPack); check(await until(`/lost.ukpack not opened, it needs another base pack/.test(${stat})`, 20), name + ": an add-on for another base pack is refused: " + await js(stat));
+    check(await js(has), name + ": and the open add-on stays");
   };
   const together = (name) => async ({ js, give, until, shot }) => { const t0 = Date.now(); await give("#packFile", [addon, base]); check(await until(has, 150), `${name}: both picked at once are on (${Date.now() - t0} ms): ` + await js(stat)); await sleep(1500);
     // the add-on's ribbons and belts are in the lists too (families, not only tabs), by name
