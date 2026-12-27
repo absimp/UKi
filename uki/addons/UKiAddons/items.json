@@ -448,6 +448,28 @@
    }
   },
   {
+   "id": "godette_sleeve_r",
+   "label": "Godette sleeve, right",
+   "based_on": "kk:ShirtRightSleeve/26",
+   "pair": "godette_sleeve_l",
+   "slots": {
+    "chara/handm0_0/hand/arm2/actual/arm2/Ysyatu": {
+     "4": "godette_sleeve_r.svg"
+    }
+   }
+  },
+  {
+   "id": "godette_sleeve_l",
+   "label": "Godette sleeve, left",
+   "based_on": "kk:ShirtLeftSleeve/26",
+   "pair": "godette_sleeve_r",
+   "slots": {
+    "chara/handm0_1/hand/arm2/actual/arm2/Ysyatu": {
+     "4": "godette_sleeve_l.svg"
+    }
+   }
+  },
+  {
    "id": "godette_glove_r",
    "label": "Godette glove (fingerless, nails), right",
    "based_on": "kk:RightGlove/7",

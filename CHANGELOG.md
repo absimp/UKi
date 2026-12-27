@@ -4,6 +4,10 @@
 
 Nothing yet.
 
+## UKiAddons 0.1.2 (2026-12-27, add-on pack only)
+
+- UKiAddons: the Godette sleeves, left out of 0.1.1 by mistake, are back (the Godette demo character wears them).
+
 ## UKiAddons 0.1.1 (2026-12-27, add-on pack only)
 
 Only `UKiAddons.ukpack` is new (version 0.1.1): open it in place of the old one. The libraries, editors and demos are
