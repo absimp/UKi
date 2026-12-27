@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.0.1 (2026-12-27)
+## Next release
+
+Nothing yet.
+
+## UKiAddons 0.1.1 (2026-12-27, add-on pack only)
 
 Only `UKiAddons.ukpack` is new (version 0.1.1): open it in place of the old one. The libraries, editors and demos are
 those of 1.0.0, with the older copy built in.
