@@ -448,28 +448,6 @@
    }
   },
   {
-   "id": "godette_sleeve_r",
-   "label": "Godette sleeve, right",
-   "based_on": "kk:ShirtRightSleeve/26",
-   "pair": "godette_sleeve_l",
-   "slots": {
-    "chara/handm0_0/hand/arm2/actual/arm2/Ysyatu": {
-     "4": "godette_sleeve_r.svg"
-    }
-   }
-  },
-  {
-   "id": "godette_sleeve_l",
-   "label": "Godette sleeve, left",
-   "based_on": "kk:ShirtLeftSleeve/26",
-   "pair": "godette_sleeve_r",
-   "slots": {
-    "chara/handm0_1/hand/arm2/actual/arm2/Ysyatu": {
-     "4": "godette_sleeve_l.svg"
-    }
-   }
-  },
-  {
    "id": "godette_glove_r",
    "label": "Godette glove (fingerless, nails), right",
    "based_on": "kk:RightGlove/7",
@@ -1080,6 +1058,2865 @@
      "4": "empty.svg",
      "5": "empty.svg",
      "6": "empty.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_2",
+   "label": "Torn 2",
+   "based_on": "kk:ShirtLength/1",
+   "slots": {
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_shirt_b08169bb8c.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:35": {
+     "1": "torn_shirt_2df64a5cb5.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:39": {
+     "1": "torn_shirt_52447d28c0.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:56": {
+     "1": "torn_shirt_2d02453dac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:101": {
+     "1": "torn_shirt_c9f25b2c13.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:109": {
+     "1": "torn_shirt_5cc04bfda4.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:157": {
+     "1": "torn_shirt_df602120e1.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:183": {
+     "1": "torn_shirt_63124a5664.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:317": {
+     "1": "torn_shirt_9646ba6d47.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:215": {
+     "1": "torn_shirt_e599c5a242.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:238": {
+     "1": "torn_shirt_4622f28234.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:246": {
+     "1": "torn_shirt_e8bc3f2d08.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:296": {
+     "1": "torn_shirt_0a2bc24d2f.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:338": {
+     "1": "torn_shirt_5b86292aad.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:366": {
+     "1": "torn_shirt_e2a0820c77.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:381": {
+     "1": "torn_shirt_2c49215dbd.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:399": {
+     "1": "torn_shirt_d0be768d47.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:431": {
+     "1": "torn_shirt_fa02ef91ca.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:445": {
+     "1": "torn_shirt_fbc58e30e3.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:459": {
+     "1": "torn_shirt_877fe3c250.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:489": {
+     "1": "torn_shirt_fe9ce2c4cb.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:491": {
+     "1": "torn_shirt_679fa72c13.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:487": {
+     "1": "torn_shirt_24dacf2616.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:512": {
+     "1": "torn_shirt_08b77c9e9b.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:529": {
+     "1": "torn_shirt_badb7d86b4.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:545": {
+     "1": "torn_shirt_a6579d1f04.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:558": {
+     "1": "torn_shirt_d01213cc5f.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:572": {
+     "1": "torn_shirt_a6579d1f04.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:586": {
+     "1": "torn_shirt_d01213cc5f.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_3",
+   "label": "Torn 3",
+   "based_on": "kk:ShirtLength/2",
+   "slots": {
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_shirt_7743473685.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:31": {
+     "1": "torn_shirt_e0105f2ae7.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:32": {
+     "1": "torn_shirt_aa65daf541.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:90": {
+     "1": "torn_shirt_2d02453dac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:91": {
+     "1": "torn_shirt_833cb94e5e.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:97": {
+     "1": "torn_shirt_d69b4f62ff.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:98": {
+     "1": "torn_shirt_b214932235.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:150": {
+     "1": "torn_shirt_2874988dc3.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:152": {
+     "1": "torn_shirt_c9d221a190.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:155": {
+     "1": "torn_shirt_6dde38b71c.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:181": {
+     "1": "torn_shirt_63124a5664.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:317": {
+     "1": "torn_shirt_9646ba6d47.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:212": {
+     "1": "torn_shirt_4f38c070b6.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:264": {
+     "1": "torn_shirt_4622f28234.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:265": {
+     "1": "torn_shirt_e8bc3f2d08.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:273": {
+     "1": "torn_shirt_44cf29087b.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:262": {
+     "1": "torn_shirt_b3db03946b.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:308": {
+     "1": "torn_shirt_a12fb07e2a.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:333": {
+     "1": "torn_shirt_89f3eddb55.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:350": {
+     "1": "torn_shirt_6f06e07ee4.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:364": {
+     "1": "torn_shirt_ba5f2b9370.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:379": {
+     "1": "torn_shirt_6cf7526af2.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:397": {
+     "1": "torn_shirt_d38ec661e6.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:426": {
+     "1": "torn_shirt_9d17b66ab5.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:443": {
+     "1": "torn_shirt_8f2d3ec612.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:457": {
+     "1": "torn_shirt_765be6f6ef.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:482": {
+     "1": "torn_shirt_591166f5d4.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:486": {
+     "1": "torn_shirt_4751d8cb29.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:487": {
+     "1": "torn_shirt_24dacf2616.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:510": {
+     "1": "torn_shirt_dd5bc5ba82.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:527": {
+     "1": "torn_shirt_9ee6688364.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:543": {
+     "1": "torn_shirt_2cda063349.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:556": {
+     "1": "torn_shirt_826e866686.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:570": {
+     "1": "torn_shirt_4c17ee5be6.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:584": {
+     "1": "torn_shirt_54fb137a6e.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_4",
+   "label": "Torn 4",
+   "based_on": "kk:ShirtLength/3",
+   "slots": {
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_shirt_02668137f8.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:42": {
+     "1": "torn_shirt_205a985bdd.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:43": {
+     "1": "torn_shirt_f4ad4f9f02.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:44": {
+     "1": "torn_shirt_72d79e1d74.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:111": {
+     "1": "torn_shirt_2d02453dac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:112": {
+     "1": "torn_shirt_833cb94e5e.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:113": {
+     "1": "torn_shirt_7237865553.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:114": {
+     "1": "torn_shirt_04ccc1451d.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:162": {
+     "1": "torn_shirt_5e15d4979f.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:167": {
+     "1": "torn_shirt_8fd65d554e.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:169": {
+     "1": "torn_shirt_cb83c8e70e.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:172": {
+     "1": "torn_shirt_d05bdebefc.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:188": {
+     "1": "torn_shirt_021913adac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:319": {
+     "1": "torn_shirt_4c48606937.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:226": {
+     "1": "torn_shirt_53fe65495f.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:298": {
+     "1": "torn_shirt_4622f28234.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:299": {
+     "1": "torn_shirt_e8bc3f2d08.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:300": {
+     "1": "torn_shirt_781f816254.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:304": {
+     "1": "torn_shirt_2f8eb884d3.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:310": {
+     "1": "torn_shirt_021913adac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:342": {
+     "1": "torn_shirt_83324670f2.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:368": {
+     "1": "torn_shirt_82ca906c26.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:383": {
+     "1": "torn_shirt_2116cebb5a.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:401": {
+     "1": "torn_shirt_8bd65a7590.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:433": {
+     "1": "torn_shirt_2b157c93dd.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:447": {
+     "1": "torn_shirt_2d66886315.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:461": {
+     "1": "torn_shirt_7a52e4bfdd.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:493": {
+     "1": "torn_shirt_f74743c3c2.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:494": {
+     "1": "torn_shirt_46a95b5a46.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:495": {
+     "1": "torn_shirt_7c95b612b1.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:514": {
+     "1": "torn_shirt_dd5bc5ba82.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:531": {
+     "1": "torn_shirt_9ee6688364.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:547": {
+     "1": "torn_shirt_2cda063349.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:560": {
+     "1": "torn_shirt_826e866686.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:574": {
+     "1": "torn_shirt_3ec7057bcb.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:588": {
+     "1": "torn_shirt_c98f420c0c.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_34",
+   "label": "Torn 34",
+   "based_on": "kk:ShirtLength/33",
+   "slots": {
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_shirt_5e83a68e53.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:12": {
+     "1": "torn_shirt_1a9ccfecb3.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:16": {
+     "1": "torn_shirt_bf87569606.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:20": {
+     "1": "torn_shirt_d4bc1b1857.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:56": {
+     "1": "torn_shirt_2d02453dac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:62": {
+     "1": "torn_shirt_833cb94e5e.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:68": {
+     "1": "torn_shirt_7237865553.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:74": {
+     "1": "torn_shirt_04ccc1451d.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:127": {
+     "1": "torn_shirt_269e48e730.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:131": {
+     "1": "torn_shirt_186c7962b8.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:135": {
+     "1": "torn_shirt_03d9742323.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:139": {
+     "1": "torn_shirt_5bd29676df.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:179": {
+     "1": "torn_shirt_63124a5664.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:206": {
+     "1": "torn_shirt_c5fb417d85.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:238": {
+     "1": "torn_shirt_4622f28234.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:246": {
+     "1": "torn_shirt_e8bc3f2d08.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:254": {
+     "1": "torn_shirt_781f816254.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:262": {
+     "1": "torn_shirt_b3db03946b.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:329": {
+     "1": "torn_shirt_bf268e1936.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:348": {
+     "1": "torn_shirt_021913adac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:359": {
+     "1": "torn_shirt_eb20fba694.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:375": {
+     "1": "torn_shirt_81994cc918.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:393": {
+     "1": "torn_shirt_024fc83282.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:414": {
+     "1": "torn_shirt_7d6abe7961.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:439": {
+     "1": "torn_shirt_ae692f98d2.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:453": {
+     "1": "torn_shirt_6137644afc.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:468": {
+     "1": "torn_shirt_738b2dcc16.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:472": {
+     "1": "torn_shirt_bf169ab571.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:476": {
+     "1": "torn_shirt_063a74fece.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:506": {
+     "1": "torn_shirt_dd5bc5ba82.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:523": {
+     "1": "torn_shirt_9ee6688364.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:539": {
+     "1": "torn_shirt_2cda063349.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:552": {
+     "1": "torn_shirt_826e866686.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:566": {
+     "1": "torn_shirt_3b82d3cf4f.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:580": {
+     "1": "torn_shirt_1658474971.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_35",
+   "label": "Torn 35",
+   "based_on": "kk:ShirtLength/34",
+   "slots": {
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_shirt_886a250d01.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:23": {
+     "1": "torn_shirt_0b9f14564c.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:27": {
+     "1": "torn_shirt_459ae97ce7.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:28": {
+     "1": "torn_shirt_19ee09d5db.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:56": {
+     "1": "torn_shirt_2d02453dac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:76": {
+     "1": "torn_shirt_833cb94e5e.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:82": {
+     "1": "torn_shirt_a690a7f710.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:88": {
+     "1": "torn_shirt_b214932235.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:141": {
+     "1": "torn_shirt_e867192081.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:142": {
+     "1": "torn_shirt_9f9d7184ed.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:143": {
+     "1": "torn_shirt_a3a901c1b4.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:147": {
+     "1": "torn_shirt_76fef3339c.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:181": {
+     "1": "torn_shirt_63124a5664.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:317": {
+     "1": "torn_shirt_9646ba6d47.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:209": {
+     "1": "torn_shirt_7185a49a0d.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:264": {
+     "1": "torn_shirt_4622f28234.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:265": {
+     "1": "torn_shirt_e8bc3f2d08.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:273": {
+     "1": "torn_shirt_44cf29087b.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:283": {
+     "1": "torn_shirt_71b952e5dc.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:331": {
+     "1": "torn_shirt_e538a40695.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:348": {
+     "1": "torn_shirt_021913adac.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:361": {
+     "1": "torn_shirt_2168bded2b.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:377": {
+     "1": "torn_shirt_0400d790f0.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:395": {
+     "1": "torn_shirt_2ed1901cdc.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:421": {
+     "1": "torn_shirt_ab76988850.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:441": {
+     "1": "torn_shirt_496adf7178.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:455": {
+     "1": "torn_shirt_9efef55c10.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:478": {
+     "1": "torn_shirt_43016e4372.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:479": {
+     "1": "torn_shirt_984ef04c92.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:480": {
+     "1": "torn_shirt_3c1141a8ab.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:508": {
+     "1": "torn_shirt_dd5bc5ba82.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:525": {
+     "1": "torn_shirt_9ee6688364.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:541": {
+     "1": "torn_shirt_2cda063349.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:554": {
+     "1": "torn_shirt_826e866686.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:568": {
+     "1": "torn_shirt_ee1e24b656.svg"
+    },
+    "chara/dou/YsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:582": {
+     "1": "torn_shirt_60e02b8a66.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_16",
+   "label": "Torn 16",
+   "based_on": "kk:ShirtLength/15",
+   "slots": {
+    "chara/dou/YsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_shirt_51451e3013.svg",
+     "2": "torn_shirt_908de9e7ca.svg",
+     "3": "torn_shirt_47239948fe.svg",
+     "4": "torn_shirt_ef25e1dd14.svg",
+     "5": "torn_shirt_1700783e51.svg",
+     "6": "torn_shirt_8ce0315b89.svg",
+     "7": "torn_shirt_af0b8d9239.svg",
+     "8": "torn_shirt_6213bc3cbf.svg",
+     "9": "torn_shirt_9edb18ecab.svg",
+     "10": "torn_shirt_c61dcc791f.svg",
+     "11": "torn_shirt_17909f83eb.svg",
+     "12": "torn_shirt_993e8af8f7.svg",
+     "13": "torn_shirt_50fb015608.svg",
+     "14": "torn_shirt_7ba5846f5b.svg",
+     "15": "torn_shirt_dbca25f27d.svg",
+     "16": "torn_shirt_9c88f0109c.svg",
+     "17": "torn_shirt_81a0a08315.svg",
+     "18": "torn_shirt_4bb50321cf.svg",
+     "19": "torn_shirt_c3de8729da.svg",
+     "20": "torn_shirt_57a589efd7.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    },
+    "chara/dou/YsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_shirt_51451e3013.svg",
+     "2": "torn_shirt_908de9e7ca.svg",
+     "3": "torn_shirt_47239948fe.svg",
+     "4": "torn_shirt_ef25e1dd14.svg",
+     "5": "torn_shirt_1700783e51.svg",
+     "6": "torn_shirt_8ce0315b89.svg",
+     "7": "torn_shirt_af0b8d9239.svg",
+     "8": "torn_shirt_6213bc3cbf.svg",
+     "9": "torn_shirt_9edb18ecab.svg",
+     "10": "torn_shirt_c61dcc791f.svg",
+     "11": "torn_shirt_17909f83eb.svg",
+     "12": "torn_shirt_993e8af8f7.svg",
+     "13": "torn_shirt_50fb015608.svg",
+     "14": "torn_shirt_7ba5846f5b.svg",
+     "15": "torn_shirt_dbca25f27d.svg",
+     "16": "torn_shirt_9c88f0109c.svg",
+     "17": "torn_shirt_81a0a08315.svg",
+     "18": "torn_shirt_4bb50321cf.svg",
+     "19": "torn_shirt_c3de8729da.svg",
+     "20": "torn_shirt_57a589efd7.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_17",
+   "label": "Torn 17",
+   "based_on": "kk:ShirtLength/16",
+   "slots": {
+    "chara/dou/YsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_shirt_9cde34f92a.svg",
+     "2": "torn_shirt_0871004d43.svg",
+     "3": "torn_shirt_3f21893a67.svg",
+     "4": "torn_shirt_46dd2558fe.svg",
+     "5": "torn_shirt_9fcf172f0e.svg",
+     "6": "torn_shirt_25188eb05b.svg",
+     "7": "torn_shirt_8fb7d67ab1.svg",
+     "8": "torn_shirt_cf1efc559f.svg",
+     "9": "torn_shirt_2443376adf.svg",
+     "10": "torn_shirt_b5ae4dca5d.svg",
+     "11": "torn_shirt_6db2954bd8.svg",
+     "12": "torn_shirt_b6a4b18839.svg",
+     "13": "torn_shirt_a25ae58518.svg",
+     "14": "torn_shirt_ffe6c8fd7a.svg",
+     "15": "torn_shirt_aa815571a2.svg",
+     "16": "torn_shirt_a8c96cc9c5.svg",
+     "17": "torn_shirt_adea938fbd.svg",
+     "18": "torn_shirt_7ef8b729b2.svg",
+     "19": "torn_shirt_a8dfdfce49.svg",
+     "20": "torn_shirt_48230462ed.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    },
+    "chara/dou/YsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_shirt_9cde34f92a.svg",
+     "2": "torn_shirt_0871004d43.svg",
+     "3": "torn_shirt_3f21893a67.svg",
+     "4": "torn_shirt_46dd2558fe.svg",
+     "5": "torn_shirt_9fcf172f0e.svg",
+     "6": "torn_shirt_25188eb05b.svg",
+     "7": "torn_shirt_8fb7d67ab1.svg",
+     "8": "torn_shirt_cf1efc559f.svg",
+     "9": "torn_shirt_2443376adf.svg",
+     "10": "torn_shirt_b5ae4dca5d.svg",
+     "11": "torn_shirt_6db2954bd8.svg",
+     "12": "torn_shirt_b6a4b18839.svg",
+     "13": "torn_shirt_a25ae58518.svg",
+     "14": "torn_shirt_ffe6c8fd7a.svg",
+     "15": "torn_shirt_aa815571a2.svg",
+     "16": "torn_shirt_a8c96cc9c5.svg",
+     "17": "torn_shirt_adea938fbd.svg",
+     "18": "torn_shirt_7ef8b729b2.svg",
+     "19": "torn_shirt_a8dfdfce49.svg",
+     "20": "torn_shirt_48230462ed.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_18",
+   "label": "Torn 18",
+   "based_on": "kk:ShirtLength/17",
+   "slots": {
+    "chara/dou/YsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_shirt_49c6fe7f32.svg",
+     "2": "torn_shirt_a9c48f9d4e.svg",
+     "3": "torn_shirt_983f0095db.svg",
+     "4": "torn_shirt_33745d756a.svg",
+     "5": "torn_shirt_19c2444e91.svg",
+     "6": "torn_shirt_f69d85277a.svg",
+     "7": "torn_shirt_5878e7a853.svg",
+     "8": "torn_shirt_3fb93dc8be.svg",
+     "9": "torn_shirt_255d1d5bc4.svg",
+     "10": "torn_shirt_6122ad2e36.svg",
+     "11": "torn_shirt_7920656cb9.svg",
+     "12": "torn_shirt_e687f74623.svg",
+     "13": "torn_shirt_ea4d5cbabd.svg",
+     "14": "torn_shirt_3354cb2f1a.svg",
+     "15": "torn_shirt_1fb6168088.svg",
+     "16": "torn_shirt_bae817a71c.svg",
+     "17": "torn_shirt_9b3e7a6798.svg",
+     "18": "torn_shirt_e07ab3aad7.svg",
+     "19": "torn_shirt_37d281101f.svg",
+     "20": "torn_shirt_f0a2552830.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    },
+    "chara/dou/YsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_shirt_49c6fe7f32.svg",
+     "2": "torn_shirt_a9c48f9d4e.svg",
+     "3": "torn_shirt_983f0095db.svg",
+     "4": "torn_shirt_33745d756a.svg",
+     "5": "torn_shirt_19c2444e91.svg",
+     "6": "torn_shirt_f69d85277a.svg",
+     "7": "torn_shirt_5878e7a853.svg",
+     "8": "torn_shirt_3fb93dc8be.svg",
+     "9": "torn_shirt_255d1d5bc4.svg",
+     "10": "torn_shirt_6122ad2e36.svg",
+     "11": "torn_shirt_7920656cb9.svg",
+     "12": "torn_shirt_e687f74623.svg",
+     "13": "torn_shirt_ea4d5cbabd.svg",
+     "14": "torn_shirt_3354cb2f1a.svg",
+     "15": "torn_shirt_1fb6168088.svg",
+     "16": "torn_shirt_bae817a71c.svg",
+     "17": "torn_shirt_9b3e7a6798.svg",
+     "18": "torn_shirt_e07ab3aad7.svg",
+     "19": "torn_shirt_37d281101f.svg",
+     "20": "torn_shirt_f0a2552830.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_19",
+   "label": "Torn 19",
+   "based_on": "kk:ShirtLength/18",
+   "slots": {
+    "chara/dou/YsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_shirt_9a1f280057.svg",
+     "2": "torn_shirt_cbad3fdf67.svg",
+     "3": "torn_shirt_738ee98b7d.svg",
+     "4": "torn_shirt_5886df9de5.svg",
+     "5": "torn_shirt_2daf03856d.svg",
+     "6": "torn_shirt_6e08205586.svg",
+     "7": "torn_shirt_828a5ce9e7.svg",
+     "8": "torn_shirt_a2ea1d6a8a.svg",
+     "9": "torn_shirt_2c8a10dfad.svg",
+     "10": "torn_shirt_a95714ab40.svg",
+     "11": "torn_shirt_02302d77e8.svg",
+     "12": "torn_shirt_8d51e884a1.svg",
+     "13": "torn_shirt_3c12336dae.svg",
+     "14": "torn_shirt_67d99654cb.svg",
+     "15": "torn_shirt_62ca233c77.svg",
+     "16": "torn_shirt_628437c19d.svg",
+     "17": "torn_shirt_98235a1107.svg",
+     "18": "torn_shirt_17c016f96b.svg",
+     "19": "torn_shirt_a52d002ff9.svg",
+     "20": "torn_shirt_f052a3e8d9.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    },
+    "chara/dou/YsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_shirt_9a1f280057.svg",
+     "2": "torn_shirt_cbad3fdf67.svg",
+     "3": "torn_shirt_738ee98b7d.svg",
+     "4": "torn_shirt_5886df9de5.svg",
+     "5": "torn_shirt_2daf03856d.svg",
+     "6": "torn_shirt_6e08205586.svg",
+     "7": "torn_shirt_828a5ce9e7.svg",
+     "8": "torn_shirt_a2ea1d6a8a.svg",
+     "9": "torn_shirt_2c8a10dfad.svg",
+     "10": "torn_shirt_a95714ab40.svg",
+     "11": "torn_shirt_02302d77e8.svg",
+     "12": "torn_shirt_8d51e884a1.svg",
+     "13": "torn_shirt_3c12336dae.svg",
+     "14": "torn_shirt_67d99654cb.svg",
+     "15": "torn_shirt_62ca233c77.svg",
+     "16": "torn_shirt_628437c19d.svg",
+     "17": "torn_shirt_98235a1107.svg",
+     "18": "torn_shirt_17c016f96b.svg",
+     "19": "torn_shirt_a52d002ff9.svg",
+     "20": "torn_shirt_f052a3e8d9.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_20",
+   "label": "Torn 20",
+   "based_on": "kk:ShirtLength/19",
+   "slots": {
+    "chara/dou/YsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_shirt_f9f30a7740.svg",
+     "2": "torn_shirt_8ae21f1908.svg",
+     "3": "torn_shirt_0d24bd4e9a.svg",
+     "4": "torn_shirt_7237fb8537.svg",
+     "5": "torn_shirt_f36aa2b8f3.svg",
+     "6": "torn_shirt_6ca9347867.svg",
+     "7": "torn_shirt_8a748802bb.svg",
+     "8": "torn_shirt_881b967907.svg",
+     "9": "torn_shirt_d8aec1dbd1.svg",
+     "10": "torn_shirt_18175b8f23.svg",
+     "11": "torn_shirt_85ab0ce115.svg",
+     "12": "torn_shirt_edd8f8b5d3.svg",
+     "13": "torn_shirt_bc2a9f3433.svg",
+     "14": "torn_shirt_f4f3f8a2c0.svg",
+     "15": "torn_shirt_3b6793d2e1.svg",
+     "16": "torn_shirt_9de4fa499b.svg",
+     "17": "torn_shirt_38963adede.svg",
+     "18": "torn_shirt_d640867e2e.svg",
+     "19": "torn_shirt_f32c8fcbc3.svg",
+     "20": "torn_shirt_42187fe7ed.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    },
+    "chara/dou/YsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_shirt_f9f30a7740.svg",
+     "2": "torn_shirt_8ae21f1908.svg",
+     "3": "torn_shirt_0d24bd4e9a.svg",
+     "4": "torn_shirt_7237fb8537.svg",
+     "5": "torn_shirt_f36aa2b8f3.svg",
+     "6": "torn_shirt_6ca9347867.svg",
+     "7": "torn_shirt_8a748802bb.svg",
+     "8": "torn_shirt_881b967907.svg",
+     "9": "torn_shirt_d8aec1dbd1.svg",
+     "10": "torn_shirt_18175b8f23.svg",
+     "11": "torn_shirt_85ab0ce115.svg",
+     "12": "torn_shirt_edd8f8b5d3.svg",
+     "13": "torn_shirt_bc2a9f3433.svg",
+     "14": "torn_shirt_f4f3f8a2c0.svg",
+     "15": "torn_shirt_3b6793d2e1.svg",
+     "16": "torn_shirt_9de4fa499b.svg",
+     "17": "torn_shirt_38963adede.svg",
+     "18": "torn_shirt_d640867e2e.svg",
+     "19": "torn_shirt_f32c8fcbc3.svg",
+     "20": "torn_shirt_42187fe7ed.svg",
+     "21": "torn_shirt_1bfa0675d2.svg",
+     "22": "torn_shirt_7c72bdd08d.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_36",
+   "label": "Torn 36",
+   "based_on": "kk:ShirtLength/35",
+   "slots": {
+    "chara/dou/YsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_shirt_2bcc1aa569.svg",
+     "2": "torn_shirt_2bcc1aa569.svg",
+     "3": "torn_shirt_2bcc1aa569.svg",
+     "4": "torn_shirt_2bcc1aa569.svg",
+     "5": "torn_shirt_2bcc1aa569.svg",
+     "6": "torn_shirt_2bcc1aa569.svg",
+     "7": "torn_shirt_2bcc1aa569.svg",
+     "8": "torn_shirt_6225f4ffe4.svg",
+     "9": "torn_shirt_6225f4ffe4.svg",
+     "10": "torn_shirt_60a2dfa01f.svg",
+     "11": "torn_shirt_984642dc1c.svg",
+     "12": "torn_shirt_984642dc1c.svg",
+     "13": "torn_shirt_984642dc1c.svg",
+     "14": "torn_shirt_984642dc1c.svg",
+     "15": "torn_shirt_984642dc1c.svg",
+     "16": "torn_shirt_984642dc1c.svg",
+     "17": "torn_shirt_984642dc1c.svg",
+     "18": "torn_shirt_e90064b2fe.svg",
+     "19": "torn_shirt_e90064b2fe.svg",
+     "20": "torn_shirt_c46e80395d.svg",
+     "21": "torn_shirt_37b0f9572b.svg",
+     "22": "torn_shirt_97a4bab1ac.svg"
+    },
+    "chara/dou/YsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_shirt_2bcc1aa569.svg",
+     "2": "torn_shirt_2bcc1aa569.svg",
+     "3": "torn_shirt_2bcc1aa569.svg",
+     "4": "torn_shirt_2bcc1aa569.svg",
+     "5": "torn_shirt_2bcc1aa569.svg",
+     "6": "torn_shirt_2bcc1aa569.svg",
+     "7": "torn_shirt_2bcc1aa569.svg",
+     "8": "torn_shirt_6225f4ffe4.svg",
+     "9": "torn_shirt_6225f4ffe4.svg",
+     "10": "torn_shirt_60a2dfa01f.svg",
+     "11": "torn_shirt_984642dc1c.svg",
+     "12": "torn_shirt_984642dc1c.svg",
+     "13": "torn_shirt_984642dc1c.svg",
+     "14": "torn_shirt_984642dc1c.svg",
+     "15": "torn_shirt_984642dc1c.svg",
+     "16": "torn_shirt_984642dc1c.svg",
+     "17": "torn_shirt_984642dc1c.svg",
+     "18": "torn_shirt_e90064b2fe.svg",
+     "19": "torn_shirt_e90064b2fe.svg",
+     "20": "torn_shirt_c46e80395d.svg",
+     "21": "torn_shirt_37b0f9572b.svg",
+     "22": "torn_shirt_97a4bab1ac.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_37",
+   "label": "Torn 37",
+   "based_on": "kk:ShirtLength/36",
+   "slots": {
+    "chara/dou/YsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_shirt_905f16051a.svg",
+     "2": "torn_shirt_905f16051a.svg",
+     "3": "torn_shirt_905f16051a.svg",
+     "4": "torn_shirt_905f16051a.svg",
+     "5": "torn_shirt_c1ba071958.svg",
+     "6": "torn_shirt_c1ba071958.svg",
+     "7": "torn_shirt_c1ba071958.svg",
+     "8": "torn_shirt_cf2a45be86.svg",
+     "9": "torn_shirt_cf2a45be86.svg",
+     "10": "torn_shirt_c91b45e7ac.svg",
+     "11": "torn_shirt_45d48d541a.svg",
+     "12": "torn_shirt_45d48d541a.svg",
+     "13": "torn_shirt_45d48d541a.svg",
+     "14": "torn_shirt_45d48d541a.svg",
+     "15": "torn_shirt_02e2a1f629.svg",
+     "16": "torn_shirt_02e2a1f629.svg",
+     "17": "torn_shirt_02e2a1f629.svg",
+     "18": "torn_shirt_ecf8dffef7.svg",
+     "19": "torn_shirt_ecf8dffef7.svg",
+     "20": "torn_shirt_b24c75df2e.svg",
+     "21": "torn_shirt_83de409626.svg",
+     "22": "torn_shirt_ee7dd078e3.svg"
+    },
+    "chara/dou/YsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_shirt_905f16051a.svg",
+     "2": "torn_shirt_905f16051a.svg",
+     "3": "torn_shirt_905f16051a.svg",
+     "4": "torn_shirt_905f16051a.svg",
+     "5": "torn_shirt_c1ba071958.svg",
+     "6": "torn_shirt_c1ba071958.svg",
+     "7": "torn_shirt_c1ba071958.svg",
+     "8": "torn_shirt_cf2a45be86.svg",
+     "9": "torn_shirt_cf2a45be86.svg",
+     "10": "torn_shirt_c91b45e7ac.svg",
+     "11": "torn_shirt_45d48d541a.svg",
+     "12": "torn_shirt_45d48d541a.svg",
+     "13": "torn_shirt_45d48d541a.svg",
+     "14": "torn_shirt_45d48d541a.svg",
+     "15": "torn_shirt_02e2a1f629.svg",
+     "16": "torn_shirt_02e2a1f629.svg",
+     "17": "torn_shirt_02e2a1f629.svg",
+     "18": "torn_shirt_ecf8dffef7.svg",
+     "19": "torn_shirt_ecf8dffef7.svg",
+     "20": "torn_shirt_b24c75df2e.svg",
+     "21": "torn_shirt_83de409626.svg",
+     "22": "torn_shirt_ee7dd078e3.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_38",
+   "label": "Torn 38",
+   "based_on": "kk:ShirtLength/37",
+   "slots": {
+    "chara/dou/YsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_shirt_67342033cc.svg",
+     "2": "torn_shirt_67342033cc.svg",
+     "3": "torn_shirt_67342033cc.svg",
+     "4": "torn_shirt_67342033cc.svg",
+     "5": "torn_shirt_67342033cc.svg",
+     "6": "torn_shirt_bb21e915b4.svg",
+     "7": "torn_shirt_bb21e915b4.svg",
+     "8": "torn_shirt_b76a7d910a.svg",
+     "9": "torn_shirt_b76a7d910a.svg",
+     "10": "torn_shirt_901af26d0e.svg",
+     "11": "torn_shirt_31585ede29.svg",
+     "12": "torn_shirt_31585ede29.svg",
+     "13": "torn_shirt_31585ede29.svg",
+     "14": "torn_shirt_31585ede29.svg",
+     "15": "torn_shirt_31585ede29.svg",
+     "16": "torn_shirt_da65a0ff75.svg",
+     "17": "torn_shirt_da65a0ff75.svg",
+     "18": "torn_shirt_00b3ebede4.svg",
+     "19": "torn_shirt_00b3ebede4.svg",
+     "20": "torn_shirt_458129aa90.svg",
+     "21": "torn_shirt_9844edcb73.svg",
+     "22": "torn_shirt_805c51ae2c.svg"
+    },
+    "chara/dou/YsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_shirt_67342033cc.svg",
+     "2": "torn_shirt_67342033cc.svg",
+     "3": "torn_shirt_67342033cc.svg",
+     "4": "torn_shirt_67342033cc.svg",
+     "5": "torn_shirt_67342033cc.svg",
+     "6": "torn_shirt_bb21e915b4.svg",
+     "7": "torn_shirt_bb21e915b4.svg",
+     "8": "torn_shirt_b76a7d910a.svg",
+     "9": "torn_shirt_b76a7d910a.svg",
+     "10": "torn_shirt_901af26d0e.svg",
+     "11": "torn_shirt_31585ede29.svg",
+     "12": "torn_shirt_31585ede29.svg",
+     "13": "torn_shirt_31585ede29.svg",
+     "14": "torn_shirt_31585ede29.svg",
+     "15": "torn_shirt_31585ede29.svg",
+     "16": "torn_shirt_da65a0ff75.svg",
+     "17": "torn_shirt_da65a0ff75.svg",
+     "18": "torn_shirt_00b3ebede4.svg",
+     "19": "torn_shirt_00b3ebede4.svg",
+     "20": "torn_shirt_458129aa90.svg",
+     "21": "torn_shirt_9844edcb73.svg",
+     "22": "torn_shirt_805c51ae2c.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_2",
+   "label": "Torn 2",
+   "based_on": "kk:SweaterLength/1",
+   "slots": {
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:640": {
+     "1": "torn_sweater_f5e188f415.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:595": {
+     "1": "torn_sweater_ae03ddbfb7.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:646": {
+     "1": "torn_sweater_95ee7de156.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:658": {
+     "1": "torn_sweater_087d0c5429.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:691": {
+     "1": "torn_sweater_abf74f27e6.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:696": {
+     "1": "torn_sweater_a439099d0b.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:713": {
+     "1": "torn_sweater_c0a039a75b.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_sweater_47b8083e29.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:769": {
+     "1": "torn_sweater_faaa5cdf73.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:785": {
+     "1": "torn_sweater_62e903ed78.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:789": {
+     "1": "torn_sweater_ff6562e75a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:805": {
+     "1": "torn_sweater_d613965e1c.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:809": {
+     "1": "torn_sweater_7ef37cf09a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:816": {
+     "1": "torn_sweater_297b11f753.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:825": {
+     "1": "torn_sweater_93fcbf60bc.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:837": {
+     "1": "torn_sweater_e8fd8253e1.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:846": {
+     "1": "torn_sweater_284144699a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:883": {
+     "1": "torn_sweater_82233fc0ea.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:889": {
+     "1": "torn_sweater_de8532c9ac.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:890": {
+     "1": "torn_sweater_2b2fa4f27c.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_sweater_da771778a3.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_3",
+   "label": "Torn 3",
+   "based_on": "kk:SweaterLength/2",
+   "slots": {
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:638": {
+     "1": "torn_sweater_f5e188f415.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:597": {
+     "1": "torn_sweater_ae03ddbfb7.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:648": {
+     "1": "torn_sweater_95ee7de156.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:660": {
+     "1": "torn_sweater_087d0c5429.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:686": {
+     "1": "torn_sweater_d260871d12.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:687": {
+     "1": "torn_sweater_8c9b7073a4.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:688": {
+     "1": "torn_sweater_6de277e980.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:715": {
+     "1": "torn_sweater_c0a039a75b.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_sweater_92d53798ec.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:756": {
+     "1": "torn_sweater_565ec2e40e.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:757": {
+     "1": "torn_sweater_cfb6ef6439.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:791": {
+     "1": "torn_sweater_62e903ed78.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:792": {
+     "1": "torn_sweater_ff6562e75a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:805": {
+     "1": "torn_sweater_d613965e1c.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:809": {
+     "1": "torn_sweater_7ef37cf09a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:818": {
+     "1": "torn_sweater_297b11f753.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:713": {
+     "1": "torn_sweater_c0a039a75b.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:827": {
+     "1": "torn_sweater_93fcbf60bc.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:839": {
+     "1": "torn_sweater_e8fd8253e1.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:846": {
+     "1": "torn_sweater_284144699a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:879": {
+     "1": "torn_sweater_2ab34fb8a2.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:880": {
+     "1": "torn_sweater_34b78104ea.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:881": {
+     "1": "torn_sweater_f674bc9c0a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_sweater_da771778a3.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_4",
+   "label": "Torn 4",
+   "based_on": "kk:SweaterLength/3",
+   "slots": {
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:642": {
+     "1": "torn_sweater_f5e188f415.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:600": {
+     "1": "torn_sweater_6dd83cbfe1.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:650": {
+     "1": "torn_sweater_95ee7de156.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:662": {
+     "1": "torn_sweater_087d0c5429.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:699": {
+     "1": "torn_sweater_a582800cdf.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:701": {
+     "1": "torn_sweater_4d6e0131ac.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:703": {
+     "1": "torn_sweater_ab63015417.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:718": {
+     "1": "torn_sweater_353e252e9d.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_sweater_b9f918124a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:772": {
+     "1": "torn_sweater_a7b8b09a17.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:773": {
+     "1": "torn_sweater_df7c40ff9f.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:794": {
+     "1": "torn_sweater_62e903ed78.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:795": {
+     "1": "torn_sweater_ff6562e75a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:811": {
+     "1": "torn_sweater_d613965e1c.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:812": {
+     "1": "torn_sweater_7ef37cf09a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:820": {
+     "1": "torn_sweater_1a3667db52.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:829": {
+     "1": "torn_sweater_93fcbf60bc.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:841": {
+     "1": "torn_sweater_e8fd8253e1.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:848": {
+     "1": "torn_sweater_1bb6344065.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:892": {
+     "1": "torn_sweater_7091a77fd2.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:897": {
+     "1": "torn_sweater_8a44b81a68.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:898": {
+     "1": "torn_sweater_72344ddd74.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_sweater_da771778a3.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_34",
+   "label": "Torn 34",
+   "based_on": "kk:SweaterLength/33",
+   "slots": {
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:636": {
+     "1": "torn_sweater_f5e188f415.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:595": {
+     "1": "torn_sweater_ae03ddbfb7.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:646": {
+     "1": "torn_sweater_95ee7de156.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:658": {
+     "1": "torn_sweater_087d0c5429.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:674": {
+     "1": "torn_sweater_d260871d12.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:679": {
+     "1": "torn_sweater_8c9b7073a4.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:684": {
+     "1": "torn_sweater_6de277e980.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:713": {
+     "1": "torn_sweater_c0a039a75b.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_sweater_92d53798ec.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:745": {
+     "1": "torn_sweater_565ec2e40e.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:753": {
+     "1": "torn_sweater_cfb6ef6439.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:785": {
+     "1": "torn_sweater_62e903ed78.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:789": {
+     "1": "torn_sweater_ff6562e75a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:805": {
+     "1": "torn_sweater_d613965e1c.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:809": {
+     "1": "torn_sweater_7ef37cf09a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:816": {
+     "1": "torn_sweater_297b11f753.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:825": {
+     "1": "torn_sweater_93fcbf60bc.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:837": {
+     "1": "torn_sweater_e8fd8253e1.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:846": {
+     "1": "torn_sweater_284144699a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:860": {
+     "1": "torn_sweater_04072e7744.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:867": {
+     "1": "torn_sweater_392a9d4e92.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:868": {
+     "1": "torn_sweater_f674bc9c0a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_sweater_da771778a3.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_35",
+   "label": "Torn 35",
+   "based_on": "kk:SweaterLength/34",
+   "slots": {
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:636": {
+     "1": "torn_sweater_f5e188f415.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:595": {
+     "1": "torn_sweater_ae03ddbfb7.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:646": {
+     "1": "torn_sweater_95ee7de156.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:658": {
+     "1": "torn_sweater_087d0c5429.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:674": {
+     "1": "torn_sweater_d260871d12.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:679": {
+     "1": "torn_sweater_8c9b7073a4.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:684": {
+     "1": "torn_sweater_6de277e980.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:713": {
+     "1": "torn_sweater_c0a039a75b.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_sweater_92d53798ec.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:745": {
+     "1": "torn_sweater_565ec2e40e.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:753": {
+     "1": "torn_sweater_cfb6ef6439.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:785": {
+     "1": "torn_sweater_62e903ed78.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:789": {
+     "1": "torn_sweater_ff6562e75a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:805": {
+     "1": "torn_sweater_d613965e1c.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:809": {
+     "1": "torn_sweater_7ef37cf09a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:816": {
+     "1": "torn_sweater_297b11f753.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:825": {
+     "1": "torn_sweater_93fcbf60bc.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:837": {
+     "1": "torn_sweater_e8fd8253e1.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:846": {
+     "1": "torn_sweater_284144699a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:875": {
+     "1": "torn_sweater_cfa8b9cb73.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:876": {
+     "1": "torn_sweater_c92b10f251.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:877": {
+     "1": "torn_sweater_f674bc9c0a.svg"
+    },
+    "chara/dou/VestDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_sweater_da771778a3.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_16",
+   "label": "Torn 16",
+   "based_on": "kk:SweaterLength/15",
+   "slots": {
+    "chara/dou/VestOnePiece/Skirt/skirt0": {
+     "1": "torn_sweater_e9e8af4f32.svg",
+     "2": "torn_sweater_9ce6c17361.svg",
+     "3": "torn_sweater_97f9d38c4d.svg",
+     "4": "torn_sweater_7fb98efd85.svg",
+     "5": "torn_sweater_5e8fab7d94.svg",
+     "6": "torn_sweater_c9abe4a5ba.svg",
+     "7": "torn_sweater_d02aebd7aa.svg",
+     "8": "torn_sweater_1eec180c61.svg",
+     "9": "torn_sweater_e97b8ada79.svg",
+     "10": "torn_sweater_e04f7a8fc6.svg",
+     "11": "torn_sweater_513fa36457.svg",
+     "12": "torn_sweater_cf4b77d762.svg",
+     "13": "torn_sweater_abcae84bf2.svg",
+     "14": "torn_sweater_394ab51646.svg",
+     "15": "torn_sweater_1284fcdb82.svg",
+     "16": "torn_sweater_4d045910b0.svg",
+     "17": "torn_sweater_adc28e8d74.svg",
+     "18": "torn_sweater_6407ffbd86.svg",
+     "19": "torn_sweater_73f0538da6.svg",
+     "20": "torn_sweater_a3db64cace.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    },
+    "chara/dou/VestOnePiece/Skirt/skirt1": {
+     "1": "torn_sweater_e9e8af4f32.svg",
+     "2": "torn_sweater_9ce6c17361.svg",
+     "3": "torn_sweater_97f9d38c4d.svg",
+     "4": "torn_sweater_7fb98efd85.svg",
+     "5": "torn_sweater_5e8fab7d94.svg",
+     "6": "torn_sweater_c9abe4a5ba.svg",
+     "7": "torn_sweater_d02aebd7aa.svg",
+     "8": "torn_sweater_1eec180c61.svg",
+     "9": "torn_sweater_e97b8ada79.svg",
+     "10": "torn_sweater_e04f7a8fc6.svg",
+     "11": "torn_sweater_513fa36457.svg",
+     "12": "torn_sweater_cf4b77d762.svg",
+     "13": "torn_sweater_abcae84bf2.svg",
+     "14": "torn_sweater_394ab51646.svg",
+     "15": "torn_sweater_1284fcdb82.svg",
+     "16": "torn_sweater_4d045910b0.svg",
+     "17": "torn_sweater_adc28e8d74.svg",
+     "18": "torn_sweater_6407ffbd86.svg",
+     "19": "torn_sweater_73f0538da6.svg",
+     "20": "torn_sweater_a3db64cace.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_17",
+   "label": "Torn 17",
+   "based_on": "kk:SweaterLength/16",
+   "slots": {
+    "chara/dou/VestOnePiece/Skirt/skirt0": {
+     "1": "torn_sweater_4c1508060d.svg",
+     "2": "torn_sweater_cdf7a0fc9d.svg",
+     "3": "torn_sweater_02d61fb116.svg",
+     "4": "torn_sweater_0fa462dd2a.svg",
+     "5": "torn_sweater_a3693d1e2e.svg",
+     "6": "torn_sweater_5c579b3e3a.svg",
+     "7": "torn_sweater_d86342fc3a.svg",
+     "8": "torn_sweater_4bbd458ac1.svg",
+     "9": "torn_sweater_0be51f4838.svg",
+     "10": "torn_sweater_fca586edd1.svg",
+     "11": "torn_sweater_e2ea36a023.svg",
+     "12": "torn_sweater_c38db3d572.svg",
+     "13": "torn_sweater_4fdd95948c.svg",
+     "14": "torn_sweater_89ba271184.svg",
+     "15": "torn_sweater_e6e372b099.svg",
+     "16": "torn_sweater_7502bb6d93.svg",
+     "17": "torn_sweater_4b8f0523c7.svg",
+     "18": "torn_sweater_146c1ed440.svg",
+     "19": "torn_sweater_b8336772f3.svg",
+     "20": "torn_sweater_f619d55643.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    },
+    "chara/dou/VestOnePiece/Skirt/skirt1": {
+     "1": "torn_sweater_4c1508060d.svg",
+     "2": "torn_sweater_cdf7a0fc9d.svg",
+     "3": "torn_sweater_02d61fb116.svg",
+     "4": "torn_sweater_0fa462dd2a.svg",
+     "5": "torn_sweater_a3693d1e2e.svg",
+     "6": "torn_sweater_5c579b3e3a.svg",
+     "7": "torn_sweater_d86342fc3a.svg",
+     "8": "torn_sweater_4bbd458ac1.svg",
+     "9": "torn_sweater_0be51f4838.svg",
+     "10": "torn_sweater_fca586edd1.svg",
+     "11": "torn_sweater_e2ea36a023.svg",
+     "12": "torn_sweater_c38db3d572.svg",
+     "13": "torn_sweater_4fdd95948c.svg",
+     "14": "torn_sweater_89ba271184.svg",
+     "15": "torn_sweater_e6e372b099.svg",
+     "16": "torn_sweater_7502bb6d93.svg",
+     "17": "torn_sweater_4b8f0523c7.svg",
+     "18": "torn_sweater_146c1ed440.svg",
+     "19": "torn_sweater_b8336772f3.svg",
+     "20": "torn_sweater_f619d55643.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_18",
+   "label": "Torn 18",
+   "based_on": "kk:SweaterLength/17",
+   "slots": {
+    "chara/dou/VestOnePiece/Skirt/skirt0": {
+     "1": "torn_sweater_9bab5425ce.svg",
+     "2": "torn_sweater_f3a2fde8a1.svg",
+     "3": "torn_sweater_0d758fde47.svg",
+     "4": "torn_sweater_228ba16931.svg",
+     "5": "torn_sweater_1effbe85d2.svg",
+     "6": "torn_sweater_2d35567aaa.svg",
+     "7": "torn_sweater_9e4d6fcd04.svg",
+     "8": "torn_sweater_3bc93eebb5.svg",
+     "9": "torn_sweater_7413fe393b.svg",
+     "10": "torn_sweater_953cfa1ecf.svg",
+     "11": "torn_sweater_98d270a143.svg",
+     "12": "torn_sweater_af226f9c3f.svg",
+     "13": "torn_sweater_c353398604.svg",
+     "14": "torn_sweater_64aec23e10.svg",
+     "15": "torn_sweater_11189be7b7.svg",
+     "16": "torn_sweater_bfd86519db.svg",
+     "17": "torn_sweater_038601f3ed.svg",
+     "18": "torn_sweater_3187aa51a0.svg",
+     "19": "torn_sweater_e6f6688eae.svg",
+     "20": "torn_sweater_75e2730d8d.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    },
+    "chara/dou/VestOnePiece/Skirt/skirt1": {
+     "1": "torn_sweater_9bab5425ce.svg",
+     "2": "torn_sweater_f3a2fde8a1.svg",
+     "3": "torn_sweater_0d758fde47.svg",
+     "4": "torn_sweater_228ba16931.svg",
+     "5": "torn_sweater_1effbe85d2.svg",
+     "6": "torn_sweater_2d35567aaa.svg",
+     "7": "torn_sweater_9e4d6fcd04.svg",
+     "8": "torn_sweater_3bc93eebb5.svg",
+     "9": "torn_sweater_7413fe393b.svg",
+     "10": "torn_sweater_953cfa1ecf.svg",
+     "11": "torn_sweater_98d270a143.svg",
+     "12": "torn_sweater_af226f9c3f.svg",
+     "13": "torn_sweater_c353398604.svg",
+     "14": "torn_sweater_64aec23e10.svg",
+     "15": "torn_sweater_11189be7b7.svg",
+     "16": "torn_sweater_bfd86519db.svg",
+     "17": "torn_sweater_038601f3ed.svg",
+     "18": "torn_sweater_3187aa51a0.svg",
+     "19": "torn_sweater_e6f6688eae.svg",
+     "20": "torn_sweater_75e2730d8d.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_19",
+   "label": "Torn 19",
+   "based_on": "kk:SweaterLength/18",
+   "slots": {
+    "chara/dou/VestOnePiece/Skirt/skirt0": {
+     "1": "torn_sweater_975edafcfd.svg",
+     "2": "torn_sweater_dd58dfc57e.svg",
+     "3": "torn_sweater_a42ab71047.svg",
+     "4": "torn_sweater_cf29edc560.svg",
+     "5": "torn_sweater_2cc90e8b3b.svg",
+     "6": "torn_sweater_e15e6ca4dc.svg",
+     "7": "torn_sweater_b68cd78bac.svg",
+     "8": "torn_sweater_800d683d8a.svg",
+     "9": "torn_sweater_3201b102c0.svg",
+     "10": "torn_sweater_a1602ccd55.svg",
+     "11": "torn_sweater_48aa9c31af.svg",
+     "12": "torn_sweater_be10791ee2.svg",
+     "13": "torn_sweater_b7ea5fc626.svg",
+     "14": "torn_sweater_c65c40aede.svg",
+     "15": "torn_sweater_0bc600b228.svg",
+     "16": "torn_sweater_ac3aa98966.svg",
+     "17": "torn_sweater_2cb14adc57.svg",
+     "18": "torn_sweater_c58175e2fb.svg",
+     "19": "torn_sweater_8cdc0dba76.svg",
+     "20": "torn_sweater_9f2e93d5fb.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    },
+    "chara/dou/VestOnePiece/Skirt/skirt1": {
+     "1": "torn_sweater_975edafcfd.svg",
+     "2": "torn_sweater_dd58dfc57e.svg",
+     "3": "torn_sweater_a42ab71047.svg",
+     "4": "torn_sweater_cf29edc560.svg",
+     "5": "torn_sweater_2cc90e8b3b.svg",
+     "6": "torn_sweater_e15e6ca4dc.svg",
+     "7": "torn_sweater_b68cd78bac.svg",
+     "8": "torn_sweater_800d683d8a.svg",
+     "9": "torn_sweater_3201b102c0.svg",
+     "10": "torn_sweater_a1602ccd55.svg",
+     "11": "torn_sweater_48aa9c31af.svg",
+     "12": "torn_sweater_be10791ee2.svg",
+     "13": "torn_sweater_b7ea5fc626.svg",
+     "14": "torn_sweater_c65c40aede.svg",
+     "15": "torn_sweater_0bc600b228.svg",
+     "16": "torn_sweater_ac3aa98966.svg",
+     "17": "torn_sweater_2cb14adc57.svg",
+     "18": "torn_sweater_c58175e2fb.svg",
+     "19": "torn_sweater_8cdc0dba76.svg",
+     "20": "torn_sweater_9f2e93d5fb.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_20",
+   "label": "Torn 20",
+   "based_on": "kk:SweaterLength/19",
+   "slots": {
+    "chara/dou/VestOnePiece/Skirt/skirt0": {
+     "1": "torn_sweater_af189347df.svg",
+     "2": "torn_sweater_09d92046f9.svg",
+     "3": "torn_sweater_38766f434d.svg",
+     "4": "torn_sweater_f97af68246.svg",
+     "5": "torn_sweater_ffd1b959d5.svg",
+     "6": "torn_sweater_56ea819f93.svg",
+     "7": "torn_sweater_82085b8f54.svg",
+     "8": "torn_sweater_88e8f4fb10.svg",
+     "9": "torn_sweater_7e81b50d31.svg",
+     "10": "torn_sweater_0354b9a0c7.svg",
+     "11": "torn_sweater_d648e03636.svg",
+     "12": "torn_sweater_8e50a9d3a3.svg",
+     "13": "torn_sweater_db3302beac.svg",
+     "14": "torn_sweater_38cd5d7206.svg",
+     "15": "torn_sweater_ebc1f08397.svg",
+     "16": "torn_sweater_1676645947.svg",
+     "17": "torn_sweater_40029abaed.svg",
+     "18": "torn_sweater_6179aa1c73.svg",
+     "19": "torn_sweater_805c6a5885.svg",
+     "20": "torn_sweater_4456a9be2f.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    },
+    "chara/dou/VestOnePiece/Skirt/skirt1": {
+     "1": "torn_sweater_af189347df.svg",
+     "2": "torn_sweater_09d92046f9.svg",
+     "3": "torn_sweater_38766f434d.svg",
+     "4": "torn_sweater_f97af68246.svg",
+     "5": "torn_sweater_ffd1b959d5.svg",
+     "6": "torn_sweater_56ea819f93.svg",
+     "7": "torn_sweater_82085b8f54.svg",
+     "8": "torn_sweater_88e8f4fb10.svg",
+     "9": "torn_sweater_7e81b50d31.svg",
+     "10": "torn_sweater_0354b9a0c7.svg",
+     "11": "torn_sweater_d648e03636.svg",
+     "12": "torn_sweater_8e50a9d3a3.svg",
+     "13": "torn_sweater_db3302beac.svg",
+     "14": "torn_sweater_38cd5d7206.svg",
+     "15": "torn_sweater_ebc1f08397.svg",
+     "16": "torn_sweater_1676645947.svg",
+     "17": "torn_sweater_40029abaed.svg",
+     "18": "torn_sweater_6179aa1c73.svg",
+     "19": "torn_sweater_805c6a5885.svg",
+     "20": "torn_sweater_4456a9be2f.svg",
+     "21": "torn_sweater_e7134d2a1d.svg",
+     "22": "torn_sweater_93172db2dd.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_36",
+   "label": "Torn 36",
+   "based_on": "kk:SweaterLength/35",
+   "slots": {
+    "chara/dou/VestOnePiece/Skirt/skirt0": {
+     "1": "torn_sweater_c5bbf66bef.svg",
+     "2": "torn_sweater_c5bbf66bef.svg",
+     "3": "torn_sweater_c5bbf66bef.svg",
+     "4": "torn_sweater_c5bbf66bef.svg",
+     "5": "torn_sweater_c5bbf66bef.svg",
+     "6": "torn_sweater_c5bbf66bef.svg",
+     "7": "torn_sweater_c5bbf66bef.svg",
+     "8": "torn_sweater_1023fd8578.svg",
+     "9": "torn_sweater_1023fd8578.svg",
+     "10": "torn_sweater_04306ee15e.svg",
+     "11": "torn_sweater_139f3a49ad.svg",
+     "12": "torn_sweater_139f3a49ad.svg",
+     "13": "torn_sweater_139f3a49ad.svg",
+     "14": "torn_sweater_139f3a49ad.svg",
+     "15": "torn_sweater_139f3a49ad.svg",
+     "16": "torn_sweater_139f3a49ad.svg",
+     "17": "torn_sweater_139f3a49ad.svg",
+     "18": "torn_sweater_4f27eb0653.svg",
+     "19": "torn_sweater_4f27eb0653.svg",
+     "20": "torn_sweater_3c3d158684.svg",
+     "21": "torn_sweater_8e5d21bcfa.svg",
+     "22": "torn_sweater_3bc815c764.svg"
+    },
+    "chara/dou/VestOnePiece/Skirt/skirt1": {
+     "1": "torn_sweater_c5bbf66bef.svg",
+     "2": "torn_sweater_c5bbf66bef.svg",
+     "3": "torn_sweater_c5bbf66bef.svg",
+     "4": "torn_sweater_c5bbf66bef.svg",
+     "5": "torn_sweater_c5bbf66bef.svg",
+     "6": "torn_sweater_c5bbf66bef.svg",
+     "7": "torn_sweater_c5bbf66bef.svg",
+     "8": "torn_sweater_1023fd8578.svg",
+     "9": "torn_sweater_1023fd8578.svg",
+     "10": "torn_sweater_04306ee15e.svg",
+     "11": "torn_sweater_139f3a49ad.svg",
+     "12": "torn_sweater_139f3a49ad.svg",
+     "13": "torn_sweater_139f3a49ad.svg",
+     "14": "torn_sweater_139f3a49ad.svg",
+     "15": "torn_sweater_139f3a49ad.svg",
+     "16": "torn_sweater_139f3a49ad.svg",
+     "17": "torn_sweater_139f3a49ad.svg",
+     "18": "torn_sweater_4f27eb0653.svg",
+     "19": "torn_sweater_4f27eb0653.svg",
+     "20": "torn_sweater_3c3d158684.svg",
+     "21": "torn_sweater_8e5d21bcfa.svg",
+     "22": "torn_sweater_3bc815c764.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_37",
+   "label": "Torn 37",
+   "based_on": "kk:SweaterLength/36",
+   "slots": {
+    "chara/dou/VestOnePiece/Skirt/skirt0": {
+     "1": "torn_sweater_41992eee11.svg",
+     "2": "torn_sweater_41992eee11.svg",
+     "3": "torn_sweater_41992eee11.svg",
+     "4": "torn_sweater_41992eee11.svg",
+     "5": "torn_sweater_6c51c797d1.svg",
+     "6": "torn_sweater_6c51c797d1.svg",
+     "7": "torn_sweater_6c51c797d1.svg",
+     "8": "torn_sweater_52fa0feab9.svg",
+     "9": "torn_sweater_52fa0feab9.svg",
+     "10": "torn_sweater_9535a3714e.svg",
+     "11": "torn_sweater_12b9280107.svg",
+     "12": "torn_sweater_12b9280107.svg",
+     "13": "torn_sweater_12b9280107.svg",
+     "14": "torn_sweater_12b9280107.svg",
+     "15": "torn_sweater_37b7f930ca.svg",
+     "16": "torn_sweater_37b7f930ca.svg",
+     "17": "torn_sweater_37b7f930ca.svg",
+     "18": "torn_sweater_6631bc2e54.svg",
+     "19": "torn_sweater_6631bc2e54.svg",
+     "20": "torn_sweater_fa220d92fd.svg",
+     "21": "torn_sweater_46706fc1dd.svg",
+     "22": "torn_sweater_16e8145f8e.svg"
+    },
+    "chara/dou/VestOnePiece/Skirt/skirt1": {
+     "1": "torn_sweater_41992eee11.svg",
+     "2": "torn_sweater_41992eee11.svg",
+     "3": "torn_sweater_41992eee11.svg",
+     "4": "torn_sweater_41992eee11.svg",
+     "5": "torn_sweater_6c51c797d1.svg",
+     "6": "torn_sweater_6c51c797d1.svg",
+     "7": "torn_sweater_6c51c797d1.svg",
+     "8": "torn_sweater_52fa0feab9.svg",
+     "9": "torn_sweater_52fa0feab9.svg",
+     "10": "torn_sweater_9535a3714e.svg",
+     "11": "torn_sweater_12b9280107.svg",
+     "12": "torn_sweater_12b9280107.svg",
+     "13": "torn_sweater_12b9280107.svg",
+     "14": "torn_sweater_12b9280107.svg",
+     "15": "torn_sweater_37b7f930ca.svg",
+     "16": "torn_sweater_37b7f930ca.svg",
+     "17": "torn_sweater_37b7f930ca.svg",
+     "18": "torn_sweater_6631bc2e54.svg",
+     "19": "torn_sweater_6631bc2e54.svg",
+     "20": "torn_sweater_fa220d92fd.svg",
+     "21": "torn_sweater_46706fc1dd.svg",
+     "22": "torn_sweater_16e8145f8e.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_38",
+   "label": "Torn 38",
+   "based_on": "kk:SweaterLength/37",
+   "slots": {
+    "chara/dou/VestOnePiece/Skirt/skirt0": {
+     "1": "torn_sweater_81377a6b9a.svg",
+     "2": "torn_sweater_81377a6b9a.svg",
+     "3": "torn_sweater_81377a6b9a.svg",
+     "4": "torn_sweater_81377a6b9a.svg",
+     "5": "torn_sweater_81377a6b9a.svg",
+     "6": "torn_sweater_96921d7066.svg",
+     "7": "torn_sweater_96921d7066.svg",
+     "8": "torn_sweater_0d1d82b29b.svg",
+     "9": "torn_sweater_0d1d82b29b.svg",
+     "10": "torn_sweater_1d533c5061.svg",
+     "11": "torn_sweater_67b1147101.svg",
+     "12": "torn_sweater_67b1147101.svg",
+     "13": "torn_sweater_67b1147101.svg",
+     "14": "torn_sweater_67b1147101.svg",
+     "15": "torn_sweater_67b1147101.svg",
+     "16": "torn_sweater_0a05baea1a.svg",
+     "17": "torn_sweater_0a05baea1a.svg",
+     "18": "torn_sweater_30f79fa241.svg",
+     "19": "torn_sweater_30f79fa241.svg",
+     "20": "torn_sweater_b63fbe4118.svg",
+     "21": "torn_sweater_feabbfea47.svg",
+     "22": "torn_sweater_88899e8440.svg"
+    },
+    "chara/dou/VestOnePiece/Skirt/skirt1": {
+     "1": "torn_sweater_81377a6b9a.svg",
+     "2": "torn_sweater_81377a6b9a.svg",
+     "3": "torn_sweater_81377a6b9a.svg",
+     "4": "torn_sweater_81377a6b9a.svg",
+     "5": "torn_sweater_81377a6b9a.svg",
+     "6": "torn_sweater_96921d7066.svg",
+     "7": "torn_sweater_96921d7066.svg",
+     "8": "torn_sweater_0d1d82b29b.svg",
+     "9": "torn_sweater_0d1d82b29b.svg",
+     "10": "torn_sweater_1d533c5061.svg",
+     "11": "torn_sweater_67b1147101.svg",
+     "12": "torn_sweater_67b1147101.svg",
+     "13": "torn_sweater_67b1147101.svg",
+     "14": "torn_sweater_67b1147101.svg",
+     "15": "torn_sweater_67b1147101.svg",
+     "16": "torn_sweater_0a05baea1a.svg",
+     "17": "torn_sweater_0a05baea1a.svg",
+     "18": "torn_sweater_30f79fa241.svg",
+     "19": "torn_sweater_30f79fa241.svg",
+     "20": "torn_sweater_b63fbe4118.svg",
+     "21": "torn_sweater_feabbfea47.svg",
+     "22": "torn_sweater_88899e8440.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_2",
+   "label": "Torn 2",
+   "based_on": "kk:UndershirtLength/1",
+   "slots": {
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_undershirt_01fdb09a7d.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:609": {
+     "1": "torn_undershirt_88fd0b3327.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:617": {
+     "1": "torn_undershirt_9b05413e86.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:625": {
+     "1": "torn_undershirt_ca1ecdded1.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:640": {
+     "1": "torn_undershirt_19cb4fbab7.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:646": {
+     "1": "torn_undershirt_ad4fe54ea9.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:658": {
+     "1": "torn_undershirt_c0afe1a376.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:691": {
+     "1": "torn_undershirt_1905c279b4.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:696": {
+     "1": "torn_undershirt_a5e2473398.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:713": {
+     "1": "torn_undershirt_cd91d69c84.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:760": {
+     "1": "torn_undershirt_9c7f6e237d.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:769": {
+     "1": "torn_undershirt_9a68b22fc2.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:785": {
+     "1": "torn_undershirt_7f54833115.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:789": {
+     "1": "torn_undershirt_0d47959016.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:805": {
+     "1": "torn_undershirt_386d1e08fc.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:809": {
+     "1": "torn_undershirt_343158a3e2.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:816": {
+     "1": "torn_undershirt_5754ac4d3b.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:825": {
+     "1": "torn_undershirt_eeb9dbd36d.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:837": {
+     "1": "torn_undershirt_cb0ce8ada8.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:846": {
+     "1": "torn_undershirt_d9d46d69f8.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:883": {
+     "1": "torn_undershirt_2b6721816a.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:889": {
+     "1": "torn_undershirt_d1d847f475.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:890": {
+     "1": "torn_undershirt_5faf73dd59.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_undershirt_6ff4434ece.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_4",
+   "label": "Torn 4",
+   "based_on": "kk:UndershirtLength/3",
+   "slots": {
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_undershirt_1aa24863a9.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:611": {
+     "1": "torn_undershirt_88fd0b3327.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:619": {
+     "1": "torn_undershirt_9b05413e86.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:629": {
+     "1": "torn_undershirt_ca1ecdded1.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:642": {
+     "1": "torn_undershirt_19cb4fbab7.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:650": {
+     "1": "torn_undershirt_ad4fe54ea9.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:662": {
+     "1": "torn_undershirt_c0afe1a376.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:699": {
+     "1": "torn_undershirt_bea605b237.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:701": {
+     "1": "torn_undershirt_3ae1b80ab4.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:703": {
+     "1": "torn_undershirt_6217145a08.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:718": {
+     "1": "torn_undershirt_1a988bb31a.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:771": {
+     "1": "torn_undershirt_1698bf4dbd.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:772": {
+     "1": "torn_undershirt_8c1b81ad06.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:773": {
+     "1": "torn_undershirt_cd1fe28bb0.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:794": {
+     "1": "torn_undershirt_7f54833115.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:795": {
+     "1": "torn_undershirt_0d47959016.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:811": {
+     "1": "torn_undershirt_386d1e08fc.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:812": {
+     "1": "torn_undershirt_343158a3e2.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:820": {
+     "1": "torn_undershirt_6f512be7b0.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:829": {
+     "1": "torn_undershirt_eeb9dbd36d.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:841": {
+     "1": "torn_undershirt_cb0ce8ada8.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:848": {
+     "1": "torn_undershirt_ee8f41764f.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:892": {
+     "1": "torn_undershirt_5aafe31928.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:897": {
+     "1": "torn_undershirt_6fcd25c507.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:898": {
+     "1": "torn_undershirt_a9235bfab7.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_undershirt_6ff4434ece.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_34",
+   "label": "Torn 34",
+   "based_on": "kk:UndershirtLength/33",
+   "slots": {
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_undershirt_01fdb09a7d.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:609": {
+     "1": "torn_undershirt_88fd0b3327.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:617": {
+     "1": "torn_undershirt_9b05413e86.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:625": {
+     "1": "torn_undershirt_ca1ecdded1.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:636": {
+     "1": "torn_undershirt_19cb4fbab7.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:646": {
+     "1": "torn_undershirt_ad4fe54ea9.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:658": {
+     "1": "torn_undershirt_c0afe1a376.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:674": {
+     "1": "torn_undershirt_a0ff6566b7.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:679": {
+     "1": "torn_undershirt_4bc053b4db.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:684": {
+     "1": "torn_undershirt_1e66f4b266.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:713": {
+     "1": "torn_undershirt_cd91d69c84.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:733": {
+     "1": "torn_undershirt_2c77d980e5.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:745": {
+     "1": "torn_undershirt_0f770de17b.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:753": {
+     "1": "torn_undershirt_c5a80c7cce.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:785": {
+     "1": "torn_undershirt_7f54833115.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:789": {
+     "1": "torn_undershirt_0d47959016.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:805": {
+     "1": "torn_undershirt_386d1e08fc.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:809": {
+     "1": "torn_undershirt_343158a3e2.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:816": {
+     "1": "torn_undershirt_5754ac4d3b.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:825": {
+     "1": "torn_undershirt_eeb9dbd36d.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:837": {
+     "1": "torn_undershirt_cb0ce8ada8.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:846": {
+     "1": "torn_undershirt_d9d46d69f8.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:860": {
+     "1": "torn_undershirt_c3e12c38ad.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:867": {
+     "1": "torn_undershirt_7625143531.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:868": {
+     "1": "torn_undershirt_2b800ff143.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_undershirt_6ff4434ece.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_35",
+   "label": "Torn 35",
+   "based_on": "kk:UndershirtLength/34",
+   "slots": {
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu": {
+     "1": "torn_undershirt_01fdb09a7d.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:609": {
+     "1": "torn_undershirt_88fd0b3327.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:617": {
+     "1": "torn_undershirt_9b05413e86.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:625": {
+     "1": "torn_undershirt_ca1ecdded1.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:636": {
+     "1": "torn_undershirt_19cb4fbab7.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:646": {
+     "1": "torn_undershirt_ad4fe54ea9.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:658": {
+     "1": "torn_undershirt_c0afe1a376.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:674": {
+     "1": "torn_undershirt_a0ff6566b7.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:679": {
+     "1": "torn_undershirt_4bc053b4db.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:684": {
+     "1": "torn_undershirt_1e66f4b266.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:713": {
+     "1": "torn_undershirt_cd91d69c84.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:733": {
+     "1": "torn_undershirt_2c77d980e5.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:745": {
+     "1": "torn_undershirt_0f770de17b.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:753": {
+     "1": "torn_undershirt_c5a80c7cce.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:785": {
+     "1": "torn_undershirt_7f54833115.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:789": {
+     "1": "torn_undershirt_0d47959016.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:805": {
+     "1": "torn_undershirt_386d1e08fc.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:809": {
+     "1": "torn_undershirt_343158a3e2.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:816": {
+     "1": "torn_undershirt_5754ac4d3b.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:825": {
+     "1": "torn_undershirt_eeb9dbd36d.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:837": {
+     "1": "torn_undershirt_cb0ce8ada8.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:846": {
+     "1": "torn_undershirt_d9d46d69f8.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:875": {
+     "1": "torn_undershirt_6cb2e039eb.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:876": {
+     "1": "torn_undershirt_547e739880.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:877": {
+     "1": "torn_undershirt_2b800ff143.svg"
+    },
+    "chara/dou/TsyatuDou/ysyatu/ysyatu/ysyatu@bodyDress11:873": {
+     "1": "torn_undershirt_6ff4434ece.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_16",
+   "label": "Torn 16",
+   "based_on": "kk:UndershirtLength/15",
+   "slots": {
+    "chara/dou/TsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_undershirt_6edb642bef.svg",
+     "2": "torn_undershirt_2bf808009f.svg",
+     "3": "torn_undershirt_25c2a42c1b.svg",
+     "4": "torn_undershirt_8efeffbfa2.svg",
+     "5": "torn_undershirt_f40f553dbb.svg",
+     "6": "torn_undershirt_68f79fbb2b.svg",
+     "7": "torn_undershirt_ca9001b3be.svg",
+     "8": "torn_undershirt_6780e89bed.svg",
+     "9": "torn_undershirt_3d4218d696.svg",
+     "10": "torn_undershirt_e7f08b8678.svg",
+     "11": "torn_undershirt_28fc8442e1.svg",
+     "12": "torn_undershirt_0e0ddfdc3a.svg",
+     "13": "torn_undershirt_c98ea28926.svg",
+     "14": "torn_undershirt_2163af7530.svg",
+     "15": "torn_undershirt_c08b9f1872.svg",
+     "16": "torn_undershirt_9bf41d256a.svg",
+     "17": "torn_undershirt_0b76239f6d.svg",
+     "18": "torn_undershirt_4f9c181029.svg",
+     "19": "torn_undershirt_81c6eecab7.svg",
+     "20": "torn_undershirt_85d55284c9.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    },
+    "chara/dou/TsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_undershirt_6edb642bef.svg",
+     "2": "torn_undershirt_2bf808009f.svg",
+     "3": "torn_undershirt_25c2a42c1b.svg",
+     "4": "torn_undershirt_8efeffbfa2.svg",
+     "5": "torn_undershirt_f40f553dbb.svg",
+     "6": "torn_undershirt_68f79fbb2b.svg",
+     "7": "torn_undershirt_ca9001b3be.svg",
+     "8": "torn_undershirt_6780e89bed.svg",
+     "9": "torn_undershirt_3d4218d696.svg",
+     "10": "torn_undershirt_e7f08b8678.svg",
+     "11": "torn_undershirt_28fc8442e1.svg",
+     "12": "torn_undershirt_0e0ddfdc3a.svg",
+     "13": "torn_undershirt_c98ea28926.svg",
+     "14": "torn_undershirt_2163af7530.svg",
+     "15": "torn_undershirt_c08b9f1872.svg",
+     "16": "torn_undershirt_9bf41d256a.svg",
+     "17": "torn_undershirt_0b76239f6d.svg",
+     "18": "torn_undershirt_4f9c181029.svg",
+     "19": "torn_undershirt_81c6eecab7.svg",
+     "20": "torn_undershirt_85d55284c9.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_17",
+   "label": "Torn 17",
+   "based_on": "kk:UndershirtLength/16",
+   "slots": {
+    "chara/dou/TsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_undershirt_8b9dd64650.svg",
+     "2": "torn_undershirt_80b44e9560.svg",
+     "3": "torn_undershirt_68b8249524.svg",
+     "4": "torn_undershirt_821bb71de1.svg",
+     "5": "torn_undershirt_55d3f1dbbc.svg",
+     "6": "torn_undershirt_5ec99ea18a.svg",
+     "7": "torn_undershirt_08be79d35e.svg",
+     "8": "torn_undershirt_53da32a8d2.svg",
+     "9": "torn_undershirt_c3ac9fdbdf.svg",
+     "10": "torn_undershirt_5daf65c7bc.svg",
+     "11": "torn_undershirt_98ff1f33c4.svg",
+     "12": "torn_undershirt_ccc7242ee0.svg",
+     "13": "torn_undershirt_9e362752e5.svg",
+     "14": "torn_undershirt_d47bc3c295.svg",
+     "15": "torn_undershirt_a305566ace.svg",
+     "16": "torn_undershirt_c9c7f56960.svg",
+     "17": "torn_undershirt_79a8e72961.svg",
+     "18": "torn_undershirt_6ac1d2643a.svg",
+     "19": "torn_undershirt_a3e99b3698.svg",
+     "20": "torn_undershirt_52ea30f0e8.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    },
+    "chara/dou/TsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_undershirt_8b9dd64650.svg",
+     "2": "torn_undershirt_80b44e9560.svg",
+     "3": "torn_undershirt_68b8249524.svg",
+     "4": "torn_undershirt_821bb71de1.svg",
+     "5": "torn_undershirt_55d3f1dbbc.svg",
+     "6": "torn_undershirt_5ec99ea18a.svg",
+     "7": "torn_undershirt_08be79d35e.svg",
+     "8": "torn_undershirt_53da32a8d2.svg",
+     "9": "torn_undershirt_c3ac9fdbdf.svg",
+     "10": "torn_undershirt_5daf65c7bc.svg",
+     "11": "torn_undershirt_98ff1f33c4.svg",
+     "12": "torn_undershirt_ccc7242ee0.svg",
+     "13": "torn_undershirt_9e362752e5.svg",
+     "14": "torn_undershirt_d47bc3c295.svg",
+     "15": "torn_undershirt_a305566ace.svg",
+     "16": "torn_undershirt_c9c7f56960.svg",
+     "17": "torn_undershirt_79a8e72961.svg",
+     "18": "torn_undershirt_6ac1d2643a.svg",
+     "19": "torn_undershirt_a3e99b3698.svg",
+     "20": "torn_undershirt_52ea30f0e8.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_18",
+   "label": "Torn 18",
+   "based_on": "kk:UndershirtLength/17",
+   "slots": {
+    "chara/dou/TsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_undershirt_137e0d8463.svg",
+     "2": "torn_undershirt_3de338f139.svg",
+     "3": "torn_undershirt_cb948f4849.svg",
+     "4": "torn_undershirt_5087a0bcf8.svg",
+     "5": "torn_undershirt_756710e6f3.svg",
+     "6": "torn_undershirt_f5b6b01bb8.svg",
+     "7": "torn_undershirt_ff6bab90e0.svg",
+     "8": "torn_undershirt_450e0766b7.svg",
+     "9": "torn_undershirt_70131696a6.svg",
+     "10": "torn_undershirt_1111200403.svg",
+     "11": "torn_undershirt_39026bad68.svg",
+     "12": "torn_undershirt_7dc1c9fb83.svg",
+     "13": "torn_undershirt_81228c5c14.svg",
+     "14": "torn_undershirt_cc06ae1f00.svg",
+     "15": "torn_undershirt_a705aa751c.svg",
+     "16": "torn_undershirt_159365d1ab.svg",
+     "17": "torn_undershirt_40c6a491d2.svg",
+     "18": "torn_undershirt_9382c34074.svg",
+     "19": "torn_undershirt_df3bf41a98.svg",
+     "20": "torn_undershirt_4fe0406812.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    },
+    "chara/dou/TsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_undershirt_137e0d8463.svg",
+     "2": "torn_undershirt_3de338f139.svg",
+     "3": "torn_undershirt_cb948f4849.svg",
+     "4": "torn_undershirt_5087a0bcf8.svg",
+     "5": "torn_undershirt_756710e6f3.svg",
+     "6": "torn_undershirt_f5b6b01bb8.svg",
+     "7": "torn_undershirt_ff6bab90e0.svg",
+     "8": "torn_undershirt_450e0766b7.svg",
+     "9": "torn_undershirt_70131696a6.svg",
+     "10": "torn_undershirt_1111200403.svg",
+     "11": "torn_undershirt_39026bad68.svg",
+     "12": "torn_undershirt_7dc1c9fb83.svg",
+     "13": "torn_undershirt_81228c5c14.svg",
+     "14": "torn_undershirt_cc06ae1f00.svg",
+     "15": "torn_undershirt_a705aa751c.svg",
+     "16": "torn_undershirt_159365d1ab.svg",
+     "17": "torn_undershirt_40c6a491d2.svg",
+     "18": "torn_undershirt_9382c34074.svg",
+     "19": "torn_undershirt_df3bf41a98.svg",
+     "20": "torn_undershirt_4fe0406812.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_19",
+   "label": "Torn 19",
+   "based_on": "kk:UndershirtLength/18",
+   "slots": {
+    "chara/dou/TsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_undershirt_5b7f122cfe.svg",
+     "2": "torn_undershirt_f44d5d15f7.svg",
+     "3": "torn_undershirt_4c9ff212f1.svg",
+     "4": "torn_undershirt_af37028c3e.svg",
+     "5": "torn_undershirt_94bc1a2929.svg",
+     "6": "torn_undershirt_eb3693edfe.svg",
+     "7": "torn_undershirt_5bd78f462b.svg",
+     "8": "torn_undershirt_85b6a73bd2.svg",
+     "9": "torn_undershirt_5f03251b9e.svg",
+     "10": "torn_undershirt_646b78b4f5.svg",
+     "11": "torn_undershirt_00d59ca510.svg",
+     "12": "torn_undershirt_2ca00f06f9.svg",
+     "13": "torn_undershirt_54188e4f41.svg",
+     "14": "torn_undershirt_939f20aec1.svg",
+     "15": "torn_undershirt_d9a7b2a0e6.svg",
+     "16": "torn_undershirt_62c96e5b3b.svg",
+     "17": "torn_undershirt_6d561c8076.svg",
+     "18": "torn_undershirt_c9704c5c13.svg",
+     "19": "torn_undershirt_e3121ef100.svg",
+     "20": "torn_undershirt_3b0871080e.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    },
+    "chara/dou/TsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_undershirt_5b7f122cfe.svg",
+     "2": "torn_undershirt_f44d5d15f7.svg",
+     "3": "torn_undershirt_4c9ff212f1.svg",
+     "4": "torn_undershirt_af37028c3e.svg",
+     "5": "torn_undershirt_94bc1a2929.svg",
+     "6": "torn_undershirt_eb3693edfe.svg",
+     "7": "torn_undershirt_5bd78f462b.svg",
+     "8": "torn_undershirt_85b6a73bd2.svg",
+     "9": "torn_undershirt_5f03251b9e.svg",
+     "10": "torn_undershirt_646b78b4f5.svg",
+     "11": "torn_undershirt_00d59ca510.svg",
+     "12": "torn_undershirt_2ca00f06f9.svg",
+     "13": "torn_undershirt_54188e4f41.svg",
+     "14": "torn_undershirt_939f20aec1.svg",
+     "15": "torn_undershirt_d9a7b2a0e6.svg",
+     "16": "torn_undershirt_62c96e5b3b.svg",
+     "17": "torn_undershirt_6d561c8076.svg",
+     "18": "torn_undershirt_c9704c5c13.svg",
+     "19": "torn_undershirt_e3121ef100.svg",
+     "20": "torn_undershirt_3b0871080e.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_20",
+   "label": "Torn 20",
+   "based_on": "kk:UndershirtLength/19",
+   "slots": {
+    "chara/dou/TsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_undershirt_b20ebcddf4.svg",
+     "2": "torn_undershirt_a7f45c06da.svg",
+     "3": "torn_undershirt_1445c45a80.svg",
+     "4": "torn_undershirt_638db78f90.svg",
+     "5": "torn_undershirt_fff625910f.svg",
+     "6": "torn_undershirt_e33768cf90.svg",
+     "7": "torn_undershirt_6423e2dc35.svg",
+     "8": "torn_undershirt_289ae9bc13.svg",
+     "9": "torn_undershirt_3e43383b1e.svg",
+     "10": "torn_undershirt_53c8ddb61c.svg",
+     "11": "torn_undershirt_057b2ade4e.svg",
+     "12": "torn_undershirt_3112a6df3e.svg",
+     "13": "torn_undershirt_89c897fc02.svg",
+     "14": "torn_undershirt_85ff675041.svg",
+     "15": "torn_undershirt_60187546e4.svg",
+     "16": "torn_undershirt_ecfbaefef5.svg",
+     "17": "torn_undershirt_0c522f70ac.svg",
+     "18": "torn_undershirt_06f6d27436.svg",
+     "19": "torn_undershirt_dfee29d118.svg",
+     "20": "torn_undershirt_93aa6ec3a6.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    },
+    "chara/dou/TsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_undershirt_b20ebcddf4.svg",
+     "2": "torn_undershirt_a7f45c06da.svg",
+     "3": "torn_undershirt_1445c45a80.svg",
+     "4": "torn_undershirt_638db78f90.svg",
+     "5": "torn_undershirt_fff625910f.svg",
+     "6": "torn_undershirt_e33768cf90.svg",
+     "7": "torn_undershirt_6423e2dc35.svg",
+     "8": "torn_undershirt_289ae9bc13.svg",
+     "9": "torn_undershirt_3e43383b1e.svg",
+     "10": "torn_undershirt_53c8ddb61c.svg",
+     "11": "torn_undershirt_057b2ade4e.svg",
+     "12": "torn_undershirt_3112a6df3e.svg",
+     "13": "torn_undershirt_89c897fc02.svg",
+     "14": "torn_undershirt_85ff675041.svg",
+     "15": "torn_undershirt_60187546e4.svg",
+     "16": "torn_undershirt_ecfbaefef5.svg",
+     "17": "torn_undershirt_0c522f70ac.svg",
+     "18": "torn_undershirt_06f6d27436.svg",
+     "19": "torn_undershirt_dfee29d118.svg",
+     "20": "torn_undershirt_93aa6ec3a6.svg",
+     "21": "torn_undershirt_422d47aaea.svg",
+     "22": "torn_undershirt_d7ddaaf506.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_36",
+   "label": "Torn 36",
+   "based_on": "kk:UndershirtLength/35",
+   "slots": {
+    "chara/dou/TsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_undershirt_7ab03030d7.svg",
+     "2": "torn_undershirt_7ab03030d7.svg",
+     "3": "torn_undershirt_7ab03030d7.svg",
+     "4": "torn_undershirt_7ab03030d7.svg",
+     "5": "torn_undershirt_7ab03030d7.svg",
+     "6": "torn_undershirt_7ab03030d7.svg",
+     "7": "torn_undershirt_7ab03030d7.svg",
+     "8": "torn_undershirt_57de027b9a.svg",
+     "9": "torn_undershirt_57de027b9a.svg",
+     "10": "torn_undershirt_c37ef56bca.svg",
+     "11": "torn_undershirt_30f1846926.svg",
+     "12": "torn_undershirt_30f1846926.svg",
+     "13": "torn_undershirt_30f1846926.svg",
+     "14": "torn_undershirt_30f1846926.svg",
+     "15": "torn_undershirt_30f1846926.svg",
+     "16": "torn_undershirt_30f1846926.svg",
+     "17": "torn_undershirt_30f1846926.svg",
+     "18": "torn_undershirt_183b373ab1.svg",
+     "19": "torn_undershirt_183b373ab1.svg",
+     "20": "torn_undershirt_096b4c6aae.svg",
+     "21": "torn_undershirt_f7c27338a4.svg",
+     "22": "torn_undershirt_6bfc7a8e0b.svg"
+    },
+    "chara/dou/TsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_undershirt_7ab03030d7.svg",
+     "2": "torn_undershirt_7ab03030d7.svg",
+     "3": "torn_undershirt_7ab03030d7.svg",
+     "4": "torn_undershirt_7ab03030d7.svg",
+     "5": "torn_undershirt_7ab03030d7.svg",
+     "6": "torn_undershirt_7ab03030d7.svg",
+     "7": "torn_undershirt_7ab03030d7.svg",
+     "8": "torn_undershirt_57de027b9a.svg",
+     "9": "torn_undershirt_57de027b9a.svg",
+     "10": "torn_undershirt_c37ef56bca.svg",
+     "11": "torn_undershirt_30f1846926.svg",
+     "12": "torn_undershirt_30f1846926.svg",
+     "13": "torn_undershirt_30f1846926.svg",
+     "14": "torn_undershirt_30f1846926.svg",
+     "15": "torn_undershirt_30f1846926.svg",
+     "16": "torn_undershirt_30f1846926.svg",
+     "17": "torn_undershirt_30f1846926.svg",
+     "18": "torn_undershirt_183b373ab1.svg",
+     "19": "torn_undershirt_183b373ab1.svg",
+     "20": "torn_undershirt_096b4c6aae.svg",
+     "21": "torn_undershirt_f7c27338a4.svg",
+     "22": "torn_undershirt_6bfc7a8e0b.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_37",
+   "label": "Torn 37",
+   "based_on": "kk:UndershirtLength/36",
+   "slots": {
+    "chara/dou/TsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_undershirt_002caf4adc.svg",
+     "2": "torn_undershirt_002caf4adc.svg",
+     "3": "torn_undershirt_002caf4adc.svg",
+     "4": "torn_undershirt_002caf4adc.svg",
+     "5": "torn_undershirt_b56d41532c.svg",
+     "6": "torn_undershirt_b56d41532c.svg",
+     "7": "torn_undershirt_b56d41532c.svg",
+     "8": "torn_undershirt_7a2b4f70fb.svg",
+     "9": "torn_undershirt_7a2b4f70fb.svg",
+     "10": "torn_undershirt_f68168862f.svg",
+     "11": "torn_undershirt_0c75b4339c.svg",
+     "12": "torn_undershirt_0c75b4339c.svg",
+     "13": "torn_undershirt_0c75b4339c.svg",
+     "14": "torn_undershirt_0c75b4339c.svg",
+     "15": "torn_undershirt_768a6ca7f5.svg",
+     "16": "torn_undershirt_768a6ca7f5.svg",
+     "17": "torn_undershirt_768a6ca7f5.svg",
+     "18": "torn_undershirt_1054a228f6.svg",
+     "19": "torn_undershirt_1054a228f6.svg",
+     "20": "torn_undershirt_491fd91993.svg",
+     "21": "torn_undershirt_2d43dbb147.svg",
+     "22": "torn_undershirt_eccbbfcd0d.svg"
+    },
+    "chara/dou/TsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_undershirt_002caf4adc.svg",
+     "2": "torn_undershirt_002caf4adc.svg",
+     "3": "torn_undershirt_002caf4adc.svg",
+     "4": "torn_undershirt_002caf4adc.svg",
+     "5": "torn_undershirt_b56d41532c.svg",
+     "6": "torn_undershirt_b56d41532c.svg",
+     "7": "torn_undershirt_b56d41532c.svg",
+     "8": "torn_undershirt_7a2b4f70fb.svg",
+     "9": "torn_undershirt_7a2b4f70fb.svg",
+     "10": "torn_undershirt_f68168862f.svg",
+     "11": "torn_undershirt_0c75b4339c.svg",
+     "12": "torn_undershirt_0c75b4339c.svg",
+     "13": "torn_undershirt_0c75b4339c.svg",
+     "14": "torn_undershirt_0c75b4339c.svg",
+     "15": "torn_undershirt_768a6ca7f5.svg",
+     "16": "torn_undershirt_768a6ca7f5.svg",
+     "17": "torn_undershirt_768a6ca7f5.svg",
+     "18": "torn_undershirt_1054a228f6.svg",
+     "19": "torn_undershirt_1054a228f6.svg",
+     "20": "torn_undershirt_491fd91993.svg",
+     "21": "torn_undershirt_2d43dbb147.svg",
+     "22": "torn_undershirt_eccbbfcd0d.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_38",
+   "label": "Torn 38",
+   "based_on": "kk:UndershirtLength/37",
+   "slots": {
+    "chara/dou/TsyatuOnePiece/Skirt/skirt0": {
+     "1": "torn_undershirt_802bb4e1ed.svg",
+     "2": "torn_undershirt_802bb4e1ed.svg",
+     "3": "torn_undershirt_802bb4e1ed.svg",
+     "4": "torn_undershirt_802bb4e1ed.svg",
+     "5": "torn_undershirt_802bb4e1ed.svg",
+     "6": "torn_undershirt_eee3fd7a18.svg",
+     "7": "torn_undershirt_eee3fd7a18.svg",
+     "8": "torn_undershirt_bbcca6a57d.svg",
+     "9": "torn_undershirt_bbcca6a57d.svg",
+     "10": "torn_undershirt_441b60a171.svg",
+     "11": "torn_undershirt_4b562a4707.svg",
+     "12": "torn_undershirt_4b562a4707.svg",
+     "13": "torn_undershirt_4b562a4707.svg",
+     "14": "torn_undershirt_4b562a4707.svg",
+     "15": "torn_undershirt_4b562a4707.svg",
+     "16": "torn_undershirt_f92f995861.svg",
+     "17": "torn_undershirt_f92f995861.svg",
+     "18": "torn_undershirt_cd8c4cf319.svg",
+     "19": "torn_undershirt_cd8c4cf319.svg",
+     "20": "torn_undershirt_a429257e5d.svg",
+     "21": "torn_undershirt_8de3d6e9e9.svg",
+     "22": "torn_undershirt_67a12cd292.svg"
+    },
+    "chara/dou/TsyatuOnePiece/Skirt/skirt1": {
+     "1": "torn_undershirt_802bb4e1ed.svg",
+     "2": "torn_undershirt_802bb4e1ed.svg",
+     "3": "torn_undershirt_802bb4e1ed.svg",
+     "4": "torn_undershirt_802bb4e1ed.svg",
+     "5": "torn_undershirt_802bb4e1ed.svg",
+     "6": "torn_undershirt_eee3fd7a18.svg",
+     "7": "torn_undershirt_eee3fd7a18.svg",
+     "8": "torn_undershirt_bbcca6a57d.svg",
+     "9": "torn_undershirt_bbcca6a57d.svg",
+     "10": "torn_undershirt_441b60a171.svg",
+     "11": "torn_undershirt_4b562a4707.svg",
+     "12": "torn_undershirt_4b562a4707.svg",
+     "13": "torn_undershirt_4b562a4707.svg",
+     "14": "torn_undershirt_4b562a4707.svg",
+     "15": "torn_undershirt_4b562a4707.svg",
+     "16": "torn_undershirt_f92f995861.svg",
+     "17": "torn_undershirt_f92f995861.svg",
+     "18": "torn_undershirt_cd8c4cf319.svg",
+     "19": "torn_undershirt_cd8c4cf319.svg",
+     "20": "torn_undershirt_a429257e5d.svg",
+     "21": "torn_undershirt_8de3d6e9e9.svg",
+     "22": "torn_undershirt_67a12cd292.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_sleeve_r_6",
+   "label": "Torn 6",
+   "based_on": "kk:ShirtRightSleeve/5",
+   "pair": "torn_shirt_sleeve_l_6",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Ysyatu/Ysyatu": {
+     "1": "torn_sleeve_3cdf31449b.svg",
+     "2": "torn_sleeve_5cd9038b8a.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_sleeve_r_12",
+   "label": "Torn 12",
+   "based_on": "kk:ShirtRightSleeve/11",
+   "pair": "torn_shirt_sleeve_l_12",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Ysyatu/Ysyatu": {
+     "1": "torn_sleeve_9fba43dfa4.svg",
+     "2": "torn_sleeve_9fba43dfa4.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_sleeve_r_18",
+   "label": "Torn 18",
+   "based_on": "kk:ShirtRightSleeve/17",
+   "pair": "torn_shirt_sleeve_l_18",
+   "slots": {
+    "chara/handm0_0/hand/arm2/actual/arm2/Ysyatu": {
+     "5": "torn_sleeve_ba5bd557e7.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_sleeve_l_6",
+   "label": "Torn 6",
+   "based_on": "kk:ShirtLeftSleeve/5",
+   "pair": "torn_shirt_sleeve_r_6",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Ysyatu/Ysyatu": {
+     "1": "torn_sleeve_3cdf31449b.svg",
+     "2": "torn_sleeve_5cd9038b8a.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_sleeve_l_12",
+   "label": "Torn 12",
+   "based_on": "kk:ShirtLeftSleeve/11",
+   "pair": "torn_shirt_sleeve_r_12",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Ysyatu/Ysyatu": {
+     "1": "torn_sleeve_9fba43dfa4.svg",
+     "2": "torn_sleeve_9fba43dfa4.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_shirt_sleeve_l_18",
+   "label": "Torn 18",
+   "based_on": "kk:ShirtLeftSleeve/17",
+   "pair": "torn_shirt_sleeve_r_18",
+   "slots": {
+    "chara/handm0_1/hand/arm2/actual/arm2/Ysyatu": {
+     "5": "torn_sleeve_ba5bd557e7.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_sleeve_r_6",
+   "label": "Torn 6",
+   "based_on": "kk:SweaterRightSleeve/5",
+   "pair": "torn_sweater_sleeve_l_6",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Vest/Ysyatu": {
+     "1": "torn_sleeve_330a60c088.svg",
+     "2": "torn_sleeve_f4dd8bd26c.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_sleeve_r_12",
+   "label": "Torn 12",
+   "based_on": "kk:SweaterRightSleeve/11",
+   "pair": "torn_sweater_sleeve_l_12",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Vest/Ysyatu": {
+     "1": "torn_sleeve_7ea2309743.svg",
+     "2": "torn_sleeve_7ea2309743.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_sleeve_r_18",
+   "label": "Torn 18",
+   "based_on": "kk:SweaterRightSleeve/17",
+   "pair": "torn_sweater_sleeve_l_18",
+   "slots": {
+    "chara/handm0_0/hand/arm2/actual/arm2/Vest": {
+     "5": "torn_sleeve_3d3fbffaaf.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_sleeve_l_6",
+   "label": "Torn 6",
+   "based_on": "kk:SweaterLeftSleeve/5",
+   "pair": "torn_sweater_sleeve_r_6",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Vest/Ysyatu": {
+     "1": "torn_sleeve_330a60c088.svg",
+     "2": "torn_sleeve_f4dd8bd26c.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_sleeve_l_12",
+   "label": "Torn 12",
+   "based_on": "kk:SweaterLeftSleeve/11",
+   "pair": "torn_sweater_sleeve_r_12",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Vest/Ysyatu": {
+     "1": "torn_sleeve_7ea2309743.svg",
+     "2": "torn_sleeve_7ea2309743.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_sweater_sleeve_l_18",
+   "label": "Torn 18",
+   "based_on": "kk:SweaterLeftSleeve/17",
+   "pair": "torn_sweater_sleeve_r_18",
+   "slots": {
+    "chara/handm0_1/hand/arm2/actual/arm2/Vest": {
+     "5": "torn_sleeve_3d3fbffaaf.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_sleeve_r_6",
+   "label": "Torn 6",
+   "based_on": "kk:UndershirtRightSleeve/5",
+   "pair": "torn_undershirt_sleeve_l_6",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Tsyatu/Ysyatu": {
+     "1": "torn_sleeve_86fb57fa46.svg",
+     "2": "torn_sleeve_5cf3024d4e.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_sleeve_r_12",
+   "label": "Torn 12",
+   "based_on": "kk:UndershirtRightSleeve/11",
+   "pair": "torn_undershirt_sleeve_l_12",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Tsyatu/Ysyatu": {
+     "1": "torn_sleeve_0499558764.svg",
+     "2": "torn_sleeve_0499558764.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_sleeve_r_18",
+   "label": "Torn 18",
+   "based_on": "kk:UndershirtRightSleeve/17",
+   "pair": "torn_undershirt_sleeve_l_18",
+   "slots": {
+    "chara/handm0_0/hand/arm2/actual/arm2/Tsyatu": {
+     "5": "torn_sleeve_1132236c61.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_sleeve_l_6",
+   "label": "Torn 6",
+   "based_on": "kk:UndershirtLeftSleeve/5",
+   "pair": "torn_undershirt_sleeve_r_6",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Tsyatu/Ysyatu": {
+     "1": "torn_sleeve_86fb57fa46.svg",
+     "2": "torn_sleeve_5cf3024d4e.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_sleeve_l_12",
+   "label": "Torn 12",
+   "based_on": "kk:UndershirtLeftSleeve/11",
+   "pair": "torn_undershirt_sleeve_r_12",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Tsyatu/Ysyatu": {
+     "1": "torn_sleeve_0499558764.svg",
+     "2": "torn_sleeve_0499558764.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_undershirt_sleeve_l_18",
+   "label": "Torn 18",
+   "based_on": "kk:UndershirtLeftSleeve/17",
+   "pair": "torn_undershirt_sleeve_r_18",
+   "slots": {
+    "chara/handm0_1/hand/arm2/actual/arm2/Tsyatu": {
+     "5": "torn_sleeve_1132236c61.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_jacket_sleeve_r_6",
+   "label": "Torn 6",
+   "based_on": "kk:JacketRightSleeve/5",
+   "pair": "torn_jacket_sleeve_l_6",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Seihuku/Ysyatu": {
+     "1": "torn_sleeve_969d9ea88b.svg",
+     "2": "torn_sleeve_77eb2dc3d0.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_jacket_sleeve_r_12",
+   "label": "Torn 12",
+   "based_on": "kk:JacketRightSleeve/11",
+   "pair": "torn_jacket_sleeve_l_12",
+   "slots": {
+    "chara/handm1_0/hand/arm1/arm1/arm1/actual/Seihuku/Ysyatu": {
+     "1": "torn_sleeve_fb60c9997b.svg",
+     "2": "torn_sleeve_fb60c9997b.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_jacket_sleeve_r_18",
+   "label": "Torn 18",
+   "based_on": "kk:JacketRightSleeve/17",
+   "pair": "torn_jacket_sleeve_l_18",
+   "slots": {
+    "chara/handm0_0/hand/arm2/actual/arm2/Seihuku": {
+     "5": "torn_sleeve_512eb1662b.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_jacket_sleeve_l_6",
+   "label": "Torn 6",
+   "based_on": "kk:JacketLeftSleeve/5",
+   "pair": "torn_jacket_sleeve_r_6",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Seihuku/Ysyatu": {
+     "1": "torn_sleeve_969d9ea88b.svg",
+     "2": "torn_sleeve_77eb2dc3d0.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_jacket_sleeve_l_12",
+   "label": "Torn 12",
+   "based_on": "kk:JacketLeftSleeve/11",
+   "pair": "torn_jacket_sleeve_r_12",
+   "slots": {
+    "chara/handm1_1/hand/arm1/arm1/arm1/actual/Seihuku/Ysyatu": {
+     "1": "torn_sleeve_fb60c9997b.svg",
+     "2": "torn_sleeve_fb60c9997b.svg"
+    }
+   }
+  },
+  {
+   "id": "torn_jacket_sleeve_l_18",
+   "label": "Torn 18",
+   "based_on": "kk:JacketLeftSleeve/17",
+   "pair": "torn_jacket_sleeve_r_18",
+   "slots": {
+    "chara/handm0_1/hand/arm2/actual/arm2/Seihuku": {
+     "5": "torn_sleeve_512eb1662b.svg"
     }
    }
   }

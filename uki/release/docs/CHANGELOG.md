@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (2026-12-27)
+
+Only `UKiAddons.ukpack` is new (version 0.1.1): open it in place of the old one. The libraries, editors and demos are
+those of 1.0.0, with the older copy built in.
+
+- UKiAddons: torn hems as extra lengths for shirts, sweaters and undershirts ("Torn 2" to "Torn 38"), and torn sleeves in three lengths, those of jackets too ("Torn 6", "Torn 12", "Torn 18").
+
 ## 1.0.0 (2026-12-25)
 
 ### Breaking
